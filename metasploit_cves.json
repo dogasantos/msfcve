@@ -1,12 +1,12 @@
 {
   "metadata": {
-    "generated_at": "2025-12-30T00:15:51.948374Z",
+    "generated_at": "2025-12-31T00:16:40.976282Z",
     "source": "Metasploit Framework",
     "source_url": "https://github.com/rapid7/metasploit-framework",
-    "total_modules_scanned": 4324,
-    "modules_with_cves": 2992,
-    "total_cves": 3072,
-    "total_module_cve_mappings": 3456
+    "total_modules_scanned": 4326,
+    "modules_with_cves": 2994,
+    "total_cves": 3074,
+    "total_module_cve_mappings": 3458
   },
   "cves": {
     "CVE-1978-1234": {
@@ -102358,6 +102358,34 @@
         }
       ]
     },
+    "CVE-2025-14847": {
+      "modules": [
+        {
+          "module_path": "auxiliary/scanner/mongodb/cve_2025_14847_mongobleed",
+          "name": "MongoDB Memory Disclosure (CVE-2025-14847) - Mongobleed",
+          "description": "This module exploits a memory disclosure vulnerability in MongoDB's zlib decompression handling (CVE-2025-14847). By sending crafted OP_COMPRESSED messages with inflated BSON document lengths, the server reads beyond the decompressed buffer and returns leaked memory contents in error messages. The vulnerability allows unauthenticated remote attackers to leak server memory which may contain sensitive information such as credentials, session tokens, encryption keys, or other application data.",
+          "authors": [
+            "Alexander Hagenah",
+            "Diego Ledda",
+            "Joe Desimone"
+          ],
+          "rank": "Unknown",
+          "platform": [],
+          "targets": [],
+          "privileged": false,
+          "disclosure_date": "2025-12-19",
+          "references": [],
+          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/auxiliary/scanner/mongodb/cve_2025_14847_mongobleed.rb",
+          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/scanner/mongodb/cve_2025_14847_mongobleed.rb",
+          "usage_commands": [
+            "use auxiliary/scanner/mongodb/cve_2025_14847_mongobleed",
+            "show options",
+            "set RHOSTS <target>",
+            "run"
+          ]
+        }
+      ]
+    },
     "CVE-1999-0531": {
       "modules": [
         {
@@ -108843,6 +108871,32 @@
           "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/gather/browser_lanipleak.rb",
           "usage_commands": [
             "use auxiliary/gather/browser_lanipleak",
+            "show options",
+            "set RHOSTS <target>",
+            "run"
+          ]
+        }
+      ]
+    },
+    "CVE-2025-58360": {
+      "modules": [
+        {
+          "module_path": "auxiliary/gather/geoserver_wms_getmap_xxe_file_read",
+          "name": "GeoServer WMS GetMap XXE Arbitrary File Read",
+          "description": "This module exploits an XML External Entity (XXE) vulnerability in GeoServer via the WMS GetMap operation. The vulnerability allows reading arbitrary files from the server's file system by injecting an XXE entity in the SLD (Styled Layer Descriptor). Affected versions: - GeoServer >= 2.26.0, <= 2.26.1 - GeoServer <= 2.25.5 The file content is returned in the error message when the layer name contains the XXE entity reference.",
+          "authors": [
+            "xbow-security"
+          ],
+          "rank": "Unknown",
+          "platform": [],
+          "targets": [],
+          "privileged": false,
+          "disclosure_date": "2025-11-25",
+          "references": [],
+          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/auxiliary/gather/geoserver_wms_getmap_xxe_file_read.rb",
+          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/gather/geoserver_wms_getmap_xxe_file_read.rb",
+          "usage_commands": [
+            "use auxiliary/gather/geoserver_wms_getmap_xxe_file_read",
             "show options",
             "set RHOSTS <target>",
             "run"
