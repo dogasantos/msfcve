@@ -1,12 +1,12 @@
 {
   "metadata": {
-    "generated_at": "2026-01-08T00:16:39.447938Z",
+    "generated_at": "2026-01-09T00:16:15.628750Z",
     "source": "Metasploit Framework",
     "source_url": "https://github.com/rapid7/metasploit-framework",
-    "total_modules_scanned": 4328,
-    "modules_with_cves": 2995,
-    "total_cves": 3075,
-    "total_module_cve_mappings": 3459
+    "total_modules_scanned": 4329,
+    "modules_with_cves": 2996,
+    "total_cves": 3076,
+    "total_module_cve_mappings": 3460
   },
   "cves": {
     "CVE-1978-1234": {
@@ -85757,6 +85757,43 @@
           "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/linux/http/linksys_wrt110_cmd_exec.rb",
           "usage_commands": [
             "use exploits/linux/http/linksys_wrt110_cmd_exec",
+            "show options",
+            "show targets",
+            "set RHOSTS <target>",
+            "set RPORT <port>",
+            "set LHOST <your_ip>",
+            "set LPORT <your_port>",
+            "set PAYLOAD <payload>",
+            "exploit"
+          ]
+        }
+      ]
+    },
+    "CVE-2024-48594": {
+      "modules": [
+        {
+          "module_path": "exploits/linux/http/prison_management_rce",
+          "name": "Prison Management System 1.0 Authenticated RCE via Unrestricted File Upload",
+          "description": "This module exploits an unrestricted file upload vulnerability in Prison Management System 1.0. An authenticated user can upload a PHP file with arbitrary content by abusing the avatar upload functionality in the add-admin.php endpoint. The application fails to properly validate the uploaded file type, allowing an attacker to upload a PHP webshell.",
+          "authors": [
+            "Alexandru Ionut Raducu"
+          ],
+          "rank": "Unknown",
+          "platform": [
+            "php",
+            "unix",
+            "linux"
+          ],
+          "targets": [
+            "PHP"
+          ],
+          "privileged": false,
+          "disclosure_date": "2024-10-28",
+          "references": [],
+          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/linux/http/prison_management_rce.rb",
+          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/linux/http/prison_management_rce.rb",
+          "usage_commands": [
+            "use exploits/linux/http/prison_management_rce",
             "show options",
             "show targets",
             "set RHOSTS <target>",
