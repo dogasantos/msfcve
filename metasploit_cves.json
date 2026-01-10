@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generated_at": "2026-01-09T00:16:15.628750Z",
+    "generated_at": "2026-01-10T00:16:02.478784Z",
     "source": "Metasploit Framework",
     "source_url": "https://github.com/rapid7/metasploit-framework",
     "total_modules_scanned": 4329,
@@ -1339,9 +1339,7 @@
             "sinn3r"
           ],
           "rank": "Unknown",
-          "platform": [
-            "win"
-          ],
+          "platform": [],
           "targets": [
             "Windows"
           ],
@@ -1548,10 +1546,7 @@
             "juan vazquez"
           ],
           "rank": "Unknown",
-          "platform": [
-            "win",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Windows"
           ],
@@ -1750,10 +1745,7 @@
             "juan vazquez"
           ],
           "rank": "Unknown",
-          "platform": [
-            "win",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Windows"
           ],
@@ -1821,10 +1813,7 @@
             "juan vazquez"
           ],
           "rank": "Unknown",
-          "platform": [
-            "win",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Windows"
           ],
@@ -1857,10 +1846,7 @@
             "juan vazquez"
           ],
           "rank": "Unknown",
-          "platform": [
-            "win",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Windows"
           ],
@@ -1995,11 +1981,7 @@
             "timwr"
           ],
           "rank": "Unknown",
-          "platform": [
-            "windows",
-            "osx",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "No sandbox escape (--no-sandbox)"
           ],
@@ -2032,11 +2014,7 @@
             "timwr"
           ],
           "rank": "Unknown",
-          "platform": [
-            "windows",
-            "osx",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "No sandbox escape (--no-sandbox)"
           ],
@@ -2480,10 +2458,7 @@
             "juan vazquez"
           ],
           "rank": "Unknown",
-          "platform": [
-            "win",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Windows"
           ],
@@ -2613,10 +2588,7 @@
             "sinn3r"
           ],
           "rank": "Unknown",
-          "platform": [
-            "win",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Windows"
           ],
@@ -2650,10 +2622,7 @@
             "juan vazquez"
           ],
           "rank": "Unknown",
-          "platform": [
-            "win",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Windows"
           ],
@@ -2941,10 +2910,7 @@
             "juan vazquez"
           ],
           "rank": "Unknown",
-          "platform": [
-            "win",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Windows"
           ],
@@ -3789,8 +3755,7 @@
           "rank": "Unknown",
           "platform": [
             "linux",
-            "unix",
-            "win"
+            "unix"
           ],
           "targets": [
             "Linux Command",
@@ -3884,7 +3849,7 @@
       "modules": [
         {
           "module_path": "exploits/multi/misc/weblogic_deserialize_asyncresponseservice",
-          "name": "Oracle Weblogic Server Deserialization RCE - AsyncResponseService ",
+          "name": "Oracle Weblogic Server Deserialization RCE - AsyncResponseService",
           "description": "An unauthenticated attacker with network access to the Oracle Weblogic Server T3 interface can send a malicious SOAP request to the interface WLS AsyncResponseService to execute code on the vulnerable host.",
           "authors": [],
           "rank": "Unknown",
@@ -3976,10 +3941,7 @@
             "phra@snado"
           ],
           "rank": "Unknown",
-          "platform": [
-            "win",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Automatic Target"
           ],
@@ -4012,11 +3974,7 @@
             "Michael Heinzl"
           ],
           "rank": "Unknown",
-          "platform": [
-            "win",
-            "linux",
-            "unix"
-          ],
+          "platform": [],
           "targets": [
             "Windows_Fetch"
           ],
@@ -4110,10 +4068,7 @@
             "b0yd"
           ],
           "rank": "Unknown",
-          "platform": [
-            "win",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Windows Powershell Injected Shellcode"
           ],
@@ -4470,7 +4425,7 @@
         {
           "module_path": "exploits/multi/ssh/sshexec",
           "name": "SSH User Code Execution",
-          "description": "",
+          "description": "This module connects to the target system and executes the necessary commands to run the specified payload via SSH. If a native payload is specified, an appropriate stager will be used.",
           "authors": [
             "Spencer McIntyre",
             "Brandon Knight"
@@ -5361,8 +5316,7 @@
           "rank": "Unknown",
           "platform": [
             "unix",
-            "linux",
-            "win"
+            "linux"
           ],
           "targets": [
             "Linux Command",
@@ -5398,11 +5352,7 @@
             "wvu"
           ],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux",
-            "win"
-          ],
+          "platform": [],
           "targets": [
             "Unix (In-Memory)"
           ],
@@ -5533,15 +5483,12 @@
             "Shelby Pace"
           ],
           "rank": "Unknown",
-          "platform": [
-            "win",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Windows"
           ],
           "privileged": false,
-          "disclosure_date": "",
+          "disclosure_date": "2018-10-18",
           "references": [],
           "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/multi/fileformat/libreoffice_macro_exec.rb",
           "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/multi/fileformat/libreoffice_macro_exec.rb",
@@ -6181,12 +6128,7 @@
             "Spencer McIntyre"
           ],
           "rank": "Unknown",
-          "platform": [
-            "win",
-            "linux",
-            "python",
-            "unix"
-          ],
+          "platform": [],
           "targets": [
             "Windows Command"
           ],
@@ -6221,12 +6163,7 @@
             "Spencer McIntyre"
           ],
           "rank": "Unknown",
-          "platform": [
-            "win",
-            "linux",
-            "python",
-            "unix"
-          ],
+          "platform": [],
           "targets": [
             "Windows Command"
           ],
@@ -6262,10 +6199,7 @@
             "Viss"
           ],
           "rank": "Unknown",
-          "platform": [
-            "linux",
-            "win"
-          ],
+          "platform": [],
           "targets": [],
           "privileged": false,
           "disclosure_date": "2021-02-23",
@@ -6458,12 +6392,7 @@
           "description": "The Wordpress plugin does not adequately prevent uploading files with disallowed MIME types when using the shortcode. This leads to RCE in cases where the allowed MIME type list does not include PHP files. In the worst case, this is available to unauthenticated users, but is also works in an authenticated configuration. File Manager Advanced Shortcode plugin version `2.3.2` and lower are vulnerable. To install the Shortcode plugin File Manager Advanced version `5.0.5` or lower is required to keep the configuration vulnerable. Any user privileges can exploit this vulnerability which results in access to the underlying operating system with the same privileges under which the Wordpress web services run.",
           "authors": [],
           "rank": "Unknown",
-          "platform": [
-            "windows",
-            "unix",
-            "linux",
-            "php"
-          ],
+          "platform": [],
           "targets": [
             "PHP"
           ],
@@ -6500,8 +6429,7 @@
           "rank": "Unknown",
           "platform": [
             "unix",
-            "linux",
-            "win"
+            "linux"
           ],
           "targets": [
             "Unix Command",
@@ -6541,8 +6469,7 @@
           "rank": "Unknown",
           "platform": [
             "unix",
-            "linux",
-            "win"
+            "linux"
           ],
           "targets": [
             "Unix Command",
@@ -6820,10 +6747,7 @@
             "mekhalleh (RAMELLA Sébastien)"
           ],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Automatic (Dropper)"
           ],
@@ -6883,10 +6807,7 @@
             "mekhalleh (RAMELLA Sébastien)"
           ],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Automatic (Dropper)"
           ],
@@ -7011,10 +6932,7 @@
             "Scott Buckel"
           ],
           "rank": "Unknown",
-          "platform": [
-            "win",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Windows"
           ],
@@ -7119,10 +7037,7 @@
             "wvu"
           ],
           "rank": "Unknown",
-          "platform": [
-            "linux",
-            "win"
-          ],
+          "platform": [],
           "targets": [
             "Apache Jetspeed <= 2.3.0 (Linux)"
           ],
@@ -7156,10 +7071,7 @@
             "wvu"
           ],
           "rank": "Unknown",
-          "platform": [
-            "linux",
-            "win"
-          ],
+          "platform": [],
           "targets": [
             "Apache Jetspeed <= 2.3.0 (Linux)"
           ],
@@ -7466,10 +7378,7 @@
             "wvu"
           ],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "java"
-          ],
+          "platform": [],
           "targets": [
             "Unix In-Memory"
           ],
@@ -7505,10 +7414,7 @@
             "wvu"
           ],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "java"
-          ],
+          "platform": [],
           "targets": [
             "Unix In-Memory"
           ],
@@ -7544,10 +7450,7 @@
             "wvu"
           ],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "java"
-          ],
+          "platform": [],
           "targets": [
             "Unix In-Memory"
           ],
@@ -7583,10 +7486,7 @@
             "wvu"
           ],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "java"
-          ],
+          "platform": [],
           "targets": [
             "Unix In-Memory"
           ],
@@ -7622,10 +7522,7 @@
             "wvu"
           ],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "java"
-          ],
+          "platform": [],
           "targets": [
             "Unix In-Memory"
           ],
@@ -7661,10 +7558,7 @@
             "wvu"
           ],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "java"
-          ],
+          "platform": [],
           "targets": [
             "Unix In-Memory"
           ],
@@ -7700,10 +7594,7 @@
             "wvu"
           ],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "java"
-          ],
+          "platform": [],
           "targets": [
             "Unix In-Memory"
           ],
@@ -8103,12 +7994,7 @@
             "Valentin Lobstein"
           ],
           "rank": "Unknown",
-          "platform": [
-            "php",
-            "unix",
-            "linux",
-            "win"
-          ],
+          "platform": [],
           "targets": [
             "PHP In-Memory"
           ],
@@ -8270,17 +8156,14 @@
       "modules": [
         {
           "module_path": "exploits/multi/http/sonicwall_scrutinizer_methoddetail_sqli",
-          "name": "Unknown",
+          "name": "Dell SonicWALL Scrutinizer 11.01 methodDetail SQL Injection",
           "description": "This module exploits a vulnerability found in Dell SonicWALL Scrutinizer. The methodDetail parameter in exporters.php allows an attacker to write arbitrary files to the file system with an SQL Injection attack, and gain remote code execution under the context of SYSTEM for Windows, or as Apache for Linux. Authentication is required to exploit this vulnerability, but this module uses the default admin:admin credential.",
           "authors": [
             "bperry",
             "sinn3r"
           ],
           "rank": "Unknown",
-          "platform": [
-            "win",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Automatic"
           ],
@@ -8311,9 +8194,7 @@
           "description": "Openfire is an XMPP server licensed under the Open Source Apache License. Openfire's administrative console, a web-based application, was found to be vulnerable to a path traversal attack via the setup environment. This permitted an unauthenticated user to use the unauthenticated Openfire Setup Environment in an already configured Openfire environment to access restricted pages in the Openfire Admin Console reserved for administrative users. This module will use the vulnerability to create a new admin user that will be used to upload a Openfire management plugin weaponised with java native payload that triggers an RCE. This vulnerability affects all versions of Openfire that have been released since April 2015, starting with version 3.10.0. The problem has been patched in Openfire release 4.7.5 and 4.6.8, and further improvements will be included in the first version on the 4.8 branch, which is version 4.8.0.",
           "authors": [],
           "rank": "Unknown",
-          "platform": [
-            "java"
-          ],
+          "platform": [],
           "targets": [
             "Java Universal"
           ],
@@ -8490,11 +8371,7 @@
             "Shelby Pace"
           ],
           "rank": "Unknown",
-          "platform": [
-            "win",
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Linux Command"
           ],
@@ -8531,8 +8408,7 @@
           "rank": "Unknown",
           "platform": [
             "unix",
-            "linux",
-            "win"
+            "linux"
           ],
           "targets": [
             "Unix Command",
@@ -9374,10 +9250,7 @@
             "jheysel-r7"
           ],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Unix Command"
           ],
@@ -9445,12 +9318,7 @@
             "wvu"
           ],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "python",
-            "linux",
-            "win"
-          ],
+          "platform": [],
           "targets": [
             "Unix (In-Memory)"
           ],
@@ -9660,9 +9528,7 @@
           "description": "This module exploits a buffer overflow in Sun Java Web Server prior to version 7 Update 8. By sending an \"OPTIONS\" request with an overly long path, attackers can execute arbitrary code. In order to reach the vulnerable code, the attacker must also specify the path to a directory with WebDAV enabled. This exploit was tested and confirmed to work on Windows XP SP3 without DEP. Versions for other platforms are vulnerable as well. The vulnerability was originally discovered and disclosed by Evgeny Legerov of Intevydis.",
           "authors": [],
           "rank": "Unknown",
-          "platform": [
-            "win"
-          ],
+          "platform": [],
           "targets": [
             "Automatic"
           ],
@@ -9732,12 +9598,7 @@
             "Julien Voisin"
           ],
           "rank": "Unknown",
-          "platform": [
-            "php",
-            "unix",
-            "linux",
-            "win"
-          ],
+          "platform": [],
           "targets": [
             "PHP In-Memory"
           ],
@@ -10127,10 +9988,7 @@
             "jheysel-r7"
           ],
           "rank": "Unknown",
-          "platform": [
-            "win",
-            "unix"
-          ],
+          "platform": [],
           "targets": [
             "Unix Command"
           ],
@@ -10165,10 +10023,7 @@
             "jheysel-r7"
           ],
           "rank": "Unknown",
-          "platform": [
-            "win",
-            "unix"
-          ],
+          "platform": [],
           "targets": [
             "Unix Command"
           ],
@@ -10199,11 +10054,7 @@
           "description": "This module exploits a logic bug within the template rendering code in vBulletin 5.x. The module uses the vBulletin template rendering functionality to render the 'widget_tabbedcontainer_tab_panel' template while also providing the 'widget_php' argument. This causes the former template to load the latter bypassing filters originally put in place to address 'CVE-2019-16759'. This also allows the exploit to reach an eval call with user input allowing the module to achieve PHP remote code execution on the target. This module has been tested successfully on vBulletin version 5.6.2 on Ubuntu Linux.",
           "authors": [],
           "rank": "Unknown",
-          "platform": [
-            "php",
-            "unix",
-            "windows"
-          ],
+          "platform": [],
           "targets": [
             "Meterpreter (PHP In-Memory)"
           ],
@@ -10233,11 +10084,7 @@
             "mekhalleh (RAMELLA Sébastien)"
           ],
           "rank": "Unknown",
-          "platform": [
-            "php",
-            "unix",
-            "windows"
-          ],
+          "platform": [],
           "targets": [
             "Meterpreter (PHP In-Memory)"
           ],
@@ -10268,11 +10115,7 @@
           "description": "This module exploits a logic bug within the template rendering code in vBulletin 5.x. The module uses the vBulletin template rendering functionality to render the 'widget_tabbedcontainer_tab_panel' template while also providing the 'widget_php' argument. This causes the former template to load the latter bypassing filters originally put in place to address 'CVE-2019-16759'. This also allows the exploit to reach an eval call with user input allowing the module to achieve PHP remote code execution on the target. This module has been tested successfully on vBulletin version 5.6.2 on Ubuntu Linux.",
           "authors": [],
           "rank": "Unknown",
-          "platform": [
-            "php",
-            "unix",
-            "windows"
-          ],
+          "platform": [],
           "targets": [
             "Meterpreter (PHP In-Memory)"
           ],
@@ -10531,7 +10374,7 @@
         },
         {
           "module_path": "exploits/multi/http/qdpm_upload_exec",
-          "name": "Unknown",
+          "name": "qdPM v7 Arbitrary PHP File Upload Vulnerability",
           "description": "This module exploits a vulnerability found in qdPM - a web-based project management software. The user profile's photo upload feature can be abused to upload any arbitrary file onto the victim server machine, which allows remote code execution. Please note in order to use this module, you must have a valid credential to sign in.",
           "authors": [
             "loneferret",
@@ -10698,8 +10541,7 @@
           "rank": "Unknown",
           "platform": [
             "unix",
-            "linux",
-            "windows"
+            "linux"
           ],
           "targets": [
             "Unix Command",
@@ -10805,12 +10647,7 @@
             "Valentin Lobstein"
           ],
           "rank": "Unknown",
-          "platform": [
-            "php",
-            "unix",
-            "linux",
-            "win"
-          ],
+          "platform": [],
           "targets": [
             "PHP In-Memory"
           ],
@@ -10846,8 +10683,7 @@
           "rank": "Unknown",
           "platform": [
             "unix",
-            "linux",
-            "win"
+            "linux"
           ],
           "targets": [
             "Unix Command",
@@ -10949,10 +10785,7 @@
             "jheysel-r7"
           ],
           "rank": "Unknown",
-          "platform": [
-            "win",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Unix Command"
           ],
@@ -11351,7 +11184,8 @@
           ],
           "rank": "Unknown",
           "platform": [
-            "unix linux win"
+            "unix",
+            "linux"
           ],
           "targets": [
             "Linux Command",
@@ -11389,7 +11223,8 @@
           ],
           "rank": "Unknown",
           "platform": [
-            "unix linux win"
+            "unix",
+            "linux"
           ],
           "targets": [
             "Linux Command",
@@ -11461,7 +11296,8 @@
           ],
           "rank": "Unknown",
           "platform": [
-            "multi"
+            "unix",
+            "linux"
           ],
           "targets": [
             "Unix Command",
@@ -11534,10 +11370,7 @@
             "Ege Balcı <egebalci@pm.me>"
           ],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Unix Command"
           ],
@@ -11632,7 +11465,7 @@
       "modules": [
         {
           "module_path": "exploits/multi/http/auxilium_upload_exec",
-          "name": "Unknown",
+          "name": "Auxilium RateMyPet Arbitrary File Upload Vulnerability",
           "description": "This module exploits a vulnerability found in Auxilium RateMyPet's. The site banner uploading feature can be abused to upload an arbitrary file to the web server, which is accessible in the 'banner' directory, thus allowing remote code execution.",
           "authors": [
             "DaOne",
@@ -11740,10 +11573,7 @@
             "jbaines-r7"
           ],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Unix Command"
           ],
@@ -11806,10 +11636,7 @@
             "jbaines-r7"
           ],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Unix Command"
           ],
@@ -12107,9 +11934,7 @@
             "Takahiro Yokoyama"
           ],
           "rank": "Unknown",
-          "platform": [
-            "python"
-          ],
+          "platform": [],
           "targets": [
             "Python payload"
           ],
@@ -12141,10 +11966,7 @@
           "authors": [],
           "rank": "Unknown",
           "platform": [
-            "php",
-            "unix",
-            "linux",
-            "win"
+            "php"
           ],
           "targets": [
             "PHP",
@@ -12702,17 +12524,13 @@
       "modules": [
         {
           "module_path": "exploits/multi/http/glassfish_deployer",
-          "name": "Unknown",
+          "name": "Sun/Oracle GlassFish Server Authenticated Code Execution",
           "description": "This module logs in to a GlassFish Server (Open Source or Commercial) using various methods (such as authentication bypass, default credentials, or user-supplied login), and deploys a malicious war file in order to get remote code execution. It has been tested on Glassfish 2.x, 3.0, 4.0 and Sun Java System Application Server 9.x. Newer GlassFish versions do not allow remote access (Secure Admin) by default, but is required for exploitation.",
           "authors": [
             "juan vazquez"
           ],
           "rank": "Unknown",
-          "platform": [
-            "win",
-            "linux",
-            "java"
-          ],
+          "platform": [],
           "targets": [
             "Automatic"
           ],
@@ -12767,12 +12585,7 @@
             "jheysel-r7"
           ],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux",
-            "win",
-            "php"
-          ],
+          "platform": [],
           "targets": [
             "PHP In-Memory"
           ],
@@ -12843,10 +12656,7 @@
             "Shelby Pace"
           ],
           "rank": "Unknown",
-          "platform": [
-            "win",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Windows"
           ],
@@ -13021,12 +12831,7 @@
             "Christophe De La Fuente"
           ],
           "rank": "Unknown",
-          "platform": [
-            "win",
-            "unix",
-            "linux",
-            "java"
-          ],
+          "platform": [],
           "targets": [
             "Java (in-memory)"
           ],
@@ -13057,9 +12862,7 @@
             "Christophe De La Fuente"
           ],
           "rank": "Unknown",
-          "platform": [
-            "win"
-          ],
+          "platform": [],
           "targets": [
             "Windows EXE Dropper"
           ],
@@ -13090,10 +12893,7 @@
             "Christophe De La Fuente"
           ],
           "rank": "Unknown",
-          "platform": [
-            "win",
-            "java"
-          ],
+          "platform": [],
           "targets": [
             "Java (in-memory)"
           ],
@@ -13375,11 +13175,7 @@
             "AleWong"
           ],
           "rank": "Unknown",
-          "platform": [
-            "linux",
-            "unix",
-            "win"
-          ],
+          "platform": [],
           "targets": [
             "Java (in-memory)"
           ],
@@ -13559,10 +13355,7 @@
             "RedWay Security <https://infosec.exchange/@redway>"
           ],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Unix Command"
           ],
@@ -14339,12 +14132,7 @@
             "Gaurav Jain"
           ],
           "rank": "Unknown",
-          "platform": [
-            "win",
-            "linux",
-            "unix",
-            "java"
-          ],
+          "platform": [],
           "targets": [
             "Java (in-memory)"
           ],
@@ -14404,7 +14192,7 @@
       "modules": [
         {
           "module_path": "exploits/multi/http/hp_sys_mgmt_exec",
-          "name": "Unknown",
+          "name": "HP System Management Homepage JustGetSNMPQueue Command Injection",
           "description": "This module exploits a vulnerability found in HP System Management Homepage. By supplying a specially crafted HTTP request, it is possible to control the 'tempfilename' variable in function JustGetSNMPQueue (found in ginkgosnmp.inc), which will be used in a exec() function.",
           "authors": [
             "Markus Wulftange",
@@ -14699,7 +14487,7 @@
       "modules": [
         {
           "module_path": "exploits/multi/http/atutor_upload_traversal",
-          "name": "ATutor 2.2.4 - Directory Traversal / Remote Code Execution, ",
+          "name": "ATutor 2.2.4 - Directory Traversal / Remote Code Execution,",
           "description": "This module exploits an arbitrary file upload vulnerability together with a directory traversal flaw in ATutor versions 2.2.4, 2.2.2 and 2.2.1 in order to execute arbitrary commands. It first creates a zip archive containing a malicious PHP file. The zip archive takes advantage of a directory traversal vulnerability that will cause the PHP file to be dropped in the root server directory (`htdocs` for Windows and `html` for Linux targets). The PHP file contains an encoded payload that allows for remote command execution on the target server. The zip archive can be uploaded via two vectors, the `Import New Language` function and the `Patcher` function. The module first uploads the archive via `Import New Language` and then attempts to execute the payload via an HTTP GET request to the PHP file in the root server directory. If no session is obtained, the module creates another zip archive and attempts exploitation via `Patcher`. Valid credentials for an ATutor admin account are required. This module has been successfully tested against ATutor 2.2.4 running on Windows 10 (XAMPP server).",
           "authors": [
             "liquidsky (JMcPeters)",
@@ -14927,10 +14715,7 @@
           "description": "ZABBIX allows an administrator to create scripts that will be run on hosts. An authenticated attacker can create a script containing a payload, then a host with an IP of 127.0.0.1 and run the arbitrary script on the ZABBIX host. This module was tested against Zabbix v2.0.9, v2.0.5, v3.0.1, v4.0.18, v5.0.17, v6.0.0.",
           "authors": [],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Linux Dropper"
           ],
@@ -15777,10 +15562,7 @@
             "Kirill Firsov"
           ],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Linux Dropper"
           ],
@@ -15813,8 +15595,7 @@
           "rank": "Unknown",
           "platform": [
             "unix",
-            "linux",
-            "windows"
+            "linux"
           ],
           "targets": [
             "Unix/Linux Command",
@@ -15872,10 +15653,7 @@
             "Spencer McIntyre"
           ],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Unix Command"
           ],
@@ -16010,11 +15788,7 @@
             "wvu"
           ],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux",
-            "win"
-          ],
+          "platform": [],
           "targets": [
             "Unix Command"
           ],
@@ -16050,11 +15824,7 @@
             "Spencer McIntyre"
           ],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux",
-            "win"
-          ],
+          "platform": [],
           "targets": [
             "Unix Command"
           ],
@@ -16196,9 +15966,7 @@
             "Christophe De La Fuente"
           ],
           "rank": "Unknown",
-          "platform": [
-            "unix linux win"
-          ],
+          "platform": [],
           "targets": [
             "PHP"
           ],
@@ -16225,7 +15993,7 @@
       "modules": [
         {
           "module_path": "exploits/multi/http/sflog_upload_exec",
-          "name": "Unknown",
+          "name": "Sflog! CMS 1.0 Arbitrary File Upload Vulnerability",
           "description": "This module exploits multiple design flaws in Sflog 1.0. By default, the CMS has a default admin credential of \"admin:secret\", which can be abused to access administrative features such as blogs management. Through the management interface, we can upload a backdoor that's accessible by any remote user, and then gain arbitrary code execution.",
           "authors": [
             "dun",
@@ -16259,21 +16027,15 @@
       "modules": [
         {
           "module_path": "exploits/multi/http/react2shell_unauth_rce_cve_2025_55182",
-          "name": "Unauthenticated RCE in React and Next.js",
-          "description": "A critical unauthenticated Remote Code Execution (RCE) vulnerability exists in React Server Components (RSC) Flight protocol. The vulnerability allows attackers to achieve prototype pollution during deserialization of RSC payloads by sending specially crafted multipart requests with \"__proto__\", \"constructor\", or \"prototype\" as module names.",
+          "name": "Unauthenticated RCE in React Server Components (React2Shell)",
+          "description": "A critical unauthenticated Remote Code Execution (RCE) vulnerability exists in React Server Components (RSC) Flight protocol. The vulnerability allows attackers to achieve prototype pollution during deserialization of RSC payloads by sending specially crafted multipart requests with \"__proto__\", \"constructor\", or \"prototype\" as module names. This module supports multiple vulnerable frameworks including Next.js and Waku.",
           "authors": [
-            "Maksim Rogov",
-            "Lachlan Davidson",
-            "maple3142"
+            "Maksim Rogov"
           ],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
-            "Unix Command",
-            "unix"
+            "Next.js - Unix Command"
           ],
           "privileged": false,
           "disclosure_date": "2025-12-03",
@@ -16289,7 +16051,6 @@
             "set LHOST <your_ip>",
             "set LPORT <your_port>",
             "set PAYLOAD <payload>",
-            "set TARGET <target_index>",
             "exploit"
           ]
         }
@@ -16299,21 +16060,15 @@
       "modules": [
         {
           "module_path": "exploits/multi/http/react2shell_unauth_rce_cve_2025_55182",
-          "name": "Unauthenticated RCE in React and Next.js",
-          "description": "A critical unauthenticated Remote Code Execution (RCE) vulnerability exists in React Server Components (RSC) Flight protocol. The vulnerability allows attackers to achieve prototype pollution during deserialization of RSC payloads by sending specially crafted multipart requests with \"__proto__\", \"constructor\", or \"prototype\" as module names.",
+          "name": "Unauthenticated RCE in React Server Components (React2Shell)",
+          "description": "A critical unauthenticated Remote Code Execution (RCE) vulnerability exists in React Server Components (RSC) Flight protocol. The vulnerability allows attackers to achieve prototype pollution during deserialization of RSC payloads by sending specially crafted multipart requests with \"__proto__\", \"constructor\", or \"prototype\" as module names. This module supports multiple vulnerable frameworks including Next.js and Waku.",
           "authors": [
-            "Maksim Rogov",
-            "Lachlan Davidson",
-            "maple3142"
+            "Maksim Rogov"
           ],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
-            "Unix Command",
-            "unix"
+            "Next.js - Unix Command"
           ],
           "privileged": false,
           "disclosure_date": "2025-12-03",
@@ -16329,7 +16084,6 @@
             "set LHOST <your_ip>",
             "set LPORT <your_port>",
             "set PAYLOAD <payload>",
-            "set TARGET <target_index>",
             "exploit"
           ]
         }
@@ -16522,12 +16276,7 @@
             "Valentin Lobstein"
           ],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux",
-            "win",
-            "php"
-          ],
+          "platform": [],
           "targets": [
             "PHP In-Memory"
           ],
@@ -16888,9 +16637,7 @@
           "authors": [],
           "rank": "Unknown",
           "platform": [
-            "php",
-            "unix",
-            "linux"
+            "php"
           ],
           "targets": [
             "PHP",
@@ -16924,12 +16671,7 @@
           "description": "This module exploits an arbitrary file upload vulnerability and achieving an RCE in the Monitorr application. Using a specially crafted request, custom PHP code can be uploaded and injected through endpoint upload.php because of missing input validation. Any user privileges can exploit this vulnerability and it results in access to the underlying operating system with the same privileges under which the web services run (typically user www-data). Monitorr 1.7.6m, 1.7.7d and below are affected.",
           "authors": [],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux",
-            "win",
-            "php"
-          ],
+          "platform": [],
           "targets": [
             "PHP"
           ],
@@ -17094,7 +16836,7 @@
       "modules": [
         {
           "module_path": "exploits/multi/http/manage_engine_dc_pmp_sqli",
-          "name": "Unknown",
+          "name": "ManageEngine Desktop Central / Password Manager LinkViewFetchServlet.dat SQL Injection",
           "description": "This module exploits an unauthenticated blind SQL injection in LinkViewFetchServlet, which is exposed in ManageEngine Desktop Central v7 build 70200 to v9 build 90033 and Password Manager Pro v6 build 6500 to v7 build 7002 (including the MSP versions). The SQL injection can be used to achieve remote code execution as SYSTEM in Windows or as the user in Linux. This module exploits both PostgreSQL (newer builds) and MySQL (older or upgraded builds). MySQL targets are more reliable due to the use of relative paths; with PostgreSQL you should find the web root path via other means and specify it with WEB_ROOT. The injection is only exploitable via a GET request, which means that the payload has to be sent in chunks smaller than 8000 characters (URL size limitation). Small payloads and the use of exe-small is recommended, as you can only do between 10 and 20 injections before using up all the available ManagedConnections until the next server restart. This vulnerability exists in all versions released since 2006, however builds below DC v7 70200 and PMP v6 6500 do not ship with a JSP compiler. You can still try your luck using the MySQL targets as a JDK might be installed in the $PATH.",
           "authors": [],
           "rank": "Unknown",
@@ -17960,8 +17702,7 @@
           "rank": "Unknown",
           "platform": [
             "unix",
-            "linux",
-            "win"
+            "linux"
           ],
           "targets": [
             "Unix Command",
@@ -18036,11 +17777,7 @@
             "wvu"
           ],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux",
-            "win"
-          ],
+          "platform": [],
           "targets": [
             "Unix Command"
           ],
@@ -18075,11 +17812,7 @@
             "wvu"
           ],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux",
-            "win"
-          ],
+          "platform": [],
           "targets": [
             "Unix Command"
           ],
@@ -18114,11 +17847,7 @@
             "wvu"
           ],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux",
-            "win"
-          ],
+          "platform": [],
           "targets": [
             "Unix Command"
           ],
@@ -18772,8 +18501,7 @@
           "rank": "Unknown",
           "platform": [
             "unix",
-            "linux",
-            "win"
+            "linux"
           ],
           "targets": [
             "Unix/Linux Command Shell",
@@ -18811,8 +18539,7 @@
           "rank": "Unknown",
           "platform": [
             "unix",
-            "linux",
-            "win"
+            "linux"
           ],
           "targets": [
             "Unix/Linux Command Shell",
@@ -19224,10 +18951,7 @@
           "description": "This module uses two vulnerabilities in Oracle Forms and Reports to get remote code execution on the host. The showenv url can be used to disclose information about a server. A second vulnerability that allows arbitrary reading and writing to the host filesystem can then be used to write a shell from a remote url to a known local path disclosed from the previous vulnerability. The local path being accessible from an URL allows an attacker to perform the remote code execution using, for example, a .jsp shell. This module was tested successfully on Windows and Oracle Forms and Reports 10.1.",
           "authors": [],
           "rank": "Unknown",
-          "platform": [
-            "win",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Linux"
           ],
@@ -19258,10 +18982,7 @@
           "description": "This module uses two vulnerabilities in Oracle Forms and Reports to get remote code execution on the host. The showenv url can be used to disclose information about a server. A second vulnerability that allows arbitrary reading and writing to the host filesystem can then be used to write a shell from a remote url to a known local path disclosed from the previous vulnerability. The local path being accessible from an URL allows an attacker to perform the remote code execution using, for example, a .jsp shell. This module was tested successfully on Windows and Oracle Forms and Reports 10.1.",
           "authors": [],
           "rank": "Unknown",
-          "platform": [
-            "win",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Linux"
           ],
@@ -19640,8 +19361,7 @@
           "rank": "Unknown",
           "platform": [
             "linux",
-            "unix",
-            "win"
+            "unix"
           ],
           "targets": [
             "Linux Command",
@@ -19749,11 +19469,7 @@
             "Sw33t.0day"
           ],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux",
-            "php"
-          ],
+          "platform": [],
           "targets": [
             "PHP"
           ],
@@ -19886,9 +19602,7 @@
             "jheysel-r7"
           ],
           "rank": "Unknown",
-          "platform": [
-            "python"
-          ],
+          "platform": [],
           "targets": [
             "Python payload"
           ],
@@ -19989,7 +19703,7 @@
       "modules": [
         {
           "module_path": "exploits/multi/http/mobilecartly_upload_exec",
-          "name": "Unknown",
+          "name": "MobileCartly 1.0 Arbitrary File Creation Vulnerability",
           "description": "This module exploits a vulnerability in MobileCartly. The savepage.php file does not do any permission checks before using file_put_contents(), which allows any user to have direct control of that function to create files under the 'pages' directory by default, or anywhere else as long as the user has WRITE permission.",
           "authors": [],
           "rank": "Unknown",
@@ -20820,9 +20534,7 @@
             "I)ruid"
           ],
           "rank": "Unknown",
-          "platform": [
-            "unix"
-          ],
+          "platform": [],
           "targets": [
             "Solaris 2.6 - 8 (SPARC)"
           ],
@@ -24245,7 +23957,7 @@
             "Serv-U Uber-Leet Universal ServUDaemon.exe"
           ],
           "privileged": false,
-          "disclosure_date": "Feb 26 2004",
+          "disclosure_date": "2004-02-26",
           "references": [],
           "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/windows/ftp/servu_mdtm.rb",
           "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/windows/ftp/servu_mdtm.rb",
@@ -24716,9 +24428,7 @@
             "b0yd"
           ],
           "rank": "Unknown",
-          "platform": [
-            "win"
-          ],
+          "platform": [],
           "targets": [
             "Windows Binary"
           ],
@@ -27426,9 +27136,7 @@
             "jduck"
           ],
           "rank": "Unknown",
-          "platform": [
-            "java"
-          ],
+          "platform": [],
           "targets": [
             "Generic (Java Payload)"
           ],
@@ -30571,7 +30279,7 @@
       "modules": [
         {
           "module_path": "exploits/windows/browser/mozilla_reduceright",
-          "name": "Unknown",
+          "name": "Mozilla Firefox Array.reduceRight() Integer Overflow",
           "description": "This module exploits a vulnerability found in Mozilla Firefox 3.6. When an array object is configured with a large length value, the reduceRight() method may cause an invalid index being used, allowing arbitrary remote code execution. Please note that the exploit requires a longer amount of time (compare to a typical browser exploit) in order to gain control of the machine.",
           "authors": [
             "Chris Rohlf",
@@ -36451,9 +36159,7 @@
             "jduck"
           ],
           "rank": "Unknown",
-          "platform": [
-            "win"
-          ],
+          "platform": [],
           "targets": [
             "Windows Vista / 7 / 2008 (Dropper)"
           ],
@@ -37783,9 +37489,7 @@
             "Shelby Pace"
           ],
           "rank": "Unknown",
-          "platform": [
-            "win"
-          ],
+          "platform": [],
           "targets": [
             "Auto"
           ],
@@ -37820,9 +37524,7 @@
             "Shelby Pace"
           ],
           "rank": "Unknown",
-          "platform": [
-            "win"
-          ],
+          "platform": [],
           "targets": [
             "Auto"
           ],
@@ -38105,9 +37807,7 @@
           "description": "This module will send arbitrary file_paths to the GOG GalaxyClientService, which will be executed with SYSTEM privileges (verified on GOG Galaxy Client v1.2.62 and v2.0.12; prior versions are also likely affected).",
           "authors": [],
           "rank": "Unknown",
-          "platform": [
-            "win"
-          ],
+          "platform": [],
           "targets": [
             "Windows (Dropper)"
           ],
@@ -39116,9 +38816,7 @@
             "OJ Reeves"
           ],
           "rank": "Unknown",
-          "platform": [
-            "win"
-          ],
+          "platform": [],
           "targets": [
             "Windows 2K SP4 - Windows 7 (x86)"
           ],
@@ -47027,7 +46725,7 @@
       "modules": [
         {
           "module_path": "exploits/windows/fileformat/aol_desktop_linktag",
-          "name": "Unknown",
+          "name": "AOL Desktop 9.6 RTX Buffer Overflow",
           "description": "This module exploits a vulnerability found in AOL Desktop 9.6's Tool\\rich.rct component. By supplying a long string of data in the hyperlink tag, rich.rct copies this data into a buffer using a strcpy function, which causes an overflow, and results arbitrary code execution.",
           "authors": [
             "sup3r",
@@ -47405,15 +47103,13 @@
           "name": "BlazeDVD 6.1 PLF Buffer Overflow",
           "description": "This module exploits a stack over flow in BlazeDVD 5.1 and 6.2. When the application is used to open a specially crafted plf file, a buffer is overwritten allowing for the execution of arbitrary code.",
           "authors": [
-            "MC",
-            "Deepak Rathore",
-            "Spencer McIntyre",
-            "Ken Smith"
+            "Deepak Rathore"
           ],
           "rank": "Unknown",
           "platform": [],
           "targets": [
-            "BlazeDVD 6.2"
+            "BlazeDVD 6.2",
+            "Ken Smith"
           ],
           "privileged": false,
           "disclosure_date": "2009-08-03",
@@ -47430,6 +47126,7 @@
             "set LHOST <your_ip>",
             "set LPORT <your_port>",
             "set PAYLOAD <payload>",
+            "set TARGET <target_index>",
             "exploit"
           ]
         }
@@ -54716,8 +54413,7 @@
           "description": "This module exploits a stack buffer overflow in HP OpenView Network Node Manager 7.0 and 7.53. By sending a CGI request with a specially OvOSLocale cookie to Toolbar.exe, an attacker may be able to execute arbitrary code. Please note that this module only works against a specific build (i.e. NNM 7.53_01195)",
           "authors": [
             "Oren Isacson",
-            "juan vazquez",
-            "sinn3r"
+            "juan vazquez"
           ],
           "rank": "Unknown",
           "platform": [],
@@ -55080,10 +54776,7 @@
             "sfewer-r7"
           ],
           "rank": "Unknown",
-          "platform": [
-            "php",
-            "win"
-          ],
+          "platform": [],
           "targets": [],
           "privileged": false,
           "disclosure_date": "2024-06-06",
@@ -55806,9 +55499,7 @@
             "Soroush Dalili"
           ],
           "rank": "Unknown",
-          "platform": [
-            "windows"
-          ],
+          "platform": [],
           "targets": [
             "Windows Dropper"
           ],
@@ -55846,9 +55537,7 @@
             "Soroush Dalili"
           ],
           "rank": "Unknown",
-          "platform": [
-            "windows"
-          ],
+          "platform": [],
           "targets": [
             "Windows Dropper"
           ],
@@ -56106,9 +55795,7 @@
             "Berkan Er <b3rsec@protonmail.com>"
           ],
           "rank": "Unknown",
-          "platform": [
-            "win"
-          ],
+          "platform": [],
           "targets": [
             "FortiLogger < 5.2.0"
           ],
@@ -56783,9 +56470,7 @@
             "Praetorian"
           ],
           "rank": "Unknown",
-          "platform": [
-            "windows"
-          ],
+          "platform": [],
           "targets": [
             "Windows Powershell"
           ],
@@ -56872,9 +56557,7 @@
             "Praetorian"
           ],
           "rank": "Unknown",
-          "platform": [
-            "windows"
-          ],
+          "platform": [],
           "targets": [
             "Windows Powershell"
           ],
@@ -57048,9 +56731,7 @@
             "SSD Secure Disclosure"
           ],
           "rank": "Unknown",
-          "platform": [
-            "windows"
-          ],
+          "platform": [],
           "targets": [
             "Java Server Page"
           ],
@@ -57389,8 +57070,7 @@
           "description": "This module exploits a stack buffer overflow in Dup Scout Enterprise versions <= 10.0.18. The buffer overflow exists via the web interface during login. This gives NT AUTHORITY\\SYSTEM access. This module has been tested successfully on Dup Scout Enterprise versions: 9.9.14 on Windows 7 SP1 (x64); 9.9.14 on Windows XP SP0 (x64); 10.0.18 on Windows 7 SP1 (x64); 10.0.18 on Windows XP SP0 (x86); and 10.0.18 on Windows 10 (1909) (x64).",
           "authors": [
             "sickness",
-            "Chris Higgins",
-            "bcoles"
+            "Chris Higgins"
           ],
           "rank": "Unknown",
           "platform": [],
@@ -59042,9 +58722,7 @@
             "wvu"
           ],
           "rank": "Unknown",
-          "platform": [
-            "windows"
-          ],
+          "platform": [],
           "targets": [
             "Windows Powershell"
           ],
@@ -59085,9 +58763,7 @@
             "wvu"
           ],
           "rank": "Unknown",
-          "platform": [
-            "windows"
-          ],
+          "platform": [],
           "targets": [
             "Windows Powershell"
           ],
@@ -59128,9 +58804,7 @@
             "wvu"
           ],
           "rank": "Unknown",
-          "platform": [
-            "windows"
-          ],
+          "platform": [],
           "targets": [
             "Windows Powershell"
           ],
@@ -61223,9 +60897,7 @@
             "Jemmy Wang"
           ],
           "rank": "Unknown",
-          "platform": [
-            "windows"
-          ],
+          "platform": [],
           "targets": [
             "Windows Command"
           ],
@@ -62204,9 +61876,7 @@
             "juan vazquez"
           ],
           "rank": "Unknown",
-          "platform": [
-            "java"
-          ],
+          "platform": [],
           "targets": [
             "Java Universal"
           ],
@@ -63217,9 +62887,7 @@
             "jduck"
           ],
           "rank": "Unknown",
-          "platform": [
-            "aix"
-          ],
+          "platform": [],
           "targets": [
             "IBM AIX Version 5.1"
           ],
@@ -63251,9 +62919,7 @@
             "Ramon de C Valle"
           ],
           "rank": "Unknown",
-          "platform": [
-            "aix"
-          ],
+          "platform": [],
           "targets": [
             "IBM AIX Version 6.1.4"
           ],
@@ -63743,10 +63409,7 @@
             "mekhalleh (RAMELLA Sébastien)"
           ],
           "rank": "Unknown",
-          "platform": [
-            "python",
-            "unix"
-          ],
+          "platform": [],
           "targets": [
             "Python"
           ],
@@ -63972,14 +63635,11 @@
       "modules": [
         {
           "module_path": "exploits/linux/snmp/awind_snmp_exec",
-          "name": "Unknown",
+          "name": "AwindInc SNMP Service Command Injection",
           "description": "This module exploits a vulnerability found in AwindInc and OEM'ed products where untrusted inputs are fed to ftpfw.sh system command, leading to command injection. A valid SNMP read-write community is required to exploit this vulnerability. The following devices are known to be affected by this issue: * Crestron Airmedia AM-100 <= version 1.5.0.4 * Crestron Airmedia AM-101 <= version 2.5.0.12 * Awind WiPG-1600w <= version 2.0.1.8 * Awind WiPG-2000d <= version 2.1.6.2 * Barco wePresent 2000 <= version 2.1.5.7 * Newline Trucast 2 <= version 2.1.0.5 * Newline Trucast 3 <= version 2.1.3.7",
           "authors": [],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Unix In-Memory"
           ],
@@ -64708,10 +64368,7 @@
             "jbaines-r7"
           ],
           "rank": "Unknown",
-          "platform": [
-            "linux",
-            "unix"
-          ],
+          "platform": [],
           "targets": [
             "Unix Command"
           ],
@@ -64739,10 +64396,7 @@
             "jbaines-r7"
           ],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Shell Dropper"
           ],
@@ -64775,10 +64429,7 @@
             "jbaines-r7"
           ],
           "rank": "Unknown",
-          "platform": [
-            "linux",
-            "unix"
-          ],
+          "platform": [],
           "targets": [
             "Unix Command"
           ],
@@ -64988,10 +64639,7 @@
             "jheysel-r7"
           ],
           "rank": "Unknown",
-          "platform": [
-            "linux",
-            "unix"
-          ],
+          "platform": [],
           "targets": [
             "Unix Command"
           ],
@@ -65020,10 +64668,7 @@
             "jheysel-r7"
           ],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Unix Command"
           ],
@@ -65659,10 +65304,7 @@
             "Spencer McIntyre"
           ],
           "rank": "Unknown",
-          "platform": [
-            "linux",
-            "unix"
-          ],
+          "platform": [],
           "targets": [
             "Unix Command"
           ],
@@ -65693,10 +65335,7 @@
             "wvu"
           ],
           "rank": "Unknown",
-          "platform": [
-            "linux",
-            "unix"
-          ],
+          "platform": [],
           "targets": [
             "Unix Command"
           ],
@@ -65730,10 +65369,7 @@
             "Spencer McIntyre"
           ],
           "rank": "Unknown",
-          "platform": [
-            "linux",
-            "unix"
-          ],
+          "platform": [],
           "targets": [
             "Unix Command"
           ],
@@ -68393,10 +68029,7 @@
             "wvu"
           ],
           "rank": "Unknown",
-          "platform": [
-            "python",
-            "unix"
-          ],
+          "platform": [],
           "targets": [
             "Master (Python payload)"
           ],
@@ -68452,10 +68085,7 @@
             "wvu"
           ],
           "rank": "Unknown",
-          "platform": [
-            "python",
-            "unix"
-          ],
+          "platform": [],
           "targets": [
             "Master (Python payload)"
           ],
@@ -68652,9 +68282,7 @@
             "Steven Laura"
           ],
           "rank": "Unknown",
-          "platform": [
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Secure Terminal Service"
           ],
@@ -68974,10 +68602,7 @@
             "Spencer McIntyre"
           ],
           "rank": "Unknown",
-          "platform": [
-            "linux",
-            "unix"
-          ],
+          "platform": [],
           "targets": [
             "Unix Command"
           ],
@@ -69137,10 +68762,7 @@
             "Ron Bowes"
           ],
           "rank": "Unknown",
-          "platform": [
-            "linux",
-            "unix"
-          ],
+          "platform": [],
           "targets": [
             "Unix Command"
           ],
@@ -69239,10 +68861,7 @@
             "Ron Bowes"
           ],
           "rank": "Unknown",
-          "platform": [
-            "linux",
-            "unix"
-          ],
+          "platform": [],
           "targets": [
             "Unix Command"
           ],
@@ -70430,10 +70049,7 @@
             "mekhalleh (RAMELLA Sebastien)"
           ],
           "rank": "Unknown",
-          "platform": [
-            "linux",
-            "unix"
-          ],
+          "platform": [],
           "targets": [
             "Linux Command"
           ],
@@ -70566,10 +70182,7 @@
             "h00die-gr3y"
           ],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Unix Command"
           ],
@@ -71404,9 +71017,7 @@
             "Shelby Pace"
           ],
           "rank": "Unknown",
-          "platform": [
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Automatic Target"
           ],
@@ -71439,10 +71050,7 @@
             "jbaines-r7"
           ],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Unix Command"
           ],
@@ -71475,10 +71083,7 @@
             "jbaines-r7"
           ],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Unix Command"
           ],
@@ -71543,9 +71148,7 @@
           "authors": [],
           "rank": "Unknown",
           "platform": [
-            "php",
-            "unix",
-            "linux"
+            "php"
           ],
           "targets": [
             "PHP",
@@ -71651,10 +71254,7 @@
             "wvu"
           ],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Unix Command"
           ],
@@ -72314,11 +71914,7 @@
           "description": "Pandora FMS is a monitoring solution that provides full observability for your organization's technology. This module exploits an command injection vulnerability in the `chromium-path` or `phantomjs-bin` directory setting at the application settings page of Pandora FMS. You need have admin access at the Pandora FMS Web application in order to execute this RCE. This access can be achieved by knowing the admin credentials to access the web application or leveraging a default password vulnerability in Pandora FMS that allows an attacker to access the Pandora FMS MySQL database, create a new admin user and gain administrative access to the Pandora FMS Web application. This attack can be remotely executed over the WAN as long as the MySQL services are exposed to the outside world. This issue affects Community, Free and Enterprise editions: - chromium-path: from v7.0NG.768 through <= v7.0NG.780 - phantomjs-bin: from v7.0NG.724 through <= v7.0NG.767 Note: use target setting 2 \"Tiny Reverse Netcat Command\" for versions <= v7.0NG.738",
           "authors": [],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux",
-            "php"
-          ],
+          "platform": [],
           "targets": [
             "PHP Command"
           ],
@@ -72452,10 +72048,7 @@
           "description": "This module exploits multiple vulnerabilities in the `zhttpd` binary (/bin/zhttpd) and `zcmd` binary (/bin/zcmd). It is present on more than 40 Zyxel routers and CPE devices. The remote code execution vulnerability can be exploited by chaining the local file disclosure vulnerability in the zhttpd binary that allows an unauthenticated attacker to read the entire configuration of the router via the vulnerable endpoint `/Export_Log?/data/zcfg_config.json`. With this information disclosure, the attacker can determine if the router is reachable via ssh and use the second vulnerability in the `zcmd` binary to derive the `supervisor` password exploiting a weak implementation of a password derivation algorithm using the device serial number. After exploitation, an attacker will be able to execute any command as user `supervisor`.",
           "authors": [],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Unix Command"
           ],
@@ -72825,10 +72418,7 @@
             "jheysel-r7"
           ],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Java Dropper"
           ],
@@ -72894,10 +72484,7 @@
           "description": "Terramaster chained exploit that performs session crafting to achieve escalated privileges that allows an attacker to access vulnerable code execution flaws. TOS versions 4.2.15 and below are affected. CVE-2021-45839 is exploited to obtain the first administrator's hash set up on the system as well as other information such as MAC address, by performing a request to the `/module/api.php?mobile/webNasIPS` endpoint. This information is used to craft an unauthenticated admin session using CVE-2021-45841 where an attacker can self-sign session cookies by knowing the target MAC address and the user password hash. Guest users (disabled by default) can be abused using a null/empty hash and allow an unauthenticated attacker to login as guest. Finally, CVE-2021-45837 is exploited to execute arbitrary commands as root by sending a specifically crafted input to vulnerable endpoint `/tos/index.php?app/del`.",
           "authors": [],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Unix Command"
           ],
@@ -72928,10 +72515,7 @@
           "description": "Terramaster chained exploit that performs session crafting to achieve escalated privileges that allows an attacker to access vulnerable code execution flaws. TOS versions 4.2.15 and below are affected. CVE-2021-45839 is exploited to obtain the first administrator's hash set up on the system as well as other information such as MAC address, by performing a request to the `/module/api.php?mobile/webNasIPS` endpoint. This information is used to craft an unauthenticated admin session using CVE-2021-45841 where an attacker can self-sign session cookies by knowing the target MAC address and the user password hash. Guest users (disabled by default) can be abused using a null/empty hash and allow an unauthenticated attacker to login as guest. Finally, CVE-2021-45837 is exploited to execute arbitrary commands as root by sending a specifically crafted input to vulnerable endpoint `/tos/index.php?app/del`.",
           "authors": [],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Unix Command"
           ],
@@ -72962,10 +72546,7 @@
           "description": "Terramaster chained exploit that performs session crafting to achieve escalated privileges that allows an attacker to access vulnerable code execution flaws. TOS versions 4.2.15 and below are affected. CVE-2021-45839 is exploited to obtain the first administrator's hash set up on the system as well as other information such as MAC address, by performing a request to the `/module/api.php?mobile/webNasIPS` endpoint. This information is used to craft an unauthenticated admin session using CVE-2021-45841 where an attacker can self-sign session cookies by knowing the target MAC address and the user password hash. Guest users (disabled by default) can be abused using a null/empty hash and allow an unauthenticated attacker to login as guest. Finally, CVE-2021-45837 is exploited to execute arbitrary commands as root by sending a specifically crafted input to vulnerable endpoint `/tos/index.php?app/del`.",
           "authors": [],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Unix Command"
           ],
@@ -72996,10 +72577,7 @@
           "description": "Terramaster chained exploit that performs session crafting to achieve escalated privileges that allows an attacker to access vulnerable code execution flaws. TOS versions 4.2.15 and below are affected. CVE-2021-45839 is exploited to obtain the first administrator's hash set up on the system as well as other information such as MAC address, by performing a request to the `/module/api.php?mobile/webNasIPS` endpoint. This information is used to craft an unauthenticated admin session using CVE-2021-45841 where an attacker can self-sign session cookies by knowing the target MAC address and the user password hash. Guest users (disabled by default) can be abused using a null/empty hash and allow an unauthenticated attacker to login as guest. Finally, CVE-2021-45837 is exploited to execute arbitrary commands as root by sending a specifically crafted input to vulnerable endpoint `/tos/index.php?app/del`.",
           "authors": [],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Unix Command"
           ],
@@ -73481,11 +73059,7 @@
           "description": "This module exploits Remote Code Execution vulnerability (CVE-2023-41892) in Craft CMS which is a popular content management system. Craft CMS versions between 4.0.0-RC1 - 4.4.14 are affected by this vulnerability allowing attackers to execute arbitrary code remotely, potentially compromising the security and integrity of the application. The vulnerability occurs using a PHP object creation in the `\\craft\\controllers\\ConditionsController` class which allows to run arbitrary PHP code by escalating the object creation calling some methods available in `\\GuzzleHttp\\Psr7\\FnStream`. Using this vulnerability in combination with The Imagick Extension and MSL which stands for Magick Scripting Language, a full RCE can be achieved. MSL is a built-in ImageMagick language that facilitates the reading of images, performance of image processing tasks, and writing of results back to the filesystem. This can be leveraged to create a dummy image containing malicious PHP code using the Imagick constructor class delivering a webshell that can be accessed by the attacker, thereby executing the malicious PHP code and gaining access to the system. Because of this, any remote attacker, without authentication, can exploit this vulnerability to gain access to the underlying operating system as the user that the web services are running as (typically www-data).",
           "authors": [],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux",
-            "php"
-          ],
+          "platform": [],
           "targets": [
             "PHP"
           ],
@@ -73923,10 +73497,7 @@
             "Emir Polat"
           ],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Unix In-Memory"
           ],
@@ -74415,10 +73986,7 @@
             "wvu"
           ],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Unix Command"
           ],
@@ -74452,10 +74020,7 @@
             "wvu"
           ],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Unix Command"
           ],
@@ -74489,10 +74054,7 @@
             "wvu"
           ],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Unix Command"
           ],
@@ -74754,9 +74316,7 @@
           "authors": [],
           "rank": "Unknown",
           "platform": [
-            "php",
-            "unix",
-            "linux"
+            "php"
           ],
           "targets": [
             "PHP",
@@ -74924,11 +74484,7 @@
           "description": "CONTEC's SolarView Series enables you to monitor and visualize solar power and is only available in Japan. This module exploits a command injection vulnerability on the SolarView Compact `v6.00` web application via vulnerable endpoint `downloader.php`. After exploitation, an attacker will have full access with the same user privileges under which the webserver is running (typically as user `contec`).",
           "authors": [],
           "rank": "Unknown",
-          "platform": [
-            "php",
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "PHP"
           ],
@@ -75164,10 +74720,7 @@
             "jbaines-r7"
           ],
           "rank": "Unknown",
-          "platform": [
-            "linux",
-            "unix"
-          ],
+          "platform": [],
           "targets": [
             "Unix Command"
           ],
@@ -75202,10 +74755,7 @@
             "jbaines-r7"
           ],
           "rank": "Unknown",
-          "platform": [
-            "linux",
-            "unix"
-          ],
+          "platform": [],
           "targets": [
             "Unix Command"
           ],
@@ -75239,10 +74789,7 @@
             "Spencer McIntyre"
           ],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Unix Command"
           ],
@@ -75276,9 +74823,7 @@
             "Grant Willcox"
           ],
           "rank": "Unknown",
-          "platform": [
-            "python"
-          ],
+          "platform": [],
           "targets": [
             "Python Dropper"
           ],
@@ -75312,11 +74857,7 @@
             "numan türle"
           ],
           "rank": "Unknown",
-          "platform": [
-            "php",
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Automatic (PHP In-Memory)"
           ],
@@ -75351,10 +74892,7 @@
             "wvu"
           ],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Unix Command"
           ],
@@ -75715,10 +75253,7 @@
             "Christophe De La Fuente"
           ],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Unix Command"
           ],
@@ -75752,10 +75287,7 @@
             "Christophe De La Fuente"
           ],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Unix Command"
           ],
@@ -75878,10 +75410,7 @@
             "Steven Seeley"
           ],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Unix (In-Memory)"
           ],
@@ -76026,10 +75555,7 @@
             "Cale Black"
           ],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Unix In-Memory"
           ],
@@ -76070,10 +75596,7 @@
             "Cale Black"
           ],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Unix In-Memory"
           ],
@@ -76114,10 +75637,7 @@
             "Cale Black"
           ],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Unix In-Memory"
           ],
@@ -76538,10 +76058,7 @@
           "description": "This module exploits an unauthenticated remote code-execution vulnerability in TerraMaster TOS 4.2.06 and lower via shell metacharacters in the Event parameter at vulnerable endpoint `include/makecvs.php` during CSV creation. Any unauthenticated user can therefore execute commands on the system under the same privileges as the web application, which typically runs under root at the TerraMaster Operating System.",
           "authors": [],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "PHP"
           ],
@@ -76572,10 +76089,7 @@
           "description": "This module exploits an unauthenticated remote code-execution vulnerability in TerraMaster TOS 4.2.06 and lower via shell metacharacters in the Event parameter at vulnerable endpoint `include/makecvs.php` during CSV creation. Any unauthenticated user can therefore execute commands on the system under the same privileges as the web application, which typically runs under root at the TerraMaster Operating System.",
           "authors": [],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "PHP"
           ],
@@ -76642,10 +76156,7 @@
             "je5442804"
           ],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Linux (dropper)"
           ],
@@ -76815,9 +76326,7 @@
             "jbaines-r7"
           ],
           "rank": "Unknown",
-          "platform": [
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Linux Dropper"
           ],
@@ -76850,9 +76359,7 @@
             "jbaines-r7"
           ],
           "rank": "Unknown",
-          "platform": [
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Linux Dropper"
           ],
@@ -77045,10 +76552,7 @@
           "description": "This module exploits an unauthenticated remote code execution vulnerability in TerraMaster TOS 4.2.29 and lower by chaining two existing vulnerabilities, CVE-2022-24990 \"Leaking sensitive information\" and CVE-2022-24989, \"Authenticated remote code execution\". Exploiting vulnerable endpoint `api.php?mobile/webNasIPS` leaking sensitive information such as admin password hash and mac address, the attacker can achieve unauthenticated access and use another vulnerable endpoint `api.php?mobile/createRaid` with POST parameters `raidtype` and `diskstring` to execute remote code as root on TerraMaster NAS devices.",
           "authors": [],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Unix Command"
           ],
@@ -77079,10 +76583,7 @@
           "description": "This module exploits an unauthenticated remote code execution vulnerability in TerraMaster TOS 4.2.29 and lower by chaining two existing vulnerabilities, CVE-2022-24990 \"Leaking sensitive information\" and CVE-2022-24989, \"Authenticated remote code execution\". Exploiting vulnerable endpoint `api.php?mobile/webNasIPS` leaking sensitive information such as admin password hash and mac address, the attacker can achieve unauthenticated access and use another vulnerable endpoint `api.php?mobile/createRaid` with POST parameters `raidtype` and `diskstring` to execute remote code as root on TerraMaster NAS devices.",
           "authors": [],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Unix Command"
           ],
@@ -77675,10 +77176,7 @@
             "wvu"
           ],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Unix Command"
           ],
@@ -77713,10 +77211,7 @@
             "wvu"
           ],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Unix Command"
           ],
@@ -79261,10 +78756,7 @@
             "wvu"
           ],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Unix Command"
           ],
@@ -79362,11 +78854,7 @@
             "Jakub Kramarz"
           ],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux",
-            "php"
-          ],
+          "platform": [],
           "targets": [
             "Unix Command"
           ],
@@ -79397,11 +78885,7 @@
           "description": "Chamilo is an e-learning platform, also called Learning Management Systems (LMS). This module exploits an unauthenticated remote command execution vulnerability that affects Chamilo versions `1.11.18` and below (CVE-2023-34960). Due to a functionality called Chamilo Rapid to easily convert PowerPoint slides to courses on Chamilo, it is possible for an unauthenticated remote attacker to execute arbitrary commands at OS level using a malicious SOAP request at the vulnerable endpoint `/main/webservices/additional_webservices.php`.",
           "authors": [],
           "rank": "Unknown",
-          "platform": [
-            "php",
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "PHP"
           ],
@@ -79468,10 +78952,7 @@
             "Rich Warren"
           ],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Unix Command"
           ],
@@ -79635,16 +79116,13 @@
       "modules": [
         {
           "module_path": "exploits/linux/http/mailcleaner_exec",
-          "name": "Unknown",
+          "name": "Mailcleaner Remote Code Execution",
           "description": "This module exploits the command injection vulnerability of MailCleaner Community Edition product. An authenticated user can execute an operating system command under the context of the web server user which is root. /admin/managetracing/search/search endpoint takes several user inputs and then pass them to the internal service which is responsible for executing operating system command. One of the user input is being passed to the service without proper validation. That cause a command injection vulnerability.",
           "authors": [
             "Mehmet Ince <mehmet@mehmetince.net>"
           ],
           "rank": "Unknown",
-          "platform": [
-            "python",
-            "unix"
-          ],
+          "platform": [],
           "targets": [
             "Python payload"
           ],
@@ -79681,10 +79159,7 @@
             "wvu"
           ],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Unix Command"
           ],
@@ -80249,10 +79724,7 @@
             "h00die"
           ],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Unix Command"
           ],
@@ -80287,10 +79759,7 @@
             "h00die"
           ],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Unix Command"
           ],
@@ -80325,10 +79794,7 @@
             "h00die"
           ],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Unix Command"
           ],
@@ -80428,10 +79894,7 @@
             "jheysel-r7"
           ],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Unix Command"
           ],
@@ -80465,10 +79928,7 @@
             "jheysel-r7"
           ],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Unix Command"
           ],
@@ -80570,11 +80030,7 @@
             "bAu"
           ],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux",
-            "python"
-          ],
+          "platform": [],
           "targets": [
             "Unix Command"
           ],
@@ -80644,10 +80100,7 @@
             "jbaines-r7"
           ],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Unix Command"
           ],
@@ -80771,10 +80224,7 @@
             "wvu"
           ],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Automatic (Unix In-Memory)"
           ],
@@ -81006,7 +80456,7 @@
       "modules": [
         {
           "module_path": "exploits/linux/http/vcms_upload",
-          "name": "Unknown",
+          "name": "V-CMS PHP File Upload and Execute",
           "description": "This module exploits a vulnerability found on V-CMS's inline image upload feature. The problem is due to the inline_image_upload.php file not checking the file type before saving it on the web server. This allows any malicious user to upload a script (such as PHP) without authentication, and then execute it with a GET request. The issue is fixed in 1.1 by checking the extension name. By default, 1.1 only allows jpg, jpeg, png, gif, bmp, but it is still possible to upload a PHP file as one of those extension names, which may still be leveraged in an attack.",
           "authors": [
             "AutoSec Tools",
@@ -81493,10 +80943,7 @@
             "Numan Türle"
           ],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Unix Command"
           ],
@@ -81620,10 +81067,7 @@
             "wvu"
           ],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Unix Command"
           ],
@@ -81657,10 +81101,7 @@
             "wvu"
           ],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Unix Command"
           ],
@@ -82787,10 +82228,7 @@
           "description": "This module exploits an undocumented backdoor vulnerability in the Optergy Proton and Enterprise Building Management System (BMS) applications. Versions `2.0.3a` and below are vulnerable. Attackers can exploit this issue by directly navigating to an undocumented backdoor script called Console.jsp in the tools directory and gain full system access. Successful exploitation results in `root` command execution using `sudo` as user `optergy`.",
           "authors": [],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Unix Command"
           ],
@@ -82825,10 +82263,7 @@
             "jbaines-r7"
           ],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Unix Command"
           ],
@@ -82863,10 +82298,7 @@
             "wvu"
           ],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Unix Command"
           ],
@@ -82968,10 +82400,7 @@
           "description": "Multiple TOTOLINK network products contain a command insertion vulnerability in setting/setTracerouteCfg. This vulnerability allows an attacker to execute arbitrary commands through the \"command\" parameter. After exploitation, an attacker will have full access with the same user privileges under which the webserver is running (typically as user `root`, ;-). The following TOTOLINK network products and firmware are vulnerable: - Wireless Gigabit Router model X5000R with firmware X5000R_V9.1.0u.6118_B20201102.zip; - Wireless Gigabit Router model A7000R with firmware A7000R_V9.1.0u.6115_B20201022.zip; - Wireless Gigabit Router model A3700R with firmware A3700R_V9.1.2u.6134_B20201202.zip; - Wireless N Router model N200RE V5 with firmware N200RE_V5_V9.3.5u.6095_B20200916.zip; - Wireless N Router model N200RE V5 with firmware N200RE_V5_V9.3.5u.6139_B20201216.zip; - Wireless N Router model N350RT with firmware N350RT_V9.3.5u.6095_B20200916.zip; - Wireless N Router model N350RT with firmware N350RT_V9.3.5u.6139_B20201216.zip; - Wireless Extender model EX1200L with firmware EX1200L_V9.3.5u.6146_B20201023.zip; and - probably more looking at the scale of impacted devices :-(",
           "authors": [],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Unix Command"
           ],
@@ -83277,10 +82706,7 @@
           "description": "This module exploits a command injection vulnerability in the Linear eMerge E3-Series Access Controller. The Linear eMerge E3 versions `1.00-06` and below are vulnerable to unauthenticated command injection in card_scan_decoder.php via the `No` and `door` HTTP GET parameter. Successful exploitation results in command execution as the `root` user.",
           "authors": [],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Unix Command"
           ],
@@ -83474,9 +82900,7 @@
           "authors": [],
           "rank": "Unknown",
           "platform": [
-            "php",
-            "unix",
-            "linux"
+            "php"
           ],
           "targets": [
             "PHP",
@@ -83648,10 +83072,7 @@
             "Heyder Andrade"
           ],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Unix Command"
           ],
@@ -84081,9 +83502,7 @@
             "Shelby Pace"
           ],
           "rank": "Unknown",
-          "platform": [
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Linux Dropper"
           ],
@@ -84738,10 +84157,7 @@
             "Erik Wynter"
           ],
           "rank": "Unknown",
-          "platform": [
-            "linux",
-            "unix"
-          ],
+          "platform": [],
           "targets": [
             "Linux (x86)"
           ],
@@ -84772,10 +84188,7 @@
           "description": "A command injection vulnerability exists in multiple GL.iNet network products, allowing an attacker to inject and execute arbitrary shell commands via JSON parameters at the `gl_system_log` and `gl_crash_log` interface in the `logread` module. This exploit requires post-authentication using the `Admin-Token` cookie/sessionID (`SID`), typically stolen by the attacker. However, by chaining this exploit with vulnerability CVE-2023-50919, one can bypass the Nginx authentication through a `Lua` string pattern matching and SQL injection vulnerability. The `Admin-Token` cookie/`SID` can be retrieved without knowing a valid username and password. The following GL.iNet network products are vulnerable: - A1300, AX1800, AXT1800, MT3000, MT2500/MT2500A: v4.0.0 < v4.5.0; - MT6000: v4.5.0 - v4.5.3; - MT1300, MT300N-V2, AR750S, AR750, AR300M, AP1300, B1300: v4.3.7; - E750/E750V2, MV1000: v4.3.8; - X3000: v4.0.0 - v4.4.2; - XE3000: v4.0.0 - v4.4.3; - SFT1200: v4.3.6; - and potentially others (just try ;-) NOTE: Staged Meterpreter payloads might core dump on the target, so use stage-less Meterpreter payloads when using the Linux Dropper target.",
           "authors": [],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Unix Command"
           ],
@@ -84806,10 +84219,7 @@
           "description": "A command injection vulnerability exists in multiple GL.iNet network products, allowing an attacker to inject and execute arbitrary shell commands via JSON parameters at the `gl_system_log` and `gl_crash_log` interface in the `logread` module. This exploit requires post-authentication using the `Admin-Token` cookie/sessionID (`SID`), typically stolen by the attacker. However, by chaining this exploit with vulnerability CVE-2023-50919, one can bypass the Nginx authentication through a `Lua` string pattern matching and SQL injection vulnerability. The `Admin-Token` cookie/`SID` can be retrieved without knowing a valid username and password. The following GL.iNet network products are vulnerable: - A1300, AX1800, AXT1800, MT3000, MT2500/MT2500A: v4.0.0 < v4.5.0; - MT6000: v4.5.0 - v4.5.3; - MT1300, MT300N-V2, AR750S, AR750, AR300M, AP1300, B1300: v4.3.7; - E750/E750V2, MV1000: v4.3.8; - X3000: v4.0.0 - v4.4.2; - XE3000: v4.0.0 - v4.4.3; - SFT1200: v4.3.6; - and potentially others (just try ;-) NOTE: Staged Meterpreter payloads might core dump on the target, so use stage-less Meterpreter payloads when using the Linux Dropper target.",
           "authors": [],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Unix Command"
           ],
@@ -84940,9 +84350,7 @@
           "authors": [],
           "rank": "Unknown",
           "platform": [
-            "php",
-            "unix",
-            "linux"
+            "php"
           ],
           "targets": [
             "PHP",
@@ -84980,10 +84388,7 @@
             "wvu"
           ],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Unix In-Memory"
           ],
@@ -85019,7 +84424,7 @@
           "rank": "Unknown",
           "platform": [],
           "targets": [
-            "Linux "
+            "Linux"
           ],
           "privileged": false,
           "disclosure_date": "2023-01-29",
@@ -85053,10 +84458,7 @@
             "David Cash <david.cash@nccgroup.com>"
           ],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Unix In-Memory"
           ],
@@ -85089,10 +84491,7 @@
             "jbaines-r7"
           ],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Shell Dropper"
           ],
@@ -85119,19 +84518,16 @@
       "modules": [
         {
           "module_path": "exploits/linux/http/wepresent_cmd_injection",
-          "name": "Unknown",
+          "name": "Barco WePresent file_transfer.cgi Command Injection",
           "description": "This module exploits an unauthenticated remote command injection vulnerability found in Barco WePresent and related OEM'ed products. The vulnerability is triggered via an HTTP POST request to the file_transfer.cgi endpoint.",
           "authors": [],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Unix In-Memory"
           ],
           "privileged": false,
-          "disclosure_date": "",
+          "disclosure_date": "2019-04-30",
           "references": [],
           "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/linux/http/wepresent_cmd_injection.rb",
           "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/linux/http/wepresent_cmd_injection.rb",
@@ -85191,11 +84587,7 @@
           "description": "Pandora FMS is a monitoring solution that provides full observability for your organization's technology. This module exploits an command injection vulnerability in the LDAP authentication mechanism of Pandora FMS. You need have admin access at the Pandora FMS Web application in order to execute this RCE. This access can be achieved leveraging a default password vulnerability in Pandora FMS that allows an attacker to access the Pandora FMS MySQL database, create a new admin user and gain administrative access to the Pandora FMS Web application. This attack can be remotely executed over the WAN as long as the MySQL services are exposed to the outside world. This issue affects Community, Free and Enterprise editions: from v7.0NG.718 through <= v7.0NG.777.4",
           "authors": [],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux",
-            "php"
-          ],
+          "platform": [],
           "targets": [
             "PHP Command"
           ],
@@ -85229,10 +84621,7 @@
             "sfewer-r7"
           ],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [],
           "privileged": true,
           "disclosure_date": "2025-11-14",
@@ -85264,10 +84653,7 @@
             "sfewer-r7"
           ],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [],
           "privileged": true,
           "disclosure_date": "2025-11-14",
@@ -85323,10 +84709,7 @@
             "jbaines-r7"
           ],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Unix Command"
           ],
@@ -85360,10 +84743,7 @@
             "jbaines-r7"
           ],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Unix Command"
           ],
@@ -85948,10 +85328,7 @@
           "description": "A command injection vulnerability exists in multiple D-Link network products, allowing an attacker to inject arbitrary command to the UPnP via a crafted M-SEARCH packet. Universal Plug and Play (UPnP), by default is enabled in most D-Link devices, on the port 1900. An attacker can perform a remote command execution by injecting the payload into the `Search Target` (ST) field of the SSDP M-SEARCH discover packet. After successful exploitation, an attacker will have full access with `root` user privileges. NOTE: Staged meterpreter payloads might core dump on the target, so use stage-less meterpreter payloads when using the Linux Dropper target. Some D-Link devices do not have the `wget` command so configure `echo` as flavor with the command set CMDSTAGER::FLAVOR echo. The following D-Link network products and firmware are vulnerable: - D-Link Router model GO-RT-AC750 revisions Ax with firmware v1.01 or older; - D-Link Router model DIR-300 revisions Ax with firmware v1.06 or older; - D-Link Router model DIR-300 revisions Bx with firmware v2.15 or older; - D-Link Router model DIR-600 revisions Bx with firmware v2.18 or older; - D-Link Router model DIR-645 revisions Ax with firmware v1.05 or older; - D-Link Router model DIR-815 revisions Bx with firmware v1.04 or older; - D-Link Router model DIR-816L revisions Bx with firmware v2.06 or older; - D-Link Router model DIR-817LW revisions Ax with firmware v1.04b01_hotfix or older; - D-Link Router model DIR-818LW revisions Bx with firmware v2.05b03_Beta08 or older; - D-Link Router model DIR-822 revisions Bx with firmware v2.03b01 or older; - D-Link Router model DIR-822 revisions Cx with firmware v3.12b04 or older; - D-Link Router model DIR-823 revisions Ax with firmware v1.00b06_Beta or older; - D-Link Router model DIR-845L revisions Ax with firmware v1.02b05 or older; - D-Link Router model DIR-860L revisions Ax with firmware v1.12b05 or older; - D-Link Router model DIR-859 revisions Ax with firmware v1.06b01Beta01 or older; - D-Link Router model DIR-860L revisions Ax with firmware v1.10b04 or older; - D-Link Router model DIR-860L revisions Bx with firmware v2.03b03 or older; - D-Link Router model DIR-865L revisions Ax with firmware v1.07b01 or older; - D-Link Router model DIR-868L revisions Ax with firmware v1.12b04 or older; - D-Link Router model DIR-868L revisions Bx with firmware v2.05b02 or older; - D-Link Router model DIR-869 revisions Ax with firmware v1.03b02Beta02 or older; - D-Link Router model DIR-880L revisions Ax with firmware v1.08b04 or older; - D-Link Router model DIR-890L/R revisions Ax with firmware v1.11b01_Beta01 or older; - D-Link Router model DIR-885L/R revisions Ax with firmware v1.12b05 or older; - D-Link Router model DIR-895L/R revisions Ax with firmware v1.12b10 or older; - probably more looking at the scale of impacted devices :-(",
           "authors": [],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Unix Command"
           ],
@@ -85985,10 +85362,7 @@
             "nstarke"
           ],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Unix In-Memory"
           ],
@@ -86051,10 +85425,7 @@
           "description": "A command injection vulnerability exists in multiple D-Link network products, allowing an attacker to inject arbitrary command to the UPnP via a crafted M-SEARCH packet. Universal Plug and Play (UPnP), by default is enabled in most D-Link devices, on the port 1900. An attacker can perform a remote command execution by injecting the payload into the `Search Target` (ST) field of the SSDP M-SEARCH discover packet. After successful exploitation, an attacker will have full access with `root` user privileges. NOTE: Staged meterpreter payloads might core dump on the target, so use stage-less meterpreter payloads when using the Linux Dropper target. Some D-Link devices do not have the `wget` command so configure `echo` as flavor with the command set CMDSTAGER::FLAVOR echo. The following D-Link network products and firmware are vulnerable: - D-Link Router model GO-RT-AC750 revisions Ax with firmware v1.01 or older; - D-Link Router model DIR-300 revisions Ax with firmware v1.06 or older; - D-Link Router model DIR-300 revisions Bx with firmware v2.15 or older; - D-Link Router model DIR-600 revisions Bx with firmware v2.18 or older; - D-Link Router model DIR-645 revisions Ax with firmware v1.05 or older; - D-Link Router model DIR-815 revisions Bx with firmware v1.04 or older; - D-Link Router model DIR-816L revisions Bx with firmware v2.06 or older; - D-Link Router model DIR-817LW revisions Ax with firmware v1.04b01_hotfix or older; - D-Link Router model DIR-818LW revisions Bx with firmware v2.05b03_Beta08 or older; - D-Link Router model DIR-822 revisions Bx with firmware v2.03b01 or older; - D-Link Router model DIR-822 revisions Cx with firmware v3.12b04 or older; - D-Link Router model DIR-823 revisions Ax with firmware v1.00b06_Beta or older; - D-Link Router model DIR-845L revisions Ax with firmware v1.02b05 or older; - D-Link Router model DIR-860L revisions Ax with firmware v1.12b05 or older; - D-Link Router model DIR-859 revisions Ax with firmware v1.06b01Beta01 or older; - D-Link Router model DIR-860L revisions Ax with firmware v1.10b04 or older; - D-Link Router model DIR-860L revisions Bx with firmware v2.03b03 or older; - D-Link Router model DIR-865L revisions Ax with firmware v1.07b01 or older; - D-Link Router model DIR-868L revisions Ax with firmware v1.12b04 or older; - D-Link Router model DIR-868L revisions Bx with firmware v2.05b02 or older; - D-Link Router model DIR-869 revisions Ax with firmware v1.03b02Beta02 or older; - D-Link Router model DIR-880L revisions Ax with firmware v1.08b04 or older; - D-Link Router model DIR-890L/R revisions Ax with firmware v1.11b01_Beta01 or older; - D-Link Router model DIR-885L/R revisions Ax with firmware v1.12b05 or older; - D-Link Router model DIR-895L/R revisions Ax with firmware v1.12b10 or older; - probably more looking at the scale of impacted devices :-(",
           "authors": [],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Unix Command"
           ],
@@ -86084,10 +85455,7 @@
           "description": "A command injection vulnerability exists in multiple D-Link network products, allowing an attacker to inject arbitrary command to the UPnP via a crafted M-SEARCH packet. Universal Plug and Play (UPnP), by default is enabled in most D-Link devices, on the port 1900. An attacker can perform a remote command execution by injecting the payload into the `Search Target` (ST) field of the SSDP M-SEARCH discover packet. After successful exploitation, an attacker will have full access with `root` user privileges. NOTE: Staged meterpreter payloads might core dump on the target, so use stage-less meterpreter payloads when using the Linux Dropper target. Some D-Link devices do not have the `wget` command so configure `echo` as flavor with the command set CMDSTAGER::FLAVOR echo. The following D-Link network products and firmware are vulnerable: - D-Link Router model GO-RT-AC750 revisions Ax with firmware v1.01 or older; - D-Link Router model DIR-300 revisions Ax with firmware v1.06 or older; - D-Link Router model DIR-300 revisions Bx with firmware v2.15 or older; - D-Link Router model DIR-600 revisions Bx with firmware v2.18 or older; - D-Link Router model DIR-645 revisions Ax with firmware v1.05 or older; - D-Link Router model DIR-815 revisions Bx with firmware v1.04 or older; - D-Link Router model DIR-816L revisions Bx with firmware v2.06 or older; - D-Link Router model DIR-817LW revisions Ax with firmware v1.04b01_hotfix or older; - D-Link Router model DIR-818LW revisions Bx with firmware v2.05b03_Beta08 or older; - D-Link Router model DIR-822 revisions Bx with firmware v2.03b01 or older; - D-Link Router model DIR-822 revisions Cx with firmware v3.12b04 or older; - D-Link Router model DIR-823 revisions Ax with firmware v1.00b06_Beta or older; - D-Link Router model DIR-845L revisions Ax with firmware v1.02b05 or older; - D-Link Router model DIR-860L revisions Ax with firmware v1.12b05 or older; - D-Link Router model DIR-859 revisions Ax with firmware v1.06b01Beta01 or older; - D-Link Router model DIR-860L revisions Ax with firmware v1.10b04 or older; - D-Link Router model DIR-860L revisions Bx with firmware v2.03b03 or older; - D-Link Router model DIR-865L revisions Ax with firmware v1.07b01 or older; - D-Link Router model DIR-868L revisions Ax with firmware v1.12b04 or older; - D-Link Router model DIR-868L revisions Bx with firmware v2.05b02 or older; - D-Link Router model DIR-869 revisions Ax with firmware v1.03b02Beta02 or older; - D-Link Router model DIR-880L revisions Ax with firmware v1.08b04 or older; - D-Link Router model DIR-890L/R revisions Ax with firmware v1.11b01_Beta01 or older; - D-Link Router model DIR-885L/R revisions Ax with firmware v1.12b05 or older; - D-Link Router model DIR-895L/R revisions Ax with firmware v1.12b10 or older; - probably more looking at the scale of impacted devices :-(",
           "authors": [],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Unix Command"
           ],
@@ -86177,10 +85545,7 @@
             "jbaines-r7"
           ],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Unix Command"
           ],
@@ -86628,9 +85993,7 @@
             "bcook-r7"
           ],
           "rank": "Unknown",
-          "platform": [
-            "osx"
-          ],
+          "platform": [],
           "targets": [
             "Mac OS X"
           ],
@@ -87223,9 +86586,7 @@
           ],
           "rank": "Unknown",
           "platform": [
-            "osx",
-            "python",
-            "unix"
+            "osx"
           ],
           "targets": [
             "Mac OS X x64 (Native Payload)",
@@ -87691,10 +87052,7 @@
             "Erik Wynter"
           ],
           "rank": "Unknown",
-          "platform": [
-            "linux",
-            "unix"
-          ],
+          "platform": [],
           "targets": [
             "Linux (x86)"
           ],
@@ -89055,7 +88413,7 @@
       "modules": [
         {
           "module_path": "exploits/unix/webapp/libretto_upload_exec",
-          "name": "Unknown",
+          "name": "LibrettoCMS File Manager Arbitary File Upload Vulnerability",
           "description": "This module exploits a file upload vulnerability found in LibrettoCMS 1.1.7, and possibly prior. Attackers can bypass the file extension check and abuse the upload feature in order to upload a malicious PHP file without authentication, which results in arbitrary remote code execution.",
           "authors": [
             "CWH",
@@ -89128,10 +88486,7 @@
             "wvu"
           ],
           "rank": "Unknown",
-          "platform": [
-            "php",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "PHP Dropper"
           ],
@@ -89402,11 +88757,7 @@
             "wvu"
           ],
           "rank": "Unknown",
-          "platform": [
-            "php",
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Automatic (PHP In-Memory)"
           ],
@@ -90211,9 +89562,7 @@
           "description": "The file agc/manager_send.php in the VICIdial web application uses unsanitized user input as part of a command that is executed using the PHP passthru() function. A valid username, password and session are needed to access the injection point. Fortunately, VICIdial has two built-in accounts with default passwords and the manager_send.php file has a SQL injection vulnerability that can be used to bypass the session check as long as at least one session has been created at some point in time. In case there isn't any valid session, the user can provide astGUIcient credentials in order to create one. The results of the injected commands are returned as part of the response from the web server. Affected versions include 2.7RC1, 2.7, and 2.8-403a. Other versions are likely affected as well. The default credentials used by Vicidial are VDCL/donotedit and VDAD/donotedit.",
           "authors": [],
           "rank": "Unknown",
-          "platform": [
-            "unix"
-          ],
+          "platform": [],
           "targets": [
             "CMD"
           ],
@@ -90243,9 +89592,7 @@
           "description": "The file agc/manager_send.php in the VICIdial web application uses unsanitized user input as part of a command that is executed using the PHP passthru() function. A valid username, password and session are needed to access the injection point. Fortunately, VICIdial has two built-in accounts with default passwords and the manager_send.php file has a SQL injection vulnerability that can be used to bypass the session check as long as at least one session has been created at some point in time. In case there isn't any valid session, the user can provide astGUIcient credentials in order to create one. The results of the injected commands are returned as part of the response from the web server. Affected versions include 2.7RC1, 2.7, and 2.8-403a. Other versions are likely affected as well. The default credentials used by Vicidial are VDCL/donotedit and VDAD/donotedit.",
           "authors": [],
           "rank": "Unknown",
-          "platform": [
-            "unix"
-          ],
+          "platform": [],
           "targets": [
             "CMD"
           ],
@@ -90279,8 +89626,8 @@
           ],
           "rank": "Unknown",
           "platform": [
-            "linux",
-            "unix"
+            "unix",
+            "linux"
           ],
           "targets": [
             "nix Command",
@@ -91302,10 +90649,7 @@
             "wvu"
           ],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Unix Command"
           ],
@@ -91337,10 +90681,7 @@
             "wvu"
           ],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Unix Command"
           ],
@@ -91466,9 +90807,7 @@
             "rubina119"
           ],
           "rank": "Unknown",
-          "platform": [
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Zimbra 8.0.2 / Linux"
           ],
@@ -92245,7 +91584,7 @@
       "modules": [
         {
           "module_path": "exploits/unix/webapp/havalite_upload_exec",
-          "name": "Unknown",
+          "name": "Havalite CMS Arbitary File Upload Vulnerability",
           "description": "This module exploits a file upload vulnerability found in Havalite CMS 1.1.7, and possibly prior. Attackers can abuse the upload feature in order to upload a malicious PHP file without authentication, which results in arbitrary remote code execution.",
           "authors": [
             "CWH",
@@ -92420,10 +91759,7 @@
             "Anastasios Stasinopoulos"
           ],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Automatic (Linux Dropper)"
           ],
@@ -92458,10 +91794,7 @@
             "wvu"
           ],
           "rank": "Unknown",
-          "platform": [
-            "php",
-            "unix"
-          ],
+          "platform": [],
           "targets": [
             "PHP In-Memory"
           ],
@@ -92589,7 +91922,7 @@
       "modules": [
         {
           "module_path": "exploits/unix/webapp/projectpier_upload_exec",
-          "name": "Unknown",
+          "name": "Project Pier Arbitrary File Upload Vulnerability",
           "description": "This module exploits a vulnerability found in Project Pier. The application's uploading tool does not require any authentication, which allows a malicious user to upload an arbitrary file onto the web server, and then cause remote code execution by simply requesting it. This module is known to work against Apache servers due to the way it handles an extension name, but the vulnerability may not be exploitable on others.",
           "authors": [
             "BlackHawk",
@@ -92694,10 +92027,7 @@
             "Anastasios Stasinopoulos (@ancst)"
           ],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Automatic (Linux Dropper)"
           ],
@@ -94005,10 +93335,7 @@
           "description": "RaspAP is feature-rich wireless router software that just works on many popular Debian-based devices, including the Raspberry Pi. A Command Injection vulnerability in RaspAP versions 2.8.0 thru 2.8.7 allows unauthenticated attackers to execute arbitrary commands in the context of the user running RaspAP via the cfg_id parameter in /ajax/openvpn/activate_ovpncfg.php and /ajax/openvpn/del_ovpncfg.php. Successfully tested against RaspAP 2.8.0 and 2.8.7.",
           "authors": [],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "linux"
-          ],
+          "platform": [],
           "targets": [
             "Unix Command"
           ],
@@ -94146,10 +93473,7 @@
             "jbaines-r7"
           ],
           "rank": "Unknown",
-          "platform": [
-            "unix",
-            "bsd"
-          ],
+          "platform": [],
           "targets": [
             "Unix Command"
           ],
