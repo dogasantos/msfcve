@@ -1,12 +1,12 @@
 {
   "metadata": {
-    "generated_at": "2026-01-13T00:13:36.805705Z",
+    "generated_at": "2026-01-14T00:16:58.167176Z",
     "source": "Metasploit Framework",
     "source_url": "https://github.com/rapid7/metasploit-framework",
-    "total_modules_scanned": 4330,
-    "modules_with_cves": 2997,
-    "total_cves": 3077,
-    "total_module_cve_mappings": 3461
+    "total_modules_scanned": 4331,
+    "modules_with_cves": 2998,
+    "total_cves": 3078,
+    "total_module_cve_mappings": 3462
   },
   "cves": {
     "CVE-1978-1234": {
@@ -13711,6 +13711,43 @@
             "set LPORT <your_port>",
             "set PAYLOAD <payload>",
             "set TARGET <target_index>",
+            "exploit"
+          ]
+        }
+      ]
+    },
+    "CVE-2025-68613": {
+      "modules": [
+        {
+          "module_path": "exploits/multi/http/n8n_workflow_expression_rce",
+          "name": "n8n Workflow Expression Remote Code Execution",
+          "description": "This module exploits a critical remote code execution vulnerability (CVE-2025-68613) in the n8n workflow automation platform. The vulnerability exists in the workflow expression evaluation system where user-supplied expressions enclosed in {{",
+          "authors": [
+            "Lukas Johannes Möller"
+          ],
+          "rank": "Unknown",
+          "platform": [
+            "unix",
+            "linux",
+            "win"
+          ],
+          "targets": [
+            "Unix/Linux Command"
+          ],
+          "privileged": false,
+          "disclosure_date": "2025-06-10",
+          "references": [],
+          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/multi/http/n8n_workflow_expression_rce.rb",
+          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/multi/http/n8n_workflow_expression_rce.rb",
+          "usage_commands": [
+            "use exploits/multi/http/n8n_workflow_expression_rce",
+            "show options",
+            "show targets",
+            "set RHOSTS <target>",
+            "set RPORT <port>",
+            "set LHOST <your_ip>",
+            "set LPORT <your_port>",
+            "set PAYLOAD <payload>",
             "exploit"
           ]
         }
