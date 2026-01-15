@@ -1,12 +1,12 @@
 {
   "metadata": {
-    "generated_at": "2026-01-14T00:16:58.167176Z",
+    "generated_at": "2026-01-15T00:15:45.248923Z",
     "source": "Metasploit Framework",
     "source_url": "https://github.com/rapid7/metasploit-framework",
-    "total_modules_scanned": 4331,
-    "modules_with_cves": 2998,
-    "total_cves": 3078,
-    "total_module_cve_mappings": 3462
+    "total_modules_scanned": 4335,
+    "modules_with_cves": 2999,
+    "total_cves": 3079,
+    "total_module_cve_mappings": 3463
   },
   "cves": {
     "CVE-1978-1234": {
@@ -74203,6 +74203,43 @@
           "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/linux/http/foreman_openstack_satellite_code_exec.rb",
           "usage_commands": [
             "use exploits/linux/http/foreman_openstack_satellite_code_exec",
+            "show options",
+            "show targets",
+            "set RHOSTS <target>",
+            "set RPORT <port>",
+            "set LHOST <your_ip>",
+            "set LPORT <your_port>",
+            "set PAYLOAD <payload>",
+            "exploit"
+          ]
+        }
+      ]
+    },
+    "CVE-2025-67888": {
+      "modules": [
+        {
+          "module_path": "exploits/linux/http/control_web_panel_api_cmd_exec",
+          "name": "Control Web Panel /admin/index.php Unauthenticated RCE",
+          "description": "Control Web Panel (CWP) versions <= 0.9.8.1208 are vulnerable to unauthenticated OS command injection. User input passed via the \"key\" GET parameter to /admin/index.php (when the \"api\" parameter is set) is not properly sanitized before being used to execute OS commands. This can be exploited by unauthenticated attackers to inject and execute arbitrary OS commands with the privileges of the root user on the web server. Successful exploitation usually requires \"Softaculous\" and/or \"SitePad\" to be installed through the Scripts Manager.",
+          "authors": [
+            "Lukas Johannes Möller",
+            "Egidio Romano"
+          ],
+          "rank": "Unknown",
+          "platform": [
+            "linux",
+            "unix"
+          ],
+          "targets": [
+            "Unix Command"
+          ],
+          "privileged": true,
+          "disclosure_date": "2025-12-16",
+          "references": [],
+          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/linux/http/control_web_panel_api_cmd_exec.rb",
+          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/linux/http/control_web_panel_api_cmd_exec.rb",
+          "usage_commands": [
+            "use exploits/linux/http/control_web_panel_api_cmd_exec",
             "show options",
             "show targets",
             "set RHOSTS <target>",
