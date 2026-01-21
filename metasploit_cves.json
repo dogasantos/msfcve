@@ -1,12 +1,12 @@
 {
   "metadata": {
-    "generated_at": "2026-01-20T00:16:09.142887Z",
+    "generated_at": "2026-01-21T00:16:56.885156Z",
     "source": "Metasploit Framework",
     "source_url": "https://github.com/rapid7/metasploit-framework",
-    "total_modules_scanned": 4336,
-    "modules_with_cves": 3000,
-    "total_cves": 3082,
-    "total_module_cve_mappings": 3466
+    "total_modules_scanned": 4338,
+    "modules_with_cves": 3002,
+    "total_cves": 3084,
+    "total_module_cve_mappings": 3468
   },
   "cves": {
     "CVE-1978-1234": {
@@ -14991,6 +14991,43 @@
           "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/multi/http/php_fpm_rce.rb",
           "usage_commands": [
             "use exploits/multi/http/php_fpm_rce",
+            "show options",
+            "show targets",
+            "set RHOSTS <target>",
+            "set RPORT <port>",
+            "set LHOST <your_ip>",
+            "set LPORT <your_port>",
+            "set PAYLOAD <payload>",
+            "exploit"
+          ]
+        }
+      ]
+    },
+    "CVE-2022-43571": {
+      "modules": [
+        {
+          "module_path": "exploits/multi/http/splunk_auth_rce_cve_2022_43571",
+          "name": "Authenticated RCE in Splunk (SimpleXML dashboard PDF generation)",
+          "description": "This Metasploit module exploits a Remote Code Execution (RCE) vulnerability in Splunk Enterprise. An attacker can inject arbitrary Python code into style parameters, such as the fillColor or lineColor of a sparkline element within a Splunk SimpleXML dashboard. The malicious code is executed when a user triggers the PDF export function for the dashboard. The affected versions include any release prior to 8.1.12, as well as versions 8.2.0 through 8.2.9 and 9.0.0 through 9.0.2.",
+          "authors": [
+            "Maksim Rogov",
+            "Danylo Dmytriiev",
+            "psytester"
+          ],
+          "rank": "Unknown",
+          "platform": [
+            "python"
+          ],
+          "targets": [
+            "Splunk < 8.1.12, 8.2.9, and 9.0.2 / Python payload"
+          ],
+          "privileged": false,
+          "disclosure_date": "2022-11-02",
+          "references": [],
+          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/multi/http/splunk_auth_rce_cve_2022_43571.rb",
+          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/multi/http/splunk_auth_rce_cve_2022_43571.rb",
+          "usage_commands": [
+            "use exploits/multi/http/splunk_auth_rce_cve_2022_43571",
             "show options",
             "show targets",
             "set RHOSTS <target>",
@@ -81409,6 +81446,44 @@
           "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/linux/http/majordomo_cmd_inject_cve_2023_50917.rb",
           "usage_commands": [
             "use exploits/linux/http/majordomo_cmd_inject_cve_2023_50917",
+            "show options",
+            "show targets",
+            "set RHOSTS <target>",
+            "set RPORT <port>",
+            "set LHOST <your_ip>",
+            "set LPORT <your_port>",
+            "set PAYLOAD <payload>",
+            "exploit"
+          ]
+        }
+      ]
+    },
+    "CVE-2024-36985": {
+      "modules": [
+        {
+          "module_path": "exploits/linux/http/splunk_auth_rce_cve_2024_36985",
+          "name": "Authenticated RCE in Splunk (splunk_archiver app)",
+          "description": "This Metasploit module exploits a Remote Code Execution (RCE) vulnerability in Splunk Enterprise (splunk_archiver application). The flaw is rooted in the unsafe use of a Splunk lookup function, specifically | copybuckets, within the splunk_archiver application, which ultimately leads to the execution of the helper script sudobash with attacker-controlled arguments. The affected versions include any release prior to 9.0.10, as well as versions 9.1.2 through 9.1.5 and 9.2.0 through 9.2.2.",
+          "authors": [
+            "Maksim Rogov",
+            "Alex Hordijk",
+            "psytester"
+          ],
+          "rank": "Unknown",
+          "platform": [
+            "unix",
+            "linux"
+          ],
+          "targets": [
+            "Splunk < 9.0.10, 9.1.5, and 9.2.2 / Unix payload"
+          ],
+          "privileged": false,
+          "disclosure_date": "2024-07-01",
+          "references": [],
+          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/linux/http/splunk_auth_rce_cve_2024_36985.rb",
+          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/linux/http/splunk_auth_rce_cve_2024_36985.rb",
+          "usage_commands": [
+            "use exploits/linux/http/splunk_auth_rce_cve_2024_36985",
             "show options",
             "show targets",
             "set RHOSTS <target>",
