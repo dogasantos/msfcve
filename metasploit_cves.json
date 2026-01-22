@@ -1,12 +1,12 @@
 {
   "metadata": {
-    "generated_at": "2026-01-21T00:16:56.885156Z",
+    "generated_at": "2026-01-22T00:17:25.822260Z",
     "source": "Metasploit Framework",
     "source_url": "https://github.com/rapid7/metasploit-framework",
-    "total_modules_scanned": 4338,
-    "modules_with_cves": 3002,
-    "total_cves": 3084,
-    "total_module_cve_mappings": 3468
+    "total_modules_scanned": 4339,
+    "modules_with_cves": 3003,
+    "total_cves": 3085,
+    "total_module_cve_mappings": 3469
   },
   "cves": {
     "CVE-1978-1234": {
@@ -19951,6 +19951,40 @@
           "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/multi/http/struts_default_action_mapper.rb",
           "usage_commands": [
             "use exploits/multi/http/struts_default_action_mapper",
+            "show options",
+            "show targets",
+            "set RHOSTS <target>",
+            "set RPORT <port>",
+            "set LHOST <your_ip>",
+            "set LPORT <your_port>",
+            "set PAYLOAD <payload>",
+            "exploit"
+          ]
+        }
+      ]
+    },
+    "CVE-2025-61882": {
+      "modules": [
+        {
+          "module_path": "exploits/multi/http/oracle_ebs_cve_2025_61882_exploit_rce",
+          "name": "Oracle E-Business Suite CVE-2025-61882 RCE",
+          "description": "This module exploits CVE-2025-61882 in Oracle E-Business Suite by combining SSRF, Path Traversal, HTTP request smuggling and XSLT injection. The exploit hosts a malicious XSL file that the target will fetch and process, leading to RCE. This module provides an interactive shell session. Vulnerable versions affected are 12.2.3-12.2.14.",
+          "authors": [
+            "watchTowr (Sonny, Sina Kheirkhah, Jake Knott)",
+            "Mathieu Dupas"
+          ],
+          "rank": "Unknown",
+          "platform": [],
+          "targets": [
+            "Linux/Unix (Interactive Shell)"
+          ],
+          "privileged": false,
+          "disclosure_date": "2025-10-04",
+          "references": [],
+          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/multi/http/oracle_ebs_cve_2025_61882_exploit_rce.rb",
+          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/multi/http/oracle_ebs_cve_2025_61882_exploit_rce.rb",
+          "usage_commands": [
+            "use exploits/multi/http/oracle_ebs_cve_2025_61882_exploit_rce",
             "show options",
             "show targets",
             "set RHOSTS <target>",
