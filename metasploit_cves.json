@@ -1,12 +1,12 @@
 {
   "metadata": {
-    "generated_at": "2026-01-22T00:17:25.822260Z",
+    "generated_at": "2026-01-23T00:17:07.284403Z",
     "source": "Metasploit Framework",
     "source_url": "https://github.com/rapid7/metasploit-framework",
-    "total_modules_scanned": 4339,
-    "modules_with_cves": 3003,
-    "total_cves": 3085,
-    "total_module_cve_mappings": 3469
+    "total_modules_scanned": 4342,
+    "modules_with_cves": 3005,
+    "total_cves": 3087,
+    "total_module_cve_mappings": 3471
   },
   "cves": {
     "CVE-1978-1234": {
@@ -12012,6 +12012,41 @@
         }
       ]
     },
+    "CVE-2025-52691": {
+      "modules": [
+        {
+          "module_path": "exploits/multi/http/smartermail_guid_file_upload",
+          "name": "SmarterTools SmarterMail GUID File Upload Vulnerability",
+          "description": "This module exploits a pre-auth remote code execution vulnerability in SmarterTools SmarterMail before version 100.0.9413. The endpoint /api/upload fails to sanitize the contextData POST parameter which can contain JSON data with a \"guid\" key that allows directory traversal. By leveraging this vulnerability, an unauthenticated attacker can upload a malicious ASPX web shell to the server's web root directory, leading to remote code execution.",
+          "authors": [
+            "Piotr Bazydlo",
+            "Sina Kheirkhah",
+            "jheysel-r7"
+          ],
+          "rank": "Unknown",
+          "platform": [],
+          "targets": [
+            "Unix Command"
+          ],
+          "privileged": false,
+          "disclosure_date": "2025-10-09",
+          "references": [],
+          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/multi/http/smartermail_guid_file_upload.rb",
+          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/multi/http/smartermail_guid_file_upload.rb",
+          "usage_commands": [
+            "use exploits/multi/http/smartermail_guid_file_upload",
+            "show options",
+            "show targets",
+            "set RHOSTS <target>",
+            "set RPORT <port>",
+            "set LHOST <your_ip>",
+            "set LPORT <your_port>",
+            "set PAYLOAD <payload>",
+            "exploit"
+          ]
+        }
+      ]
+    },
     "CVE-2019-11580": {
       "modules": [
         {
@@ -19499,6 +19534,44 @@
           "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/multi/http/hp_sitescope_uploadfileshandler.rb",
           "usage_commands": [
             "use exploits/multi/http/hp_sitescope_uploadfileshandler",
+            "show options",
+            "show targets",
+            "set RHOSTS <target>",
+            "set RPORT <port>",
+            "set LHOST <your_ip>",
+            "set LPORT <your_port>",
+            "set PAYLOAD <payload>",
+            "exploit"
+          ]
+        }
+      ]
+    },
+    "CVE-2025-24367": {
+      "modules": [
+        {
+          "module_path": "exploits/multi/http/cacti_graph_template_rce",
+          "name": "Cacti Graph Template authenticated RCE versions prior to 1.2.29",
+          "description": "This module exploits an authenticated remote code execution vulnerability in Cacti versions prior to 1.2.29. Authenticated users can upload a graph template through the /graph_templates.php endpoint. The right_axis_label parameter is vulnerable to code injection, allowing attackers to execute arbitrary commands on the server. The payload is length limited, due to this constraint the module starts an HTTP server and hosts the payload. The initial payload downloads the full payload using curl from the attacker's server and saves it to the web root of the cacti server before executing.",
+          "authors": [
+            "chutchut",
+            "Jack Heysel"
+          ],
+          "rank": "Unknown",
+          "platform": [
+            "unix",
+            "linux",
+            "php"
+          ],
+          "targets": [
+            "Linux"
+          ],
+          "privileged": false,
+          "disclosure_date": "2025-01-27",
+          "references": [],
+          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/multi/http/cacti_graph_template_rce.rb",
+          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/multi/http/cacti_graph_template_rce.rb",
+          "usage_commands": [
+            "use exploits/multi/http/cacti_graph_template_rce",
             "show options",
             "show targets",
             "set RHOSTS <target>",
