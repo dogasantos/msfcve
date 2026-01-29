@@ -1,12 +1,12 @@
 {
   "metadata": {
-    "generated_at": "2026-01-28T00:16:57.992043Z",
+    "generated_at": "2026-01-29T00:19:02.527357Z",
     "source": "Metasploit Framework",
     "source_url": "https://github.com/rapid7/metasploit-framework",
-    "total_modules_scanned": 4341,
-    "modules_with_cves": 3005,
-    "total_cves": 3087,
-    "total_module_cve_mappings": 3471
+    "total_modules_scanned": 4343,
+    "modules_with_cves": 3007,
+    "total_cves": 3090,
+    "total_module_cve_mappings": 3475
   },
   "cves": {
     "CVE-1978-1234": {
@@ -93774,6 +93774,101 @@
         }
       ]
     },
+    "CVE-2025-61678": {
+      "modules": [
+        {
+          "module_path": "exploits/unix/http/freepbx_firmware_file_upload",
+          "name": "FreePBX firmware file upload",
+          "description": "The FreePBX versions prior to 16.0.44,16.0.92 and 17.0.6,17.0.23 are vulnerable to multiple CVEs, specifically CVE-2025-66039 and CVE-2025-61678, in the context of this module. The versions before 16.0.44 and 17.0.23 are vulnerable to CVE-2025-66039, while versions before 16.0.92 and 17.0.6 are vulnerable to CVE-2025-61678. The former represents an authentication bypass: when FreePBX uses Webserver Authorization Mode (an option the admin can enable), it allows an attacker to authenticate as any user. The latter allows unrestricted file uploads via firmware upload, including path traversal. These vulnerabilities allow unauthenticated remote code execution by bypassing authentication and placing a webshell in the web server's directory.",
+          "authors": [
+            "Noah King",
+            "msutovsky-r7"
+          ],
+          "rank": "Unknown",
+          "platform": [
+            "php"
+          ],
+          "targets": [
+            "PHP"
+          ],
+          "privileged": false,
+          "disclosure_date": "2025-12-11",
+          "references": [],
+          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/unix/http/freepbx_firmware_file_upload.rb",
+          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/unix/http/freepbx_firmware_file_upload.rb",
+          "usage_commands": [
+            "use exploits/unix/http/freepbx_firmware_file_upload",
+            "show options",
+            "show targets",
+            "set RHOSTS <target>",
+            "set RPORT <port>",
+            "set LHOST <your_ip>",
+            "set LPORT <your_port>",
+            "set PAYLOAD <payload>",
+            "exploit"
+          ]
+        }
+      ]
+    },
+    "CVE-2025-66039": {
+      "modules": [
+        {
+          "module_path": "exploits/unix/http/freepbx_firmware_file_upload",
+          "name": "FreePBX firmware file upload",
+          "description": "The FreePBX versions prior to 16.0.44,16.0.92 and 17.0.6,17.0.23 are vulnerable to multiple CVEs, specifically CVE-2025-66039 and CVE-2025-61678, in the context of this module. The versions before 16.0.44 and 17.0.23 are vulnerable to CVE-2025-66039, while versions before 16.0.92 and 17.0.6 are vulnerable to CVE-2025-61678. The former represents an authentication bypass: when FreePBX uses Webserver Authorization Mode (an option the admin can enable), it allows an attacker to authenticate as any user. The latter allows unrestricted file uploads via firmware upload, including path traversal. These vulnerabilities allow unauthenticated remote code execution by bypassing authentication and placing a webshell in the web server's directory.",
+          "authors": [
+            "Noah King",
+            "msutovsky-r7"
+          ],
+          "rank": "Unknown",
+          "platform": [
+            "php"
+          ],
+          "targets": [
+            "PHP"
+          ],
+          "privileged": false,
+          "disclosure_date": "2025-12-11",
+          "references": [],
+          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/unix/http/freepbx_firmware_file_upload.rb",
+          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/unix/http/freepbx_firmware_file_upload.rb",
+          "usage_commands": [
+            "use exploits/unix/http/freepbx_firmware_file_upload",
+            "show options",
+            "show targets",
+            "set RHOSTS <target>",
+            "set RPORT <port>",
+            "set LHOST <your_ip>",
+            "set LPORT <your_port>",
+            "set PAYLOAD <payload>",
+            "exploit"
+          ]
+        },
+        {
+          "module_path": "auxiliary/gather/freepbx_custom_extension_injection",
+          "name": "FreePBX Custom Extension SQL Injection",
+          "description": "FreePBX versions prior to 16.0.44,16.0.92 and 17.0.23,17.0.6 are vulnerable to multiple CVEs, specifically CVE-2025-66039 and CVE-2025-61675, in the context of this module. The versions before 16.0.44 and 17.0.23 are vulnerable to CVE-2025-66039, while versions before 16.0.92 and 17.0.6 are vulnerable to CVE-2025-61675. The former represents an authentication bypass: when FreePBX uses Webserver Authorization Mode (an option the admin can enable), it allows an attacker to authenticate as any user. The latter CVE describes multiple SQL injections; this module exploits the SQL injection in the custom extension component. The module chains these vulnerabilities into an unauthenticated SQL injection attack that creates a new administrative user.",
+          "authors": [
+            "Noah King",
+            "msutovsky-r7"
+          ],
+          "rank": "Unknown",
+          "platform": [],
+          "targets": [],
+          "privileged": false,
+          "disclosure_date": "2025-12-11",
+          "references": [],
+          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/auxiliary/gather/freepbx_custom_extension_injection.rb",
+          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/gather/freepbx_custom_extension_injection.rb",
+          "usage_commands": [
+            "use auxiliary/gather/freepbx_custom_extension_injection",
+            "show options",
+            "set RHOSTS <target>",
+            "run"
+          ]
+        }
+      ]
+    },
     "CVE-2017-17105": {
       "modules": [
         {
@@ -109972,6 +110067,33 @@
           "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/gather/tplink_archer_c7_traversal.rb",
           "usage_commands": [
             "use auxiliary/gather/tplink_archer_c7_traversal",
+            "show options",
+            "set RHOSTS <target>",
+            "run"
+          ]
+        }
+      ]
+    },
+    "CVE-2025-61675": {
+      "modules": [
+        {
+          "module_path": "auxiliary/gather/freepbx_custom_extension_injection",
+          "name": "FreePBX Custom Extension SQL Injection",
+          "description": "FreePBX versions prior to 16.0.44,16.0.92 and 17.0.23,17.0.6 are vulnerable to multiple CVEs, specifically CVE-2025-66039 and CVE-2025-61675, in the context of this module. The versions before 16.0.44 and 17.0.23 are vulnerable to CVE-2025-66039, while versions before 16.0.92 and 17.0.6 are vulnerable to CVE-2025-61675. The former represents an authentication bypass: when FreePBX uses Webserver Authorization Mode (an option the admin can enable), it allows an attacker to authenticate as any user. The latter CVE describes multiple SQL injections; this module exploits the SQL injection in the custom extension component. The module chains these vulnerabilities into an unauthenticated SQL injection attack that creates a new administrative user.",
+          "authors": [
+            "Noah King",
+            "msutovsky-r7"
+          ],
+          "rank": "Unknown",
+          "platform": [],
+          "targets": [],
+          "privileged": false,
+          "disclosure_date": "2025-12-11",
+          "references": [],
+          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/auxiliary/gather/freepbx_custom_extension_injection.rb",
+          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/gather/freepbx_custom_extension_injection.rb",
+          "usage_commands": [
+            "use auxiliary/gather/freepbx_custom_extension_injection",
             "show options",
             "set RHOSTS <target>",
             "run"
