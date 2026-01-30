@@ -1,12 +1,12 @@
 {
   "metadata": {
-    "generated_at": "2026-01-29T00:19:02.527357Z",
+    "generated_at": "2026-01-30T00:21:26.145381Z",
     "source": "Metasploit Framework",
     "source_url": "https://github.com/rapid7/metasploit-framework",
-    "total_modules_scanned": 4343,
-    "modules_with_cves": 3007,
+    "total_modules_scanned": 4344,
+    "modules_with_cves": 3008,
     "total_cves": 3090,
-    "total_module_cve_mappings": 3475
+    "total_module_cve_mappings": 3477
   },
   "cves": {
     "CVE-1978-1234": {
@@ -93845,6 +93845,38 @@
           ]
         },
         {
+          "module_path": "exploits/unix/http/freepbx_custom_extension_rce",
+          "name": "FreePBX endpoint SQLi to RCE",
+          "description": "FreePBX is an open-source IP PBX management tool that provides a modern phone system for businesses that use VoIP to make and receive phone calls. Versions before 16.0.44 and 17.0.23 are vulnerable to CVE-2025-66039, while versions before 16.0.92 and 17.0.6 are vulnerable to CVE-2025-61675. The former represents an authentication bypass: when FreePBX uses Webserver Authorization Mode (an option the admin can enable), it allows an attacker to authenticate as any user. The latter CVE describes multiple SQL injections; this module exploits the SQL injection in the custom extension component. The module chains these vulnerabilities into an unauthenticated SQL injection attack and gains remote code execution by injecting an SQL record into th cron_jobs table. The cron_jobs database contains cron tasks that FreePBX executes in the context of the operating system.",
+          "authors": [
+            "Noah King",
+            "msutovsky-r7"
+          ],
+          "rank": "Unknown",
+          "platform": [
+            "linux"
+          ],
+          "targets": [
+            "Unix Command"
+          ],
+          "privileged": false,
+          "disclosure_date": "2025-12-11",
+          "references": [],
+          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/unix/http/freepbx_custom_extension_rce.rb",
+          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/unix/http/freepbx_custom_extension_rce.rb",
+          "usage_commands": [
+            "use exploits/unix/http/freepbx_custom_extension_rce",
+            "show options",
+            "show targets",
+            "set RHOSTS <target>",
+            "set RPORT <port>",
+            "set LHOST <your_ip>",
+            "set LPORT <your_port>",
+            "set PAYLOAD <payload>",
+            "exploit"
+          ]
+        },
+        {
           "module_path": "auxiliary/gather/freepbx_custom_extension_injection",
           "name": "FreePBX Custom Extension SQL Injection",
           "description": "FreePBX versions prior to 16.0.44,16.0.92 and 17.0.23,17.0.6 are vulnerable to multiple CVEs, specifically CVE-2025-66039 and CVE-2025-61675, in the context of this module. The versions before 16.0.44 and 17.0.23 are vulnerable to CVE-2025-66039, while versions before 16.0.92 and 17.0.6 are vulnerable to CVE-2025-61675. The former represents an authentication bypass: when FreePBX uses Webserver Authorization Mode (an option the admin can enable), it allows an attacker to authenticate as any user. The latter CVE describes multiple SQL injections; this module exploits the SQL injection in the custom extension component. The module chains these vulnerabilities into an unauthenticated SQL injection attack that creates a new administrative user.",
@@ -93967,6 +93999,65 @@
             "set LPORT <your_port>",
             "set PAYLOAD <payload>",
             "exploit"
+          ]
+        }
+      ]
+    },
+    "CVE-2025-61675": {
+      "modules": [
+        {
+          "module_path": "exploits/unix/http/freepbx_custom_extension_rce",
+          "name": "FreePBX endpoint SQLi to RCE",
+          "description": "FreePBX is an open-source IP PBX management tool that provides a modern phone system for businesses that use VoIP to make and receive phone calls. Versions before 16.0.44 and 17.0.23 are vulnerable to CVE-2025-66039, while versions before 16.0.92 and 17.0.6 are vulnerable to CVE-2025-61675. The former represents an authentication bypass: when FreePBX uses Webserver Authorization Mode (an option the admin can enable), it allows an attacker to authenticate as any user. The latter CVE describes multiple SQL injections; this module exploits the SQL injection in the custom extension component. The module chains these vulnerabilities into an unauthenticated SQL injection attack and gains remote code execution by injecting an SQL record into th cron_jobs table. The cron_jobs database contains cron tasks that FreePBX executes in the context of the operating system.",
+          "authors": [
+            "Noah King",
+            "msutovsky-r7"
+          ],
+          "rank": "Unknown",
+          "platform": [
+            "linux"
+          ],
+          "targets": [
+            "Unix Command"
+          ],
+          "privileged": false,
+          "disclosure_date": "2025-12-11",
+          "references": [],
+          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/unix/http/freepbx_custom_extension_rce.rb",
+          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/unix/http/freepbx_custom_extension_rce.rb",
+          "usage_commands": [
+            "use exploits/unix/http/freepbx_custom_extension_rce",
+            "show options",
+            "show targets",
+            "set RHOSTS <target>",
+            "set RPORT <port>",
+            "set LHOST <your_ip>",
+            "set LPORT <your_port>",
+            "set PAYLOAD <payload>",
+            "exploit"
+          ]
+        },
+        {
+          "module_path": "auxiliary/gather/freepbx_custom_extension_injection",
+          "name": "FreePBX Custom Extension SQL Injection",
+          "description": "FreePBX versions prior to 16.0.44,16.0.92 and 17.0.23,17.0.6 are vulnerable to multiple CVEs, specifically CVE-2025-66039 and CVE-2025-61675, in the context of this module. The versions before 16.0.44 and 17.0.23 are vulnerable to CVE-2025-66039, while versions before 16.0.92 and 17.0.6 are vulnerable to CVE-2025-61675. The former represents an authentication bypass: when FreePBX uses Webserver Authorization Mode (an option the admin can enable), it allows an attacker to authenticate as any user. The latter CVE describes multiple SQL injections; this module exploits the SQL injection in the custom extension component. The module chains these vulnerabilities into an unauthenticated SQL injection attack that creates a new administrative user.",
+          "authors": [
+            "Noah King",
+            "msutovsky-r7"
+          ],
+          "rank": "Unknown",
+          "platform": [],
+          "targets": [],
+          "privileged": false,
+          "disclosure_date": "2025-12-11",
+          "references": [],
+          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/auxiliary/gather/freepbx_custom_extension_injection.rb",
+          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/gather/freepbx_custom_extension_injection.rb",
+          "usage_commands": [
+            "use auxiliary/gather/freepbx_custom_extension_injection",
+            "show options",
+            "set RHOSTS <target>",
+            "run"
           ]
         }
       ]
@@ -110067,33 +110158,6 @@
           "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/gather/tplink_archer_c7_traversal.rb",
           "usage_commands": [
             "use auxiliary/gather/tplink_archer_c7_traversal",
-            "show options",
-            "set RHOSTS <target>",
-            "run"
-          ]
-        }
-      ]
-    },
-    "CVE-2025-61675": {
-      "modules": [
-        {
-          "module_path": "auxiliary/gather/freepbx_custom_extension_injection",
-          "name": "FreePBX Custom Extension SQL Injection",
-          "description": "FreePBX versions prior to 16.0.44,16.0.92 and 17.0.23,17.0.6 are vulnerable to multiple CVEs, specifically CVE-2025-66039 and CVE-2025-61675, in the context of this module. The versions before 16.0.44 and 17.0.23 are vulnerable to CVE-2025-66039, while versions before 16.0.92 and 17.0.6 are vulnerable to CVE-2025-61675. The former represents an authentication bypass: when FreePBX uses Webserver Authorization Mode (an option the admin can enable), it allows an attacker to authenticate as any user. The latter CVE describes multiple SQL injections; this module exploits the SQL injection in the custom extension component. The module chains these vulnerabilities into an unauthenticated SQL injection attack that creates a new administrative user.",
-          "authors": [
-            "Noah King",
-            "msutovsky-r7"
-          ],
-          "rank": "Unknown",
-          "platform": [],
-          "targets": [],
-          "privileged": false,
-          "disclosure_date": "2025-12-11",
-          "references": [],
-          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/auxiliary/gather/freepbx_custom_extension_injection.rb",
-          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/gather/freepbx_custom_extension_injection.rb",
-          "usage_commands": [
-            "use auxiliary/gather/freepbx_custom_extension_injection",
             "show options",
             "set RHOSTS <target>",
             "run"
