@@ -1,12 +1,12 @@
 {
   "metadata": {
-    "generated_at": "2026-02-04T00:17:31.214857Z",
+    "generated_at": "2026-02-05T00:20:56.331819Z",
     "source": "Metasploit Framework",
     "source_url": "https://github.com/rapid7/metasploit-framework",
-    "total_modules_scanned": 4344,
-    "modules_with_cves": 3008,
-    "total_cves": 3090,
-    "total_module_cve_mappings": 3477
+    "total_modules_scanned": 4346,
+    "modules_with_cves": 3009,
+    "total_cves": 3091,
+    "total_module_cve_mappings": 3479
   },
   "cves": {
     "CVE-1978-1234": {
@@ -55896,6 +55896,28 @@
             "set PAYLOAD <payload>",
             "exploit"
           ]
+        },
+        {
+          "module_path": "auxiliary/gather/gladinet_storage_path_traversal_cve_2025_11371",
+          "name": "Gladinet CentreStack/Triofox Path Traversal",
+          "description": "This module exploits a path traversal vulnerability (CVE-2025-11371) in Gladinet CentreStack and Triofox that allows an unauthenticated attacker to read arbitrary files from the server's file system. The vulnerability exists in the `/storage/t.dn` endpoint which does not properly sanitize the `s` parameter, allowing path traversal attacks. This can be used to read sensitive files such as Web.config which contains the machineKey used for ViewState deserialization attacks (CVE-2025-30406). Gladinet CentreStack versions up to 16.10.10408.56683 are vulnerable. Gladinet Triofox versions up to 16.10.10408.56683 are vulnerable.",
+          "authors": [
+            "Huntress Team"
+          ],
+          "rank": "Unknown",
+          "platform": [],
+          "targets": [],
+          "privileged": false,
+          "disclosure_date": "2025-04-03",
+          "references": [],
+          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/auxiliary/gather/gladinet_storage_path_traversal_cve_2025_11371.rb",
+          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/gather/gladinet_storage_path_traversal_cve_2025_11371.rb",
+          "usage_commands": [
+            "use auxiliary/gather/gladinet_storage_path_traversal_cve_2025_11371",
+            "show options",
+            "set RHOSTS <target>",
+            "run"
+          ]
         }
       ]
     },
@@ -108959,6 +108981,32 @@
           "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/gather/ibm_sametime_enumerate_users.rb",
           "usage_commands": [
             "use auxiliary/gather/ibm_sametime_enumerate_users",
+            "show options",
+            "set RHOSTS <target>",
+            "run"
+          ]
+        }
+      ]
+    },
+    "CVE-2025-11371": {
+      "modules": [
+        {
+          "module_path": "auxiliary/gather/gladinet_storage_path_traversal_cve_2025_11371",
+          "name": "Gladinet CentreStack/Triofox Path Traversal",
+          "description": "This module exploits a path traversal vulnerability (CVE-2025-11371) in Gladinet CentreStack and Triofox that allows an unauthenticated attacker to read arbitrary files from the server's file system. The vulnerability exists in the `/storage/t.dn` endpoint which does not properly sanitize the `s` parameter, allowing path traversal attacks. This can be used to read sensitive files such as Web.config which contains the machineKey used for ViewState deserialization attacks (CVE-2025-30406). Gladinet CentreStack versions up to 16.10.10408.56683 are vulnerable. Gladinet Triofox versions up to 16.10.10408.56683 are vulnerable.",
+          "authors": [
+            "Huntress Team"
+          ],
+          "rank": "Unknown",
+          "platform": [],
+          "targets": [],
+          "privileged": false,
+          "disclosure_date": "2025-04-03",
+          "references": [],
+          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/auxiliary/gather/gladinet_storage_path_traversal_cve_2025_11371.rb",
+          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/gather/gladinet_storage_path_traversal_cve_2025_11371.rb",
+          "usage_commands": [
+            "use auxiliary/gather/gladinet_storage_path_traversal_cve_2025_11371",
             "show options",
             "set RHOSTS <target>",
             "run"
