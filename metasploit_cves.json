@@ -1,12 +1,12 @@
 {
   "metadata": {
-    "generated_at": "2026-02-10T00:24:59.369322Z",
+    "generated_at": "2026-02-11T00:25:13.063584Z",
     "source": "Metasploit Framework",
     "source_url": "https://github.com/rapid7/metasploit-framework",
-    "total_modules_scanned": 4346,
-    "modules_with_cves": 3009,
-    "total_cves": 3091,
-    "total_module_cve_mappings": 3479
+    "total_modules_scanned": 4347,
+    "modules_with_cves": 3010,
+    "total_cves": 3093,
+    "total_module_cve_mappings": 3481
   },
   "cves": {
     "CVE-1978-1234": {
@@ -80565,6 +80565,76 @@
           "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/linux/http/dlink_dcs_930l_authenticated_remote_command_execution.rb",
           "usage_commands": [
             "use exploits/linux/http/dlink_dcs_930l_authenticated_remote_command_execution",
+            "show options",
+            "show targets",
+            "set RHOSTS <target>",
+            "set RPORT <port>",
+            "set LHOST <your_ip>",
+            "set LPORT <your_port>",
+            "set PAYLOAD <payload>",
+            "exploit"
+          ]
+        }
+      ]
+    },
+    "CVE-2026-1281": {
+      "modules": [
+        {
+          "module_path": "exploits/linux/http/ivanti_epmm_rce",
+          "name": "Ivanti Endpoint Manager Mobile (EPMM) unauthenticated RCE",
+          "description": "This module exploits a OS command injection issue in Ivanti Endpoint Manager Mobile (EPMM), formerly known as MobileIron. A remote attacker can achieve unauthenticated RCE with root privileges on an affected device.",
+          "authors": [
+            "watchTowr",
+            "sfewer-r7"
+          ],
+          "rank": "Unknown",
+          "platform": [
+            "unix",
+            "linux"
+          ],
+          "targets": [],
+          "privileged": true,
+          "disclosure_date": "2026-01-29",
+          "references": [],
+          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/linux/http/ivanti_epmm_rce.rb",
+          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/linux/http/ivanti_epmm_rce.rb",
+          "usage_commands": [
+            "use exploits/linux/http/ivanti_epmm_rce",
+            "show options",
+            "show targets",
+            "set RHOSTS <target>",
+            "set RPORT <port>",
+            "set LHOST <your_ip>",
+            "set LPORT <your_port>",
+            "set PAYLOAD <payload>",
+            "exploit"
+          ]
+        }
+      ]
+    },
+    "CVE-2026-1340": {
+      "modules": [
+        {
+          "module_path": "exploits/linux/http/ivanti_epmm_rce",
+          "name": "Ivanti Endpoint Manager Mobile (EPMM) unauthenticated RCE",
+          "description": "This module exploits a OS command injection issue in Ivanti Endpoint Manager Mobile (EPMM), formerly known as MobileIron. A remote attacker can achieve unauthenticated RCE with root privileges on an affected device.",
+          "authors": [
+            "watchTowr",
+            "sfewer-r7"
+          ],
+          "rank": "Unknown",
+          "platform": [
+            "unix",
+            "linux"
+          ],
+          "targets": [],
+          "privileged": true,
+          "disclosure_date": "2026-01-29",
+          "references": [],
+          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/linux/http/ivanti_epmm_rce.rb",
+          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/linux/http/ivanti_epmm_rce.rb",
+          "usage_commands": [
+            "use exploits/linux/http/ivanti_epmm_rce",
             "show options",
             "show targets",
             "set RHOSTS <target>",
