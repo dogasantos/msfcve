@@ -1,12 +1,12 @@
 {
   "metadata": {
-    "generated_at": "2026-02-11T00:25:13.063584Z",
+    "generated_at": "2026-02-12T00:20:07.236767Z",
     "source": "Metasploit Framework",
     "source_url": "https://github.com/rapid7/metasploit-framework",
-    "total_modules_scanned": 4347,
-    "modules_with_cves": 3010,
-    "total_cves": 3093,
-    "total_module_cve_mappings": 3481
+    "total_modules_scanned": 4348,
+    "modules_with_cves": 3011,
+    "total_cves": 3094,
+    "total_module_cve_mappings": 3482
   },
   "cves": {
     "CVE-1978-1234": {
@@ -64400,6 +64400,39 @@
           "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/linux/postgres/postgres_payload.rb",
           "usage_commands": [
             "use exploits/linux/postgres/postgres_payload",
+            "show options",
+            "show targets",
+            "set RHOSTS <target>",
+            "set LHOST <your_ip>",
+            "set LPORT <your_port>",
+            "set PAYLOAD <payload>",
+            "exploit"
+          ]
+        }
+      ]
+    },
+    "CVE-2026-24061": {
+      "modules": [
+        {
+          "module_path": "exploits/linux/telnet/gnu_inetutils_auth_bypass",
+          "name": "GNU Inetutils Telnet Authentication Bypass Exploit CVE-2026-24061",
+          "description": "The telnetd service from GNU InetUtils is vulnerable to authentication-bypass, tracked as CVE-2026-24061, in versions up to version 2.7. During Telnet authentication the SB byte can be sent to indicate sub-negotiation which allows for the exchange of sub-option parameters after both parties have agreed to enable a specific functional option. Environment variables can be sent as sub-options and it's the USER environment variable which introduces the authentication bypass in this scenario. When the USER environment variable gets sent to the GNU inetutils telnetd service during authentication, the variable gets appended without proper sanitization to an execv call to the /usr/bin/login binary. The login binary has a -f flag which skips authentication for a specific user. So the exploit sets the `USER` environment variable to -f root and the telnetd service responds with a root shell.",
+          "authors": [
+            "jheysel-r7",
+            "Kyu Neushwaistein"
+          ],
+          "rank": "Unknown",
+          "platform": [],
+          "targets": [
+            "Automatic"
+          ],
+          "privileged": true,
+          "disclosure_date": "2026-01-26",
+          "references": [],
+          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/linux/telnet/gnu_inetutils_auth_bypass.rb",
+          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/linux/telnet/gnu_inetutils_auth_bypass.rb",
+          "usage_commands": [
+            "use exploits/linux/telnet/gnu_inetutils_auth_bypass",
             "show options",
             "show targets",
             "set RHOSTS <target>",
