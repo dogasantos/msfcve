@@ -1,12 +1,12 @@
 {
   "metadata": {
-    "generated_at": "2026-02-13T00:22:20.287709Z",
+    "generated_at": "2026-02-14T00:21:15.013345Z",
     "source": "Metasploit Framework",
     "source_url": "https://github.com/rapid7/metasploit-framework",
-    "total_modules_scanned": 4351,
-    "modules_with_cves": 3011,
-    "total_cves": 3094,
-    "total_module_cve_mappings": 3482
+    "total_modules_scanned": 4353,
+    "modules_with_cves": 3013,
+    "total_cves": 3097,
+    "total_module_cve_mappings": 3485
   },
   "cves": {
     "CVE-1978-1234": {
@@ -306,6 +306,41 @@
           "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/freebsd/webapp/spamtitan_unauth_rce.rb",
           "usage_commands": [
             "use exploits/freebsd/webapp/spamtitan_unauth_rce",
+            "show options",
+            "show targets",
+            "set RHOSTS <target>",
+            "set LHOST <your_ip>",
+            "set LPORT <your_port>",
+            "set PAYLOAD <payload>",
+            "exploit"
+          ]
+        }
+      ]
+    },
+    "CVE-2025-14558": {
+      "modules": [
+        {
+          "module_path": "exploits/freebsd/misc/rtsold_dnssl_cmdinject",
+          "name": "FreeBSD rtsold/rtsol DNSSL Command Injection",
+          "description": "This module exploits a command injection vulnerability (CVE-2025-14558) in FreeBSD's rtsol(8) and rtsold(8) programs. These programs do not validate the domain search list options provided in IPv6 Router Advertisement messages; the option body is passed to resolvconf(8) unmodified. resolvconf(8) is a shell script which does not validate its input. A lack of quoting means that shell commands passed as input to resolvconf(8) may be executed, enabling command injection via $() substitution in the DNSSL domain name fields. This exploit requires Layer 2 adjacency to the target (same network segment) and root privileges to send raw packets. Router advertisement messages are not routable and should be dropped by routers, so the attack does not cross network boundaries.",
+          "authors": [
+            "Lukas Johannes Möller",
+            "Kevin Day"
+          ],
+          "rank": "Unknown",
+          "platform": [
+            "unix"
+          ],
+          "targets": [
+            "FreeBSD (all versions before 13.5-RELEASE-p8 / 14.3-RELEASE-p7 / 15.0-RELEASE-p1)"
+          ],
+          "privileged": true,
+          "disclosure_date": "2025-12-16",
+          "references": [],
+          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/freebsd/misc/rtsold_dnssl_cmdinject.rb",
+          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/freebsd/misc/rtsold_dnssl_cmdinject.rb",
+          "usage_commands": [
+            "use exploits/freebsd/misc/rtsold_dnssl_cmdinject",
             "show options",
             "show targets",
             "set RHOSTS <target>",
@@ -47504,6 +47539,82 @@
           "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/multi/http/glpi_install_rce.rb",
           "usage_commands": [
             "use exploits/multi/http/glpi_install_rce",
+            "show options",
+            "show targets",
+            "set RHOSTS <target>",
+            "set RPORT <port>",
+            "set LHOST <your_ip>",
+            "set LPORT <your_port>",
+            "set PAYLOAD <payload>",
+            "exploit"
+          ]
+        }
+      ]
+    },
+    "CVE-2025-40536": {
+      "modules": [
+        {
+          "module_path": "exploits/multi/http/solarwinds_webhelpdesk_rce",
+          "name": "SolarWinds Web Help Desk unauthenticated RCE",
+          "description": "This module exploits an access control bypass vulnerability (CVE-2025-40536) and an unsafe deserialization vulnerability (CVE-2025-40551) to achieve unauthenticated RCE against a vulnerable SolarWinds Web Help Desk (WHD) server.",
+          "authors": [
+            "Jimi Sebree",
+            "sfewer-r7"
+          ],
+          "rank": "Unknown",
+          "platform": [
+            "win",
+            "unix",
+            "linux"
+          ],
+          "targets": [
+            "WHD 12.8.* on Windows (Native code payload)"
+          ],
+          "privileged": true,
+          "disclosure_date": "2026-01-28",
+          "references": [],
+          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/multi/http/solarwinds_webhelpdesk_rce.rb",
+          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/multi/http/solarwinds_webhelpdesk_rce.rb",
+          "usage_commands": [
+            "use exploits/multi/http/solarwinds_webhelpdesk_rce",
+            "show options",
+            "show targets",
+            "set RHOSTS <target>",
+            "set RPORT <port>",
+            "set LHOST <your_ip>",
+            "set LPORT <your_port>",
+            "set PAYLOAD <payload>",
+            "exploit"
+          ]
+        }
+      ]
+    },
+    "CVE-2025-40551": {
+      "modules": [
+        {
+          "module_path": "exploits/multi/http/solarwinds_webhelpdesk_rce",
+          "name": "SolarWinds Web Help Desk unauthenticated RCE",
+          "description": "This module exploits an access control bypass vulnerability (CVE-2025-40536) and an unsafe deserialization vulnerability (CVE-2025-40551) to achieve unauthenticated RCE against a vulnerable SolarWinds Web Help Desk (WHD) server.",
+          "authors": [
+            "Jimi Sebree",
+            "sfewer-r7"
+          ],
+          "rank": "Unknown",
+          "platform": [
+            "win",
+            "unix",
+            "linux"
+          ],
+          "targets": [
+            "WHD 12.8.* on Windows (Native code payload)"
+          ],
+          "privileged": true,
+          "disclosure_date": "2026-01-28",
+          "references": [],
+          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/multi/http/solarwinds_webhelpdesk_rce.rb",
+          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/multi/http/solarwinds_webhelpdesk_rce.rb",
+          "usage_commands": [
+            "use exploits/multi/http/solarwinds_webhelpdesk_rce",
             "show options",
             "show targets",
             "set RHOSTS <target>",
