@@ -1,12 +1,12 @@
 {
   "metadata": {
-    "generated_at": "2026-02-16T00:20:51.881874Z",
+    "generated_at": "2026-02-17T00:21:27.980210Z",
     "source": "Metasploit Framework",
     "source_url": "https://github.com/rapid7/metasploit-framework",
-    "total_modules_scanned": 4353,
-    "modules_with_cves": 3013,
-    "total_cves": 3097,
-    "total_module_cve_mappings": 3485
+    "total_modules_scanned": 4355,
+    "modules_with_cves": 3015,
+    "total_cves": 3099,
+    "total_module_cve_mappings": 3487
   },
   "cves": {
     "CVE-1978-1234": {
@@ -42752,6 +42752,42 @@
           "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/multi/http/spree_searchlogic_exec.rb",
           "usage_commands": [
             "use exploits/multi/http/spree_searchlogic_exec",
+            "show options",
+            "show targets",
+            "set RHOSTS <target>",
+            "set RPORT <port>",
+            "set LHOST <your_ip>",
+            "set LPORT <your_port>",
+            "set PAYLOAD <payload>",
+            "exploit"
+          ]
+        }
+      ]
+    },
+    "CVE-2025-62521": {
+      "modules": [
+        {
+          "module_path": "exploits/multi/http/churchcrm_install_unauth_rce",
+          "name": "ChurchCRM Unauthenticated RCE 6.8.0",
+          "description": "This module exploits an unauthenticated remote code execution vulnerability in the installation process of ChurchCRM versions 6.8.0 and earlier. By sending a specially crafted POST request to the 'setup' page, an attacker can execute arbitrary commands on the target server. This module uploads a meterpreter payload to the target server and executes it, allowing for remote code execution.",
+          "authors": [
+            "LucasCsmt"
+          ],
+          "rank": "Unknown",
+          "platform": [
+            "linux",
+            "php"
+          ],
+          "targets": [
+            "Linux/unix Command (CmdStager)"
+          ],
+          "privileged": false,
+          "disclosure_date": "2025-12-17",
+          "references": [],
+          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/multi/http/churchcrm_install_unauth_rce.rb",
+          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/multi/http/churchcrm_install_unauth_rce.rb",
+          "usage_commands": [
+            "use exploits/multi/http/churchcrm_install_unauth_rce",
             "show options",
             "show targets",
             "set RHOSTS <target>",
@@ -104147,6 +104183,33 @@
           "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/gather/ie_sandbox_findfiles.rb",
           "usage_commands": [
             "use auxiliary/gather/ie_sandbox_findfiles",
+            "show options",
+            "set RHOSTS <target>",
+            "run"
+          ]
+        }
+      ]
+    },
+    "CVE-2026-21858": {
+      "modules": [
+        {
+          "module_path": "auxiliary/gather/ni8mare_cve_2026_21858",
+          "name": "n8n arbitrary file read",
+          "description": "This module exploits CVE-2026-21858, a critical unauthenticated remote code execution vulnerability in n8n workflow automation platform versions 1.65.0 through 1.120.x. The vulnerability, dubbed \"Ni8mare\", is a content-type confusion flaw in webhook request handling that allows attackers to achieve arbitrary file read.",
+          "authors": [
+            "dor attias",
+            "msutovsky-r7"
+          ],
+          "rank": "Unknown",
+          "platform": [],
+          "targets": [],
+          "privileged": false,
+          "disclosure_date": "",
+          "references": [],
+          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/auxiliary/gather/ni8mare_cve_2026_21858.rb",
+          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/gather/ni8mare_cve_2026_21858.rb",
+          "usage_commands": [
+            "use auxiliary/gather/ni8mare_cve_2026_21858",
             "show options",
             "set RHOSTS <target>",
             "run"
