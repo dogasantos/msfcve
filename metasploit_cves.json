@@ -1,12 +1,12 @@
 {
   "metadata": {
-    "generated_at": "2026-02-24T00:20:48.403548Z",
+    "generated_at": "2026-02-25T00:22:13.651627Z",
     "source": "Metasploit Framework",
     "source_url": "https://github.com/rapid7/metasploit-framework",
-    "total_modules_scanned": 4359,
-    "modules_with_cves": 3016,
-    "total_cves": 3100,
-    "total_module_cve_mappings": 3488
+    "total_modules_scanned": 4363,
+    "modules_with_cves": 3017,
+    "total_cves": 3101,
+    "total_module_cve_mappings": 3489
   },
   "cves": {
     "CVE-1978-1234": {
@@ -81582,6 +81582,39 @@
         }
       ]
     },
+    "CVE-2026-2329": {
+      "modules": [
+        {
+          "module_path": "exploits/linux/http/grandstream_gxp1600_unauth_rce",
+          "name": "GrandStream GXP1600 Unauthenticated Remote Code Execution",
+          "description": "An unauthenticated stack-based buffer overflow vulnerability exists in the HTTP API endpoint /cgi-bin/api.values.get. A remote attacker can leverage this vulnerability to achieve unauthenticated remote code execution (RCE) with root privileges on a target device. The vulnerability affects all six device models in the series: GXP1610, GXP1615, GXP1620, GXP1625, GXP1628, and GXP1630. The vulnerability affects all firmware versions below version 1.0.7.81.",
+          "authors": [
+            "sfewer-r7"
+          ],
+          "rank": "Unknown",
+          "platform": [],
+          "targets": [
+            "Automatic"
+          ],
+          "privileged": true,
+          "disclosure_date": "2026-02-18",
+          "references": [],
+          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/linux/http/grandstream_gxp1600_unauth_rce.rb",
+          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/linux/http/grandstream_gxp1600_unauth_rce.rb",
+          "usage_commands": [
+            "use exploits/linux/http/grandstream_gxp1600_unauth_rce",
+            "show options",
+            "show targets",
+            "set RHOSTS <target>",
+            "set RPORT <port>",
+            "set LHOST <your_ip>",
+            "set LPORT <your_port>",
+            "set PAYLOAD <payload>",
+            "exploit"
+          ]
+        }
+      ]
+    },
     "CVE-2022-44877": {
       "modules": [
         {
@@ -92848,10 +92881,11 @@
           ],
           "rank": "Unknown",
           "platform": [
-            "unix"
+            "unix",
+            "linux"
           ],
           "targets": [
-            "Automatic Target"
+            "Linux/Unix Command"
           ],
           "privileged": false,
           "disclosure_date": "2010-06-12",
