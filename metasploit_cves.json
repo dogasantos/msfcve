@@ -1,12 +1,12 @@
 {
   "metadata": {
-    "generated_at": "2026-03-02T00:19:21.486004Z",
+    "generated_at": "2026-03-03T00:20:48.969731Z",
     "source": "Metasploit Framework",
     "source_url": "https://github.com/rapid7/metasploit-framework",
-    "total_modules_scanned": 4365,
-    "modules_with_cves": 3019,
-    "total_cves": 3103,
-    "total_module_cve_mappings": 3493
+    "total_modules_scanned": 4368,
+    "modules_with_cves": 3022,
+    "total_cves": 3106,
+    "total_module_cve_mappings": 3496
   },
   "cves": {
     "CVE-1978-1234": {
@@ -27196,14 +27196,12 @@
         {
           "module_path": "exploits/unix/webapp/twiki_search",
           "name": "TWiki Search Function Arbitrary Command Execution",
-          "description": "This module exploits a vulnerability in the search component of TWiki. By passing a 'search' parameter containing shell metacharacters to the 'WebSearch' script, an attacker can execute arbitrary OS commands.",
+          "description": "This module exploits a vulnerability in the search component of TWiki. By passing a 'search' parameter containing shell metacharacters to a 'Search' script, an attacker can execute arbitrary OS commands. Affected versions: - 20040901 - 20030201 - 20011201 - 20001201 - SVN up to and including revision 3224",
           "authors": [
             "jduck"
           ],
           "rank": "Unknown",
-          "platform": [
-            "unix"
-          ],
+          "platform": [],
           "targets": [
             "Automatic"
           ],
@@ -29092,16 +29090,14 @@
       "modules": [
         {
           "module_path": "exploits/unix/webapp/twiki_history",
-          "name": "TWiki History TWikiUsers rev Parameter Command Execution",
-          "description": "This module exploits a vulnerability in the history component of TWiki. By passing a 'rev' parameter containing shell metacharacters to the TWikiUsers script, an attacker can execute arbitrary OS commands.",
+          "name": "TWiki History Function Arbitrary Command Execution",
+          "description": "This module exploits a vulnerability in the history component of TWiki. By passing a 'rev' parameter containing shell metacharacters, an attacker can execute arbitrary OS commands. Affected versions: - 20040902 - 20040901 - 20030201 - 20011201 - 20001201",
           "authors": [
             "B4dP4nd4",
             "jduck"
           ],
           "rank": "Unknown",
-          "platform": [
-            "unix"
-          ],
+          "platform": [],
           "targets": [
             "Automatic"
           ],
@@ -46155,6 +46151,37 @@
         }
       ]
     },
+    "CVE-2026-27180": {
+      "modules": [
+        {
+          "module_path": "exploits/multi/http/majordomo_supply_chain_rce",
+          "name": "MajorDoMo Supply Chain RCE via Update Poisoning",
+          "description": "This module exploits an unauthenticated remote code execution vulnerability in MajorDoMo's saverestore module via supply chain poisoning. The saverestore module's admin() method is reachable without authentication through the /objects/?module=saverestore endpoint because usual() calls admin() directly and uses gr() (which reads from $_REQUEST) instead of $this->mode for mode checks. Two unauthenticated GET requests chain together for full RCE: 1. auto_update_settings - poisons the MASTER_UPDATE_URL to point to an attacker-controlled server 2. force_update - triggers autoUpdateSystem() which fetches an Atom feed and tarball from the poisoned URL, extracts the tarball, and copies all files to the webroot via copyTree() The tarball is downloaded via curl with CURLOPT_SSL_VERIFYPEER set to FALSE and no integrity check. The attacker serves a fake Atom feed with an entry older than the configured delay (default 1 day) and a tarball containing a PHP webshell. After deployment, the module executes the payload through the webshell. All versions of MajorDoMo up to and including the latest release are affected. The fix is tracked in PR sergejey/majordomo#1177.",
+          "authors": [],
+          "rank": "Unknown",
+          "platform": [],
+          "targets": [
+            "PHP In-Memory"
+          ],
+          "privileged": false,
+          "disclosure_date": "2026-02-18",
+          "references": [],
+          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/multi/http/majordomo_supply_chain_rce.rb",
+          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/multi/http/majordomo_supply_chain_rce.rb",
+          "usage_commands": [
+            "use exploits/multi/http/majordomo_supply_chain_rce",
+            "show options",
+            "show targets",
+            "set RHOSTS <target>",
+            "set RPORT <port>",
+            "set LHOST <your_ip>",
+            "set LPORT <your_port>",
+            "set PAYLOAD <payload>",
+            "exploit"
+          ]
+        }
+      ]
+    },
     "CVE-2012-10056": {
       "modules": [
         {
@@ -47044,6 +47071,37 @@
           "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/multi/http/papercut_ng_auth_bypass.rb",
           "usage_commands": [
             "use exploits/multi/http/papercut_ng_auth_bypass",
+            "show options",
+            "show targets",
+            "set RHOSTS <target>",
+            "set RPORT <port>",
+            "set LHOST <your_ip>",
+            "set LPORT <your_port>",
+            "set PAYLOAD <payload>",
+            "exploit"
+          ]
+        }
+      ]
+    },
+    "CVE-2026-27175": {
+      "modules": [
+        {
+          "module_path": "exploits/multi/http/majordomo_cmd_injection_rce",
+          "name": "MajorDoMo Remote Command Injection via cycle_execs Race Condition",
+          "description": "This module exploits an unauthenticated command injection vulnerability in MajorDoMo's remote command handler (rc/index.php). The param parameter is interpolated into double quotes without escapeshellarg(), and the resulting string is passed to safe_exec() which inserts it into the safe_execs database table with no sanitization. The cycle_execs.php worker script is web-accessible without authentication. On startup it purges the safe_execs queue, then enters an infinite loop polling the table every second and passing each command to exec(). A race condition is required: the worker must be started first (which purges existing entries), then the injection is performed while the worker is polling. The next iteration picks up and executes the attacker's payload. The command parameter must reference a valid .bat file in rc/commands/. The default MajorDoMo installation ships with shutdown.bat, displayon.bat, and displayoff.bat. All versions of MajorDoMo up to and including the latest release are affected. The fix is tracked in PR sergejey/majordomo#1177.",
+          "authors": [],
+          "rank": "Unknown",
+          "platform": [],
+          "targets": [
+            "Unix/Linux Command Shell"
+          ],
+          "privileged": false,
+          "disclosure_date": "2026-02-18",
+          "references": [],
+          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/multi/http/majordomo_cmd_injection_rce.rb",
+          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/multi/http/majordomo_cmd_injection_rce.rb",
+          "usage_commands": [
+            "use exploits/multi/http/majordomo_cmd_injection_rce",
             "show options",
             "show targets",
             "set RHOSTS <target>",
@@ -49640,6 +49698,37 @@
           "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/multi/http/ispconfig_php_exec.rb",
           "usage_commands": [
             "use exploits/multi/http/ispconfig_php_exec",
+            "show options",
+            "show targets",
+            "set RHOSTS <target>",
+            "set RPORT <port>",
+            "set LHOST <your_ip>",
+            "set LPORT <your_port>",
+            "set PAYLOAD <payload>",
+            "exploit"
+          ]
+        }
+      ]
+    },
+    "CVE-2026-27174": {
+      "modules": [
+        {
+          "module_path": "exploits/multi/http/majordomo_console_eval_rce",
+          "name": "MajorDoMo Console Eval Unauthenticated RCE",
+          "description": "This module exploits an unauthenticated remote code execution vulnerability in MajorDoMo, an open-source home automation platform. The admin panel's PHP console is accessible without authentication due to a missing exit after redirect in modules/panel.class.php. The redirect(\"/\") call intended to block unauthenticated users lacks an exit statement, so execution continues into the ajax panel handler which includes inc_panel_ajax.php unconditionally. Inside, the console handler passes the user-supplied command parameter directly to eval() via the evalConsole() function. The command, ajax_panel, and op parameters are all controllable via GET request through MajorDoMo's register_globals-style gr() function. This results in unauthenticated PHP code evaluation via a single GET request to /admin.php. All versions of MajorDoMo up to and including the latest release are affected. The fix is tracked in PR sergejey/majordomo#1177.",
+          "authors": [],
+          "rank": "Unknown",
+          "platform": [],
+          "targets": [
+            "PHP In-Memory"
+          ],
+          "privileged": false,
+          "disclosure_date": "2026-02-18",
+          "references": [],
+          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/multi/http/majordomo_console_eval_rce.rb",
+          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/multi/http/majordomo_console_eval_rce.rb",
+          "usage_commands": [
+            "use exploits/multi/http/majordomo_console_eval_rce",
             "show options",
             "show targets",
             "set RHOSTS <target>",
@@ -59669,7 +59758,7 @@
       "modules": [
         {
           "module_path": "exploits/windows/fileformat/office_word_hta",
-          "name": "Unknown",
+          "name": "Microsoft Office Word Malicious Hta Execution",
           "description": "This module creates a malicious RTF file that when opened in vulnerable versions of Microsoft Word will lead to code execution. The flaw exists in how a olelink object can make a http(s) request, and execute hta code in response. This bug was originally seen being exploited in the wild starting in Oct 2016. This module was created by reversing a public malware sample.",
           "authors": [
             "Haifei Li",
