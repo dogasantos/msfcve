@@ -1,12 +1,12 @@
 {
   "metadata": {
-    "generated_at": "2026-03-05T00:20:20.659464Z",
+    "generated_at": "2026-03-06T00:24:45.365797Z",
     "source": "Metasploit Framework",
     "source_url": "https://github.com/rapid7/metasploit-framework",
-    "total_modules_scanned": 4368,
-    "modules_with_cves": 3022,
-    "total_cves": 3106,
-    "total_module_cve_mappings": 3496
+    "total_modules_scanned": 4369,
+    "modules_with_cves": 3023,
+    "total_cves": 3107,
+    "total_module_cve_mappings": 3497
   },
   "cves": {
     "CVE-1978-1234": {
@@ -22980,6 +22980,39 @@
           "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/linux/http/geutebruck_instantrec_bof.rb",
           "usage_commands": [
             "use exploits/linux/http/geutebruck_instantrec_bof",
+            "show options",
+            "show targets",
+            "set RHOSTS <target>",
+            "set RPORT <port>",
+            "set LHOST <your_ip>",
+            "set LPORT <your_port>",
+            "set PAYLOAD <payload>",
+            "exploit"
+          ]
+        }
+      ]
+    },
+    "CVE-2025-69516": {
+      "modules": [
+        {
+          "module_path": "exploits/linux/http/tacticalrmm_ssti_rce_cve_2025_69516",
+          "name": "Tactical RMM Jinja2 SSTI Remote Code Execution",
+          "description": "This module exploits a Server-Side Template Injection (SSTI) vulnerability in Tactical RMM versions prior to 1.4.0 (CVE-2025-69516). The reporting template preview endpoint passes user-controlled Jinja2 template content to Environment.from_string() without sandboxing, allowing arbitrary Python code execution on the server. Valid credentials are required. The module authenticates to obtain a Knox API token, then delivers a Jinja2 SSTI payload through the template preview functionality to achieve OS command execution. The vulnerability was silently patched in version 1.4.0 by switching from jinja2.Environment to jinja2.sandbox.SandboxedEnvironment.",
+          "authors": [
+            "Gabriel Gomes"
+          ],
+          "rank": "Unknown",
+          "platform": [],
+          "targets": [
+            "Python"
+          ],
+          "privileged": false,
+          "disclosure_date": "2026-01-29",
+          "references": [],
+          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/linux/http/tacticalrmm_ssti_rce_cve_2025_69516.rb",
+          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/linux/http/tacticalrmm_ssti_rce_cve_2025_69516.rb",
+          "usage_commands": [
+            "use exploits/linux/http/tacticalrmm_ssti_rce_cve_2025_69516",
             "show options",
             "show targets",
             "set RHOSTS <target>",
