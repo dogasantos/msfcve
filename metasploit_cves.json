@@ -1,12 +1,12 @@
 {
   "metadata": {
-    "generated_at": "2026-03-09T00:20:00.850100Z",
+    "generated_at": "2026-03-10T00:17:48.123910Z",
     "source": "Metasploit Framework",
     "source_url": "https://github.com/rapid7/metasploit-framework",
-    "total_modules_scanned": 4369,
-    "modules_with_cves": 3023,
-    "total_cves": 3107,
-    "total_module_cve_mappings": 3497
+    "total_modules_scanned": 4371,
+    "modules_with_cves": 3024,
+    "total_cves": 3108,
+    "total_module_cve_mappings": 3498
   },
   "cves": {
     "CVE-1978-1234": {
@@ -51941,6 +51941,39 @@
           "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/multi/http/phpmoadmin_exec.rb",
           "usage_commands": [
             "use exploits/multi/http/phpmoadmin_exec",
+            "show options",
+            "show targets",
+            "set RHOSTS <target>",
+            "set RPORT <port>",
+            "set LHOST <your_ip>",
+            "set LPORT <your_port>",
+            "set PAYLOAD <payload>",
+            "exploit"
+          ]
+        }
+      ]
+    },
+    "CVE-2025-71243": {
+      "modules": [
+        {
+          "module_path": "exploits/multi/http/spip_saisies_rce",
+          "name": "SPIP Saisies Plugin Unauthenticated RCE",
+          "description": "This module exploits an unauthenticated PHP code injection in the SPIP Saisies plugin (CVE-2025-71243). The _anciennes_valeurs form parameter is interpolated unsanitized into a hidden field rendered with interdire_scripts=false, allowing direct PHP code execution via template eval. Exploitation requires a publicly accessible page containing a saisies-powered form, most commonly created with the Formidable plugin. Use the FORM_PAGE option to specify a known form page, or set it to 'crawl' to automatically discover one by following internal links from the SPIP sitemap. Versions 5.4.0 through 5.11.0 of the saisies plugin are affected.",
+          "authors": [
+            "OpenStudio"
+          ],
+          "rank": "Unknown",
+          "platform": [],
+          "targets": [
+            "PHP In-Memory"
+          ],
+          "privileged": false,
+          "disclosure_date": "2025-02-19",
+          "references": [],
+          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/multi/http/spip_saisies_rce.rb",
+          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/multi/http/spip_saisies_rce.rb",
+          "usage_commands": [
+            "use exploits/multi/http/spip_saisies_rce",
             "show options",
             "show targets",
             "set RHOSTS <target>",
