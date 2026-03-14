@@ -1,12 +1,12 @@
 {
   "metadata": {
-    "generated_at": "2026-03-13T00:20:30.519784Z",
+    "generated_at": "2026-03-14T00:18:59.053190Z",
     "source": "Metasploit Framework",
     "source_url": "https://github.com/rapid7/metasploit-framework",
-    "total_modules_scanned": 4371,
-    "modules_with_cves": 3024,
-    "total_cves": 3108,
-    "total_module_cve_mappings": 3498
+    "total_modules_scanned": 4372,
+    "modules_with_cves": 3025,
+    "total_cves": 3109,
+    "total_module_cve_mappings": 3497
   },
   "cves": {
     "CVE-1978-1234": {
@@ -22508,39 +22508,6 @@
             "set PAYLOAD <payload>",
             "exploit"
           ]
-        },
-        {
-          "module_path": "exploits/linux/http/beyondtrust_pra_rs_command_injection",
-          "name": "BeyondTrust Privileged Remote Access (PRA) and Remote Support (RS) unauthenticated Remote Code Execution",
-          "description": "This exploit achieves unauthenticated remote code execution against BeyondTrust Privileged Remote Access (PRA) and Remote Support (RS). It leverages three different vulnerabilities depending on the user-selected target. The default target leverages CVE-2026-1731, a direct command injection affecting RS versions 25.3.1 and prior, and PRA versions 24.3.4 and prior. Alternatively, the module can leverage a chain of CVE-2025-1094 (SQL injection in PostgreSQL) and CVE-2024-12356 (argument injection), affecting RS and PRA versions 24.3.1 and prior. Exploitation occurs with the privileges of the site user of the targeted BeyondTrust product site.",
-          "authors": [
-            "Harsh Jaiswal",
-            "Jonah Burgess (CryptoCat)"
-          ],
-          "rank": "Unknown",
-          "platform": [
-            "linux",
-            "unix"
-          ],
-          "targets": [
-            "Command Injection"
-          ],
-          "privileged": false,
-          "disclosure_date": "2026-02-06",
-          "references": [],
-          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/linux/http/beyondtrust_pra_rs_command_injection.rb",
-          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/linux/http/beyondtrust_pra_rs_command_injection.rb",
-          "usage_commands": [
-            "use exploits/linux/http/beyondtrust_pra_rs_command_injection",
-            "show options",
-            "show targets",
-            "set RHOSTS <target>",
-            "set RPORT <port>",
-            "set LHOST <your_ip>",
-            "set LPORT <your_port>",
-            "set PAYLOAD <payload>",
-            "exploit"
-          ]
         }
       ]
     },
@@ -22568,39 +22535,6 @@
           "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/linux/http/beyondtrust_pra_rs_unauth_rce.rb",
           "usage_commands": [
             "use exploits/linux/http/beyondtrust_pra_rs_unauth_rce",
-            "show options",
-            "show targets",
-            "set RHOSTS <target>",
-            "set RPORT <port>",
-            "set LHOST <your_ip>",
-            "set LPORT <your_port>",
-            "set PAYLOAD <payload>",
-            "exploit"
-          ]
-        },
-        {
-          "module_path": "exploits/linux/http/beyondtrust_pra_rs_command_injection",
-          "name": "BeyondTrust Privileged Remote Access (PRA) and Remote Support (RS) unauthenticated Remote Code Execution",
-          "description": "This exploit achieves unauthenticated remote code execution against BeyondTrust Privileged Remote Access (PRA) and Remote Support (RS). It leverages three different vulnerabilities depending on the user-selected target. The default target leverages CVE-2026-1731, a direct command injection affecting RS versions 25.3.1 and prior, and PRA versions 24.3.4 and prior. Alternatively, the module can leverage a chain of CVE-2025-1094 (SQL injection in PostgreSQL) and CVE-2024-12356 (argument injection), affecting RS and PRA versions 24.3.1 and prior. Exploitation occurs with the privileges of the site user of the targeted BeyondTrust product site.",
-          "authors": [
-            "Harsh Jaiswal",
-            "Jonah Burgess (CryptoCat)"
-          ],
-          "rank": "Unknown",
-          "platform": [
-            "linux",
-            "unix"
-          ],
-          "targets": [
-            "Command Injection"
-          ],
-          "privileged": false,
-          "disclosure_date": "2026-02-06",
-          "references": [],
-          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/linux/http/beyondtrust_pra_rs_command_injection.rb",
-          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/linux/http/beyondtrust_pra_rs_command_injection.rb",
-          "usage_commands": [
-            "use exploits/linux/http/beyondtrust_pra_rs_command_injection",
             "show options",
             "show targets",
             "set RHOSTS <target>",
@@ -24594,7 +24528,7 @@
         {
           "module_path": "exploits/linux/http/beyondtrust_pra_rs_command_injection",
           "name": "BeyondTrust Privileged Remote Access (PRA) and Remote Support (RS) unauthenticated Remote Code Execution",
-          "description": "This exploit achieves unauthenticated remote code execution against BeyondTrust Privileged Remote Access (PRA) and Remote Support (RS). It leverages three different vulnerabilities depending on the user-selected target. The default target leverages CVE-2026-1731, a direct command injection affecting RS versions 25.3.1 and prior, and PRA versions 24.3.4 and prior. Alternatively, the module can leverage a chain of CVE-2025-1094 (SQL injection in PostgreSQL) and CVE-2024-12356 (argument injection), affecting RS and PRA versions 24.3.1 and prior. Exploitation occurs with the privileges of the site user of the targeted BeyondTrust product site.",
+          "description": "This exploit achieves unauthenticated remote code execution against BeyondTrust Privileged Remote Access (PRA) and Remote Support (RS). The module targets CVE-2026-1731, a direct command injection affecting RS versions 25.3.1 and prior, and PRA versions 24.3.4 and prior. Exploitation occurs with the privileges of the site user of the targeted BeyondTrust product site.",
           "authors": [
             "Harsh Jaiswal",
             "Jonah Burgess (CryptoCat)"
@@ -32622,6 +32556,39 @@
           "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/unix/http/laravel_token_unserialize_exec.rb",
           "usage_commands": [
             "use exploits/unix/http/laravel_token_unserialize_exec",
+            "show options",
+            "show targets",
+            "set RHOSTS <target>",
+            "set RPORT <port>",
+            "set LHOST <your_ip>",
+            "set LPORT <your_port>",
+            "set PAYLOAD <payload>",
+            "exploit"
+          ]
+        }
+      ]
+    },
+    "CVE-2025-64328": {
+      "modules": [
+        {
+          "module_path": "exploits/unix/http/freepbx_filestore_cmd_injection",
+          "name": "FreePBX filestore authenticated command injection",
+          "description": "This module exploits an authenticated command injection vulnerability (CVE-2025-64328) in the FreePBX filestore module. The filestore module allows administrators to configure remote file storage backends (SSH, FTP, etc.) for backup and file management purposes. The vulnerability exists in the SSH driver's testconnection functionality, specifically in the check_ssh_connect() function located at /admin/modules/filestore/drivers/SSH/testconnection.php. The function accepts user-controlled input for the SSH key path parameter, which is then passed unsanitized to exec() calls when generating SSH keys. The vulnerable code executes commands such as: exec(\"ssh-keygen -t ecdsa -b 521 -f $key -N \\\"\\\" && chown asterisk:asterisk $key && chmod 600 $key\"); By injecting shell command substitution syntax (e.g., $(command)) into the key parameter, an authenticated user can execute arbitrary commands on the underlying system with the privileges of the web server process (typically the asterisk user). This vulnerability affects filestore module versions 17.0.2.36 through 17.0.2.44 (introduced in 17.0.2.36, patched in 17.0.3). The module requires valid FreePBX credentials for a user account that has access to the filestore module. The user must be in the \"Filestore\" group (administrator or low-privilege user). Note: Due to the vulnerable code structure, the injected command may be executed multiple times, potentially resulting in multiple Meterpreter sessions.",
+          "authors": [
+            "Cory Billington"
+          ],
+          "rank": "Unknown",
+          "platform": [],
+          "targets": [
+            "Unix Command"
+          ],
+          "privileged": false,
+          "disclosure_date": "2025-11-08",
+          "references": [],
+          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/unix/http/freepbx_filestore_cmd_injection.rb",
+          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/unix/http/freepbx_filestore_cmd_injection.rb",
+          "usage_commands": [
+            "use exploits/unix/http/freepbx_filestore_cmd_injection",
             "show options",
             "show targets",
             "set RHOSTS <target>",
