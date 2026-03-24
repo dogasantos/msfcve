@@ -1,12 +1,12 @@
 {
   "metadata": {
-    "generated_at": "2026-03-23T00:23:21.051102Z",
+    "generated_at": "2026-03-24T00:19:00.707659Z",
     "source": "Metasploit Framework",
     "source_url": "https://github.com/rapid7/metasploit-framework",
-    "total_modules_scanned": 4373,
-    "modules_with_cves": 3026,
-    "total_cves": 3110,
-    "total_module_cve_mappings": 3498
+    "total_modules_scanned": 4374,
+    "modules_with_cves": 3027,
+    "total_cves": 3111,
+    "total_module_cve_mappings": 3499
   },
   "cves": {
     "CVE-1978-1234": {
@@ -3491,6 +3491,40 @@
             "set RHOSTS <target>",
             "set RPORT <port>",
             "run"
+          ]
+        }
+      ]
+    },
+    "CVE-2023-2868": {
+      "modules": [
+        {
+          "module_path": "exploits/linux/smtp/barracuda_esg_tarfile_rce",
+          "name": "Barracuda ESG TAR Filename Command Injection",
+          "description": "This module exploits CVE-2023-2868, a command injection vulnerability in Barracuda Email Security Gateway (ESG) appliances. The vulnerability exists in how the ESG processes TAR file attachments - filenames containing shell metacharacters (backticks) are passed directly to shell commands during extraction, allowing remote command execution. The exploit sends an email with a specially crafted TAR attachment where the filename contains a backtick-wrapped command. When the ESG processes this attachment, the command is executed as the mail processing user. Note: Payload execution may take 30-90 seconds after email delivery. Amavisd queues and processes attachments asynchronously. Affected versions: Barracuda ESG firmware prior to May 2023 patch. Payloads containing single quotes or backticks are incompatible with the injection mechanism. Use cmd/unix/generic with a custom CMD for specialized payload requirements.",
+          "authors": [
+            "Mandiant",
+            "cfielding-r7",
+            "Curt Hyvarinen"
+          ],
+          "rank": "Unknown",
+          "platform": [],
+          "targets": [
+            "Unix Command"
+          ],
+          "privileged": false,
+          "disclosure_date": "2023-05-23",
+          "references": [],
+          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/linux/smtp/barracuda_esg_tarfile_rce.rb",
+          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/linux/smtp/barracuda_esg_tarfile_rce.rb",
+          "usage_commands": [
+            "use exploits/linux/smtp/barracuda_esg_tarfile_rce",
+            "show options",
+            "show targets",
+            "set RHOSTS <target>",
+            "set LHOST <your_ip>",
+            "set LPORT <your_port>",
+            "set PAYLOAD <payload>",
+            "exploit"
           ]
         }
       ]
