@@ -1,12 +1,12 @@
 {
   "metadata": {
-    "generated_at": "2026-03-25T00:22:01.376695Z",
+    "generated_at": "2026-03-26T00:23:43.435118Z",
     "source": "Metasploit Framework",
     "source_url": "https://github.com/rapid7/metasploit-framework",
-    "total_modules_scanned": 4375,
-    "modules_with_cves": 3027,
-    "total_cves": 3111,
-    "total_module_cve_mappings": 3499
+    "total_modules_scanned": 4376,
+    "modules_with_cves": 3028,
+    "total_cves": 3112,
+    "total_module_cve_mappings": 3500
   },
   "cves": {
     "CVE-1978-1234": {
@@ -24867,6 +24867,40 @@
           "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/windows/http/peercast_url.rb",
           "usage_commands": [
             "use exploits/windows/http/peercast_url",
+            "show options",
+            "show targets",
+            "set RHOSTS <target>",
+            "set RPORT <port>",
+            "set LHOST <your_ip>",
+            "set LPORT <your_port>",
+            "set PAYLOAD <payload>",
+            "exploit"
+          ]
+        }
+      ]
+    },
+    "CVE-2025-12548": {
+      "modules": [
+        {
+          "module_path": "exploits/linux/http/eclipse_che_machine_exec_rce",
+          "name": "Eclipse Che machine-exec Unauthenticated RCE",
+          "description": "This module exploits an unauthenticated remote code execution vulnerability in the Eclipse Che machine-exec service (CVE-2025-12548). The machine-exec service, exposed on port 3333 within Red Hat OpenShift DevSpaces developer workspace containers, accepts WebSocket connections without authentication. An attacker can connect to the machine-exec service and execute arbitrary commands via JSON-RPC over WebSocket. This allows lateral movement between workspaces and potential cluster compromise. The vulnerability affects Red Hat OpenShift DevSpaces environments where the machine-exec service is network-accessible.",
+          "authors": [
+            "Richard Leach",
+            "Greg Durys <gregdurys.security@proton.me>"
+          ],
+          "rank": "Unknown",
+          "platform": [],
+          "targets": [
+            "Unix Command"
+          ],
+          "privileged": false,
+          "disclosure_date": "2025-12-01",
+          "references": [],
+          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/linux/http/eclipse_che_machine_exec_rce.rb",
+          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/linux/http/eclipse_che_machine_exec_rce.rb",
+          "usage_commands": [
+            "use exploits/linux/http/eclipse_che_machine_exec_rce",
             "show options",
             "show targets",
             "set RHOSTS <target>",
