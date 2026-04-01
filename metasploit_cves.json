@@ -1,12 +1,12 @@
 {
   "metadata": {
-    "generated_at": "2026-03-31T00:24:09.994075Z",
+    "generated_at": "2026-04-01T00:26:32.728244Z",
     "source": "Metasploit Framework",
     "source_url": "https://github.com/rapid7/metasploit-framework",
-    "total_modules_scanned": 4377,
-    "modules_with_cves": 3028,
-    "total_cves": 3112,
-    "total_module_cve_mappings": 3500
+    "total_modules_scanned": 4378,
+    "modules_with_cves": 3030,
+    "total_cves": 3115,
+    "total_module_cve_mappings": 3503
   },
   "cves": {
     "CVE-1978-1234": {
@@ -13234,6 +13234,42 @@
         }
       ]
     },
+    "CVE-2025-50286": {
+      "modules": [
+        {
+          "module_path": "exploits/multi/http/grav_admin_direct_install_rce_cve_2025_50286",
+          "name": "Grav CMS Admin Direct Install Authenticated Plugin Upload RCE",
+          "description": "Grav CMS version <=1.7.49.5 with Admin Plugin version <=1.10.49.3 is vulnerable to authenticated remote code execution via the \"Direct Install\" feature in the administrative interface. An authenticated administrator can upload a crafted plugin archive containing arbitrary PHP code. The uploaded plugin is written to disk and executed by the application, allowing command execution in the context of the web server user. This module authenticates to the admin panel, uploads a malicious plugin via /admin/tools/direct-install, and triggers execution of the embedded payload.",
+          "authors": [
+            "binneko",
+            "x1o3"
+          ],
+          "rank": "Unknown",
+          "platform": [
+            "php"
+          ],
+          "targets": [
+            "PHP Payload"
+          ],
+          "privileged": false,
+          "disclosure_date": "2025-08-07",
+          "references": [],
+          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/multi/http/grav_admin_direct_install_rce_cve_2025_50286.rb",
+          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/multi/http/grav_admin_direct_install_rce_cve_2025_50286.rb",
+          "usage_commands": [
+            "use exploits/multi/http/grav_admin_direct_install_rce_cve_2025_50286",
+            "show options",
+            "show targets",
+            "set RHOSTS <target>",
+            "set RPORT <port>",
+            "set LHOST <your_ip>",
+            "set LPORT <your_port>",
+            "set PAYLOAD <payload>",
+            "exploit"
+          ]
+        }
+      ]
+    },
     "CVE-2025-27007": {
       "modules": [
         {
@@ -14842,6 +14878,76 @@
           "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/multi/http/horde_csv_rce.rb",
           "usage_commands": [
             "use exploits/multi/http/horde_csv_rce",
+            "show options",
+            "show targets",
+            "set RHOSTS <target>",
+            "set RPORT <port>",
+            "set LHOST <your_ip>",
+            "set LPORT <your_port>",
+            "set PAYLOAD <payload>",
+            "exploit"
+          ]
+        }
+      ]
+    },
+    "CVE-2026-27636": {
+      "modules": [
+        {
+          "module_path": "exploits/multi/http/freescout_htaccess_rce",
+          "name": "FreeScout Unauthenticated RCE via ZWSP .htaccess Bypass",
+          "description": "This module exploits an unauthenticated remote code execution vulnerability in FreeScout <= 1.8.206 (CVE-2026-28289). The sanitizeUploadedFileName() function checks for dot-prefixed filenames before stripping Unicode format characters (ZWSP U+200B), allowing .htaccess upload via email attachment. A crafted email is sent via SMTP to a FreeScout mailbox. When fetched by the IMAP/POP3 cron (typically every 60s), the ZWSP is stripped and the attachment is stored as .htaccess. The file uses SetHandler to make itself executable as PHP, achieving code execution when requested via HTTP. Requires a valid mailbox email address and web-accessible attachment storage (storage:link pointing to storage/app/).",
+          "authors": [
+            "offensiveee",
+            "Nir Zadok (nirzadokox) <OX Security>",
+            "Moses Bhardwaj (MosesOX) <OX Security>"
+          ],
+          "rank": "Unknown",
+          "platform": [],
+          "targets": [
+            "PHP In-Memory"
+          ],
+          "privileged": false,
+          "disclosure_date": "2026-03-01",
+          "references": [],
+          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/multi/http/freescout_htaccess_rce.rb",
+          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/multi/http/freescout_htaccess_rce.rb",
+          "usage_commands": [
+            "use exploits/multi/http/freescout_htaccess_rce",
+            "show options",
+            "show targets",
+            "set RHOSTS <target>",
+            "set RPORT <port>",
+            "set LHOST <your_ip>",
+            "set LPORT <your_port>",
+            "set PAYLOAD <payload>",
+            "exploit"
+          ]
+        }
+      ]
+    },
+    "CVE-2026-28289": {
+      "modules": [
+        {
+          "module_path": "exploits/multi/http/freescout_htaccess_rce",
+          "name": "FreeScout Unauthenticated RCE via ZWSP .htaccess Bypass",
+          "description": "This module exploits an unauthenticated remote code execution vulnerability in FreeScout <= 1.8.206 (CVE-2026-28289). The sanitizeUploadedFileName() function checks for dot-prefixed filenames before stripping Unicode format characters (ZWSP U+200B), allowing .htaccess upload via email attachment. A crafted email is sent via SMTP to a FreeScout mailbox. When fetched by the IMAP/POP3 cron (typically every 60s), the ZWSP is stripped and the attachment is stored as .htaccess. The file uses SetHandler to make itself executable as PHP, achieving code execution when requested via HTTP. Requires a valid mailbox email address and web-accessible attachment storage (storage:link pointing to storage/app/).",
+          "authors": [
+            "offensiveee",
+            "Nir Zadok (nirzadokox) <OX Security>",
+            "Moses Bhardwaj (MosesOX) <OX Security>"
+          ],
+          "rank": "Unknown",
+          "platform": [],
+          "targets": [
+            "PHP In-Memory"
+          ],
+          "privileged": false,
+          "disclosure_date": "2026-03-01",
+          "references": [],
+          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/multi/http/freescout_htaccess_rce.rb",
+          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/multi/http/freescout_htaccess_rce.rb",
+          "usage_commands": [
+            "use exploits/multi/http/freescout_htaccess_rce",
             "show options",
             "show targets",
             "set RHOSTS <target>",
