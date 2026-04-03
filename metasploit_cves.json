@@ -1,12 +1,12 @@
 {
   "metadata": {
-    "generated_at": "2026-04-02T00:22:20.243174Z",
+    "generated_at": "2026-04-03T00:23:46.855836Z",
     "source": "Metasploit Framework",
     "source_url": "https://github.com/rapid7/metasploit-framework",
-    "total_modules_scanned": 4379,
-    "modules_with_cves": 3030,
-    "total_cves": 3115,
-    "total_module_cve_mappings": 3503
+    "total_modules_scanned": 4380,
+    "modules_with_cves": 3031,
+    "total_cves": 3116,
+    "total_module_cve_mappings": 3504
   },
   "cves": {
     "CVE-1978-1234": {
@@ -95569,6 +95569,32 @@
           "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/admin/networking/cisco_vpn_3000_ftp_bypass.rb",
           "usage_commands": [
             "use auxiliary/admin/networking/cisco_vpn_3000_ftp_bypass",
+            "show options",
+            "set RHOSTS <target>",
+            "run"
+          ]
+        }
+      ]
+    },
+    "CVE-2026-20127": {
+      "modules": [
+        {
+          "module_path": "auxiliary/admin/networking/cisco_sdwan_auth_bypass",
+          "name": "Cisco Catalyst SD-WAN Controller Authentication Bypass",
+          "description": "This module exploits an authentication bypass vulnerability (CVE-2026-20127) in the Cisco Catalyst SD-WAN Controller (vSmart). The vdaemon DTLS control-plane service fails to properly validate the verify_status byte in CHALLENGE_ACK_ACK (msg_type=10) messages. The vbond_proc_challenge_ack_ack() handler reads an attacker-controlled verify_status byte from the message body and, if non-zero, sets the peer's authenticated flag to 1. Furthermore, the authentication gate in vbond_proc_msg() exempts msg_type=10 from authentication checks, allowing an unauthenticated peer to send this message. An attacker can connect via DTLS 1.2 using a self-signed certificate (the server performs no certificate validation at the handshake stage), skip the CHALLENGE_ACK step, and send a forged CHALLENGE_ACK_ACK with verify_status=1 to become a trusted peer without any legitimate credentials. This module leverages the auth bypass to inject an SSH public key into the vmanage-admin authorized_keys file via a VMANAGE_TO_PEER message, providing persistent SSH access to the controller.",
+          "authors": [
+            "sfewer-r7"
+          ],
+          "rank": "Unknown",
+          "platform": [],
+          "targets": [],
+          "privileged": false,
+          "disclosure_date": "2026-02-25",
+          "references": [],
+          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/auxiliary/admin/networking/cisco_sdwan_auth_bypass.rb",
+          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/admin/networking/cisco_sdwan_auth_bypass.rb",
+          "usage_commands": [
+            "use auxiliary/admin/networking/cisco_sdwan_auth_bypass",
             "show options",
             "set RHOSTS <target>",
             "run"
