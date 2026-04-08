@@ -1,12 +1,12 @@
 {
   "metadata": {
-    "generated_at": "2026-04-07T00:24:55.826793Z",
+    "generated_at": "2026-04-08T00:25:31.555744Z",
     "source": "Metasploit Framework",
     "source_url": "https://github.com/rapid7/metasploit-framework",
-    "total_modules_scanned": 4381,
-    "modules_with_cves": 3031,
-    "total_cves": 3116,
-    "total_module_cve_mappings": 3504
+    "total_modules_scanned": 4385,
+    "modules_with_cves": 3032,
+    "total_cves": 3117,
+    "total_module_cve_mappings": 3505
   },
   "cves": {
     "CVE-1978-1234": {
@@ -100615,6 +100615,33 @@
           "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/gather/xymon_info.rb",
           "usage_commands": [
             "use auxiliary/gather/xymon_info",
+            "show options",
+            "set RHOSTS <target>",
+            "run"
+          ]
+        }
+      ]
+    },
+    "CVE-2026-22200": {
+      "modules": [
+        {
+          "module_path": "auxiliary/gather/osticket_arbitrary_file_read",
+          "name": "osTicket Arbitrary File Read via PHP Filter Chains in mPDF",
+          "description": "This module exploits an arbitrary file read vulnerability in osTicket (CVE-2026-22200). The vulnerability exists in osTicket's PDF export functionality which uses mPDF. By injecting a specially crafted HTML payload containing PHP filter chain URIs into a ticket reply, an attacker can read arbitrary files from the server when the ticket is exported to PDF. The PHP filter chain constructs a BMP image header that is prepended to the target file contents. When mPDF renders the ticket as a PDF, it processes the php://filter URI, reads the target file, and embeds it as a bitmap image in the resulting PDF. The module then extracts the file contents from the PDF. Authentication is required. The module supports both staff panel (/scp/) and client portal login. An existing ticket number is also required. Default files extracted are /etc/passwd and include/ost-config.php. The osTicket config file contains database credentials and the SECRET_SALT value.",
+          "authors": [
+            "HORIZON3.ai Team",
+            "Arkaprabha Chakraborty <@t1nt1nsn0wy>"
+          ],
+          "rank": "Unknown",
+          "platform": [],
+          "targets": [],
+          "privileged": false,
+          "disclosure_date": "2026-01-13",
+          "references": [],
+          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/auxiliary/gather/osticket_arbitrary_file_read.rb",
+          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/gather/osticket_arbitrary_file_read.rb",
+          "usage_commands": [
+            "use auxiliary/gather/osticket_arbitrary_file_read",
             "show options",
             "set RHOSTS <target>",
             "run"
