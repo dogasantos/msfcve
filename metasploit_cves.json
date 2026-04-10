@@ -1,12 +1,12 @@
 {
   "metadata": {
-    "generated_at": "2026-04-09T00:20:55.511181Z",
+    "generated_at": "2026-04-10T00:24:10.586161Z",
     "source": "Metasploit Framework",
     "source_url": "https://github.com/rapid7/metasploit-framework",
-    "total_modules_scanned": 4385,
-    "modules_with_cves": 3032,
-    "total_cves": 3117,
-    "total_module_cve_mappings": 3505
+    "total_modules_scanned": 4387,
+    "modules_with_cves": 3033,
+    "total_cves": 3118,
+    "total_module_cve_mappings": 3506
   },
   "cves": {
     "CVE-1978-1234": {
@@ -111911,6 +111911,32 @@
           "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/gather/d20pass.rb",
           "usage_commands": [
             "use auxiliary/gather/d20pass",
+            "show options",
+            "set RHOSTS <target>",
+            "run"
+          ]
+        }
+      ]
+    },
+    "CVE-2026-28501": {
+      "modules": [
+        {
+          "module_path": "auxiliary/gather/avideo_catname_sqli",
+          "name": "AVideo Unauthenticated SQL Injection Credential Dump",
+          "description": "AVideo <= 22.0 is vulnerable to unauthenticated SQL injection via the catName parameter in objects/videos.json.php (CVE-2026-28501). The security filter in security.php sanitizes GET/POST parameters but does not cover JSON request bodies. Since videos.json.php parses JSON input and merges it into $_REQUEST after the filter runs, a catName value sent as JSON bypasses sanitization entirely and reaches getCatSQL() unsanitized. This module uses time-based blind injection with BENCHMARK() to dump usernames and password hashes. SLEEP() is blocked by the sqlDAL prepared statement layer, but BENCHMARK(N*(condition), SHA1(x)) works because the condition is evaluated as a multiplier on the iteration count, avoiding the subquery restrictions imposed by prepare(). Fixed in 24.0 (no 23.0 release exists).",
+          "authors": [
+            "arkmarta"
+          ],
+          "rank": "Unknown",
+          "platform": [],
+          "targets": [],
+          "privileged": false,
+          "disclosure_date": "2026-03-05",
+          "references": [],
+          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/auxiliary/gather/avideo_catname_sqli.rb",
+          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/gather/avideo_catname_sqli.rb",
+          "usage_commands": [
+            "use auxiliary/gather/avideo_catname_sqli",
             "show options",
             "set RHOSTS <target>",
             "run"
