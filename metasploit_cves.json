@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generated_at": "2026-04-13T00:27:17.266764Z",
+    "generated_at": "2026-04-14T00:29:33.054855Z",
     "source": "Metasploit Framework",
     "source_url": "https://github.com/rapid7/metasploit-framework",
     "total_modules_scanned": 4387,
@@ -8232,9 +8232,10 @@
       "modules": [
         {
           "module_path": "exploits/multi/http/churchcrm_install_unauth_rce",
-          "name": "ChurchCRM Unauthenticated RCE 6.8.0",
-          "description": "This module exploits an unauthenticated remote code execution vulnerability in the installation process of ChurchCRM versions 6.8.0 and earlier. By sending a specially crafted POST request to the 'setup' page, an attacker can execute arbitrary commands on the target server. This module uploads a meterpreter payload to the target server and executes it, allowing for remote code execution.",
+          "name": "ChurchCRM Unauthenticated RCE via Setup Page",
+          "description": "ChurchCRM <= 6.8.0 allows unauthenticated remote code execution via the setup page. The DB_PASSWORD field in the installation form is written directly into Include/Config.php without sanitization, allowing PHP code injection. The injected config file is then included on every request, triggering the payload. Note that the fix claimed in 5.21.0 only added a strlen check on the password field, leaving the injection intact.",
           "authors": [
+            "Arthur Valverde (uartu0)",
             "LucasCsmt"
           ],
           "rank": "Unknown",
