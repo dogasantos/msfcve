@@ -1,12 +1,12 @@
 {
   "metadata": {
-    "generated_at": "2026-04-15T00:30:03.486193Z",
+    "generated_at": "2026-04-16T00:30:26.159102Z",
     "source": "Metasploit Framework",
     "source_url": "https://github.com/rapid7/metasploit-framework",
-    "total_modules_scanned": 4389,
-    "modules_with_cves": 3032,
-    "total_cves": 3120,
-    "total_module_cve_mappings": 3507
+    "total_modules_scanned": 4390,
+    "modules_with_cves": 3033,
+    "total_cves": 3121,
+    "total_module_cve_mappings": 3508
   },
   "cves": {
     "CVE-1978-1234": {
@@ -16059,6 +16059,42 @@
           "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/multi/http/struts_include_params.rb",
           "usage_commands": [
             "use exploits/multi/http/struts_include_params",
+            "show options",
+            "show targets",
+            "set RHOSTS <target>",
+            "set RPORT <port>",
+            "set LHOST <your_ip>",
+            "set LPORT <your_port>",
+            "set PAYLOAD <payload>",
+            "exploit"
+          ]
+        }
+      ]
+    },
+    "CVE-2025-68109": {
+      "modules": [
+        {
+          "module_path": "exploits/multi/http/churchcrm_db_restore_rce",
+          "name": "ChurchCRM Database Restore RCE 6.2.0",
+          "description": "This module exploits a Remote Code Execution (RCE) vulnerability in ChurchCRM versions prior to 6.2.0. The vulnerability resides in the Database Restore functionality, which allows an authenticated user with administrative privileges to upload a malicious backup file. By bypassing upload restrictions via a crafted .htaccess file, the module enables PHP code execution in the target directory, ultimately providing the attacker with a Meterpreter shell.",
+          "authors": [
+            "LucasCsmt"
+          ],
+          "rank": "Unknown",
+          "platform": [
+            "linux",
+            "php"
+          ],
+          "targets": [
+            "Linux/unix Command (CmdStager)"
+          ],
+          "privileged": false,
+          "disclosure_date": "2025-12-17",
+          "references": [],
+          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/multi/http/churchcrm_db_restore_rce.rb",
+          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/multi/http/churchcrm_db_restore_rce.rb",
+          "usage_commands": [
+            "use exploits/multi/http/churchcrm_db_restore_rce",
             "show options",
             "show targets",
             "set RHOSTS <target>",
