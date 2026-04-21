@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generated_at": "2026-04-20T00:27:49.066446Z",
+    "generated_at": "2026-04-21T00:29:01.703638Z",
     "source": "Metasploit Framework",
     "source_url": "https://github.com/rapid7/metasploit-framework",
     "total_modules_scanned": 4391,
@@ -10442,6 +10442,40 @@
         }
       ]
     },
+    "CVE-2012-10062": {
+      "modules": [
+        {
+          "module_path": "exploits/multi/http/webdav_upload_php",
+          "name": "WebDAV PHP Upload",
+          "description": "This module exploits WebDAV which also has PHP enabled, such as found on XAMPP servers. It can use do by using any supplied credentials to upload via WebDAV, a PHP payload and then execute it.",
+          "authors": [
+            "theLightCosine",
+            "g0tmi1k"
+          ],
+          "rank": "Unknown",
+          "platform": [],
+          "targets": [
+            "Automatic"
+          ],
+          "privileged": false,
+          "disclosure_date": "2012-01-14",
+          "references": [],
+          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/multi/http/webdav_upload_php.rb",
+          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/multi/http/webdav_upload_php.rb",
+          "usage_commands": [
+            "use exploits/multi/http/webdav_upload_php",
+            "show options",
+            "show targets",
+            "set RHOSTS <target>",
+            "set RPORT <port>",
+            "set LHOST <your_ip>",
+            "set LPORT <your_port>",
+            "set PAYLOAD <payload>",
+            "exploit"
+          ]
+        }
+      ]
+    },
     "CVE-2014-3996": {
       "modules": [
         {
@@ -18722,7 +18756,7 @@
         {
           "module_path": "auxiliary/scanner/http/http_login",
           "name": "HTTP Login Utility",
-          "description": "This module attempts to authenticate to an HTTP service.",
+          "description": "This module attempts to authenticate to HTTP services that require Basic, Digest, or WebDAV authentication. It will probe URIs to identify endpoints requiring authentication (HTTP 401) and then perform brute-force login attempts.",
           "authors": [
             "hdm"
           ],
@@ -58612,39 +58646,6 @@
             "set RHOSTS <target>",
             "set SMBUser <username>",
             "set SMBPass <password>",
-            "set LHOST <your_ip>",
-            "set LPORT <your_port>",
-            "set PAYLOAD <payload>",
-            "exploit"
-          ]
-        }
-      ]
-    },
-    "CVE-2012-10062": {
-      "modules": [
-        {
-          "module_path": "exploits/windows/http/xampp_webdav_upload_php",
-          "name": "XAMPP WebDAV PHP Upload",
-          "description": "This module exploits weak WebDAV passwords on XAMPP servers. It uses supplied credentials to upload a PHP payload and execute it.",
-          "authors": [
-            "theLightCosine"
-          ],
-          "rank": "Unknown",
-          "platform": [],
-          "targets": [
-            "Automatic"
-          ],
-          "privileged": false,
-          "disclosure_date": "Jan 14 2012",
-          "references": [],
-          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/windows/http/xampp_webdav_upload_php.rb",
-          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/windows/http/xampp_webdav_upload_php.rb",
-          "usage_commands": [
-            "use exploits/windows/http/xampp_webdav_upload_php",
-            "show options",
-            "show targets",
-            "set RHOSTS <target>",
-            "set RPORT <port>",
             "set LHOST <your_ip>",
             "set LPORT <your_port>",
             "set PAYLOAD <payload>",
