@@ -1,12 +1,12 @@
 {
   "metadata": {
-    "generated_at": "2026-05-06T00:32:28.913053Z",
+    "generated_at": "2026-05-07T00:33:56.303327Z",
     "source": "Metasploit Framework",
     "source_url": "https://github.com/rapid7/metasploit-framework",
     "total_modules_scanned": 4394,
-    "modules_with_cves": 3036,
-    "total_cves": 3125,
-    "total_module_cve_mappings": 3512
+    "modules_with_cves": 3037,
+    "total_cves": 3126,
+    "total_module_cve_mappings": 3513
   },
   "cves": {
     "CVE-1978-1234": {
@@ -15495,7 +15495,7 @@
         {
           "module_path": "exploits/multi/http/shiro_rememberme_v124_deserialize",
           "name": "Apache Shiro v1.2.4 Cookie RememberME Deserial RCE",
-          "description": "This vulnerability allows remote attackers to execute arbitrary code on vulnerable installations of Apache Shiro v1.2.4. Note that other versions of Apache Shiro may also be exploitable if the encryption key used by Shiro to encrypt rememberMe cookies is known.",
+          "description": "This vulnerability allows remote attackers to execute arbitrary code on vulnerable installations of Apache Shiro v1.2.4. Note that other versions of Apache Shiro may also be exploitable if the encryption key used by Shiro to encrypt rememberMe cookies is known. The gadget chain used for Java deserialization must be present on the target's classpath.",
           "authors": [],
           "rank": "Unknown",
           "platform": [],
@@ -107935,6 +107935,30 @@
           "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/scanner/ftp/colorado_ftp_traversal.rb",
           "usage_commands": [
             "use auxiliary/scanner/ftp/colorado_ftp_traversal",
+            "show options",
+            "set RHOSTS <target>",
+            "run"
+          ]
+        }
+      ]
+    },
+    "CVE-1999-0497": {
+      "modules": [
+        {
+          "module_path": "auxiliary/scanner/ftp/ftp_anonymous",
+          "name": "Anonymous FTP Access Detection",
+          "description": "Detect anonymous (read/write) FTP service access.",
+          "authors": [],
+          "rank": "Unknown",
+          "platform": [],
+          "targets": [],
+          "privileged": false,
+          "disclosure_date": "",
+          "references": [],
+          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/auxiliary/scanner/ftp/ftp_anonymous.rb",
+          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/scanner/ftp/ftp_anonymous.rb",
+          "usage_commands": [
+            "use auxiliary/scanner/ftp/ftp_anonymous",
             "show options",
             "set RHOSTS <target>",
             "run"
