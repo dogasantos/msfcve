@@ -1,12 +1,12 @@
 {
   "metadata": {
-    "generated_at": "2026-05-11T00:35:55.353845Z",
+    "generated_at": "2026-05-12T00:33:53.228872Z",
     "source": "Metasploit Framework",
     "source_url": "https://github.com/rapid7/metasploit-framework",
-    "total_modules_scanned": 4395,
-    "modules_with_cves": 3037,
-    "total_cves": 3126,
-    "total_module_cve_mappings": 3513
+    "total_modules_scanned": 4396,
+    "modules_with_cves": 3038,
+    "total_cves": 3127,
+    "total_module_cve_mappings": 3514
   },
   "cves": {
     "CVE-1978-1234": {
@@ -111503,6 +111503,33 @@
           "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/gather/suite_crm_export_sqli.rb",
           "usage_commands": [
             "use auxiliary/gather/suite_crm_export_sqli",
+            "show options",
+            "set RHOSTS <target>",
+            "run"
+          ]
+        }
+      ]
+    },
+    "CVE-2025-6793": {
+      "modules": [
+        {
+          "module_path": "auxiliary/gather/qconvergeconsole_traversal",
+          "name": "Marvell QConvergeConsole Path Traversal (CVE-2025-6793)",
+          "description": "This module exploits a path traversal vulnerability (CVE-2025-6793) in Marvell QConvergeConsole <= v5.5.0.85 to retrieve arbitrary files from the system. No authentication is required to exploit this issue. Note that whatever file will be retrieved, will also be deleted from the remote server.",
+          "authors": [
+            "Michael Heinzl",
+            "rgod"
+          ],
+          "rank": "Unknown",
+          "platform": [],
+          "targets": [],
+          "privileged": false,
+          "disclosure_date": "2025-06-27",
+          "references": [],
+          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/auxiliary/gather/qconvergeconsole_traversal.rb",
+          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/gather/qconvergeconsole_traversal.rb",
+          "usage_commands": [
+            "use auxiliary/gather/qconvergeconsole_traversal",
             "show options",
             "set RHOSTS <target>",
             "run"
