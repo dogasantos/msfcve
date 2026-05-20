@@ -1,12 +1,12 @@
 {
   "metadata": {
-    "generated_at": "2026-05-19T00:39:56.408418Z",
+    "generated_at": "2026-05-20T00:41:12.657670Z",
     "source": "Metasploit Framework",
     "source_url": "https://github.com/rapid7/metasploit-framework",
-    "total_modules_scanned": 4402,
-    "modules_with_cves": 3043,
-    "total_cves": 3132,
-    "total_module_cve_mappings": 3519
+    "total_modules_scanned": 4403,
+    "modules_with_cves": 3044,
+    "total_cves": 3134,
+    "total_module_cve_mappings": 3521
   },
   "cves": {
     "CVE-1978-1234": {
@@ -53441,6 +53441,74 @@
         }
       ]
     },
+    "CVE-2023-7101": {
+      "modules": [
+        {
+          "module_path": "exploits/linux/smtp/barracuda_esg_spreadsheet_rce",
+          "name": "Barracuda ESG Spreadsheet::ParseExcel Arbitrary Code Execution",
+          "description": "This module exploits CVE-2023-7102, an arbitrary code execution vulnerability in Barracuda Email Security Gateway (ESG) appliances. The vulnerability exists in how the Amavis scanner processes Excel attachments using the Perl Spreadsheet::ParseExcel library. The library's Utility.pm contains an unsafe eval() that processes Excel Number format strings without validation. By crafting a malicious XLS file with a specially formatted Number format string containing Perl code, an attacker can achieve remote code execution when the ESG scans the email attachment. This module dynamically generates a minimal BIFF8 XLS file with the payload embedded in a FORMAT record using Rex::OLE. Payload constraints: no ']' (terminates format string) or single quotes (breaks Perl eval injection). This vulnerability was exploited in the wild by UNC4841 (China-nexus threat actor) starting November 2023. Barracuda deployed automatic patches on December 21, 2023. Affected versions: Barracuda ESG 5.1.3.001 through 9.2.1.001",
+          "authors": [
+            "Mandiant",
+            "haile01",
+            "Curt Hyvarinen"
+          ],
+          "rank": "Unknown",
+          "platform": [],
+          "targets": [
+            "Unix Command"
+          ],
+          "privileged": false,
+          "disclosure_date": "2023-12-24",
+          "references": [],
+          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/linux/smtp/barracuda_esg_spreadsheet_rce.rb",
+          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/linux/smtp/barracuda_esg_spreadsheet_rce.rb",
+          "usage_commands": [
+            "use exploits/linux/smtp/barracuda_esg_spreadsheet_rce",
+            "show options",
+            "show targets",
+            "set RHOSTS <target>",
+            "set LHOST <your_ip>",
+            "set LPORT <your_port>",
+            "set PAYLOAD <payload>",
+            "exploit"
+          ]
+        }
+      ]
+    },
+    "CVE-2023-7102": {
+      "modules": [
+        {
+          "module_path": "exploits/linux/smtp/barracuda_esg_spreadsheet_rce",
+          "name": "Barracuda ESG Spreadsheet::ParseExcel Arbitrary Code Execution",
+          "description": "This module exploits CVE-2023-7102, an arbitrary code execution vulnerability in Barracuda Email Security Gateway (ESG) appliances. The vulnerability exists in how the Amavis scanner processes Excel attachments using the Perl Spreadsheet::ParseExcel library. The library's Utility.pm contains an unsafe eval() that processes Excel Number format strings without validation. By crafting a malicious XLS file with a specially formatted Number format string containing Perl code, an attacker can achieve remote code execution when the ESG scans the email attachment. This module dynamically generates a minimal BIFF8 XLS file with the payload embedded in a FORMAT record using Rex::OLE. Payload constraints: no ']' (terminates format string) or single quotes (breaks Perl eval injection). This vulnerability was exploited in the wild by UNC4841 (China-nexus threat actor) starting November 2023. Barracuda deployed automatic patches on December 21, 2023. Affected versions: Barracuda ESG 5.1.3.001 through 9.2.1.001",
+          "authors": [
+            "Mandiant",
+            "haile01",
+            "Curt Hyvarinen"
+          ],
+          "rank": "Unknown",
+          "platform": [],
+          "targets": [
+            "Unix Command"
+          ],
+          "privileged": false,
+          "disclosure_date": "2023-12-24",
+          "references": [],
+          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/linux/smtp/barracuda_esg_spreadsheet_rce.rb",
+          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/linux/smtp/barracuda_esg_spreadsheet_rce.rb",
+          "usage_commands": [
+            "use exploits/linux/smtp/barracuda_esg_spreadsheet_rce",
+            "show options",
+            "show targets",
+            "set RHOSTS <target>",
+            "set LHOST <your_ip>",
+            "set LPORT <your_port>",
+            "set PAYLOAD <payload>",
+            "exploit"
+          ]
+        }
+      ]
+    },
     "CVE-2023-2868": {
       "modules": [
         {
@@ -92567,19 +92635,19 @@
       "modules": [
         {
           "module_path": "exploits/windows/smtp/sysgauge_client_bof",
-          "name": "SysGauge SMTP Validation Buffer Overflow",
+          "name": "SysGauge 1.5.18 SMTP Validation Buffer Overflow",
           "description": "This module will setup an SMTP server expecting a connection from SysGauge 1.5.18 via its SMTP server validation. The module sends a malicious response along in the 220 service ready response and exploits the client, resulting in an unprivileged shell.",
           "authors": [
-            "Chris Higgins",
-            "Peter Baris"
+            "Peter Baris",
+            "Chris Higgins"
           ],
           "rank": "Unknown",
           "platform": [],
           "targets": [
-            "Windows Universal"
+            "SysGauge 1.5.18"
           ],
           "privileged": false,
-          "disclosure_date": "Feb 28 2017",
+          "disclosure_date": "2017-02-28",
           "references": [],
           "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/windows/smtp/sysgauge_client_bof.rb",
           "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/windows/smtp/sysgauge_client_bof.rb",
