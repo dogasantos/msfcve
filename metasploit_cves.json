@@ -1,12 +1,12 @@
 {
   "metadata": {
-    "generated_at": "2026-05-20T00:41:12.657670Z",
+    "generated_at": "2026-05-21T00:41:04.835504Z",
     "source": "Metasploit Framework",
     "source_url": "https://github.com/rapid7/metasploit-framework",
-    "total_modules_scanned": 4403,
-    "modules_with_cves": 3044,
-    "total_cves": 3134,
-    "total_module_cve_mappings": 3521
+    "total_modules_scanned": 4405,
+    "modules_with_cves": 3045,
+    "total_cves": 3135,
+    "total_module_cve_mappings": 3523
   },
   "cves": {
     "CVE-1978-1234": {
@@ -108132,6 +108132,86 @@
         }
       ]
     },
+    "CVE-2023-4966": {
+      "modules": [
+        {
+          "module_path": "auxiliary/scanner/http/citrix_netscaler_cve_2026_3055",
+          "name": "Citrix ADC (NetScaler) CVE-2026-3055 Scanner",
+          "description": "This module scans for a vulnerability that allows a remote, unauthenticated attacker to leak memory from a target Citrix ADC server configured as a SAML IdP. The leaked memory is then scanned for session cookies which can be hijacked if found.",
+          "authors": [
+            "watchTowr",
+            "sfewer-r7"
+          ],
+          "rank": "Unknown",
+          "platform": [],
+          "targets": [],
+          "privileged": false,
+          "disclosure_date": "2026-03-23",
+          "references": [],
+          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/auxiliary/scanner/http/citrix_netscaler_cve_2026_3055.rb",
+          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/scanner/http/citrix_netscaler_cve_2026_3055.rb",
+          "usage_commands": [
+            "use auxiliary/scanner/http/citrix_netscaler_cve_2026_3055",
+            "show options",
+            "set RHOSTS <target>",
+            "set RPORT <port>",
+            "run"
+          ]
+        },
+        {
+          "module_path": "auxiliary/scanner/http/citrix_bleed_cve_2023_4966",
+          "name": "Citrix ADC (NetScaler) Bleed Scanner",
+          "description": "This module scans for a vulnerability that allows a remote, unauthenticated attacker to leak memory for a target Citrix ADC server. The leaked memory is then scanned for session cookies which can be hijacked if found.",
+          "authors": [
+            "Dylan Pindur",
+            "Spencer McIntyre"
+          ],
+          "rank": "Unknown",
+          "platform": [],
+          "targets": [],
+          "privileged": false,
+          "disclosure_date": "2023-10-25",
+          "references": [],
+          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/auxiliary/scanner/http/citrix_bleed_cve_2023_4966.rb",
+          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/scanner/http/citrix_bleed_cve_2023_4966.rb",
+          "usage_commands": [
+            "use auxiliary/scanner/http/citrix_bleed_cve_2023_4966",
+            "show options",
+            "set RHOSTS <target>",
+            "set RPORT <port>",
+            "run"
+          ]
+        }
+      ]
+    },
+    "CVE-2026-3055": {
+      "modules": [
+        {
+          "module_path": "auxiliary/scanner/http/citrix_netscaler_cve_2026_3055",
+          "name": "Citrix ADC (NetScaler) CVE-2026-3055 Scanner",
+          "description": "This module scans for a vulnerability that allows a remote, unauthenticated attacker to leak memory from a target Citrix ADC server configured as a SAML IdP. The leaked memory is then scanned for session cookies which can be hijacked if found.",
+          "authors": [
+            "watchTowr",
+            "sfewer-r7"
+          ],
+          "rank": "Unknown",
+          "platform": [],
+          "targets": [],
+          "privileged": false,
+          "disclosure_date": "2026-03-23",
+          "references": [],
+          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/auxiliary/scanner/http/citrix_netscaler_cve_2026_3055.rb",
+          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/scanner/http/citrix_netscaler_cve_2026_3055.rb",
+          "usage_commands": [
+            "use auxiliary/scanner/http/citrix_netscaler_cve_2026_3055",
+            "show options",
+            "set RHOSTS <target>",
+            "set RPORT <port>",
+            "run"
+          ]
+        }
+      ]
+    },
     "CVE-2020-11530": {
       "modules": [
         {
@@ -109905,34 +109985,6 @@
           "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/scanner/http/clansphere_traversal.rb",
           "usage_commands": [
             "use auxiliary/scanner/http/clansphere_traversal",
-            "show options",
-            "set RHOSTS <target>",
-            "set RPORT <port>",
-            "run"
-          ]
-        }
-      ]
-    },
-    "CVE-2023-4966": {
-      "modules": [
-        {
-          "module_path": "auxiliary/scanner/http/citrix_bleed_cve_2023_4966",
-          "name": "Citrix ADC (NetScaler) Bleed Scanner",
-          "description": "This module scans for a vulnerability that allows a remote, unauthenticated attacker to leak memory for a target Citrix ADC server. The leaked memory is then scanned for session cookies which can be hijacked if found.",
-          "authors": [
-            "Dylan Pindur",
-            "Spencer McIntyre"
-          ],
-          "rank": "Unknown",
-          "platform": [],
-          "targets": [],
-          "privileged": false,
-          "disclosure_date": "2023-10-25",
-          "references": [],
-          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/auxiliary/scanner/http/citrix_bleed_cve_2023_4966.rb",
-          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/scanner/http/citrix_bleed_cve_2023_4966.rb",
-          "usage_commands": [
-            "use auxiliary/scanner/http/citrix_bleed_cve_2023_4966",
             "show options",
             "set RHOSTS <target>",
             "set RPORT <port>",
