@@ -1,12 +1,12 @@
 {
   "metadata": {
-    "generated_at": "2026-05-21T00:41:04.835504Z",
+    "generated_at": "2026-05-22T00:39:20.001310Z",
     "source": "Metasploit Framework",
     "source_url": "https://github.com/rapid7/metasploit-framework",
-    "total_modules_scanned": 4405,
-    "modules_with_cves": 3045,
-    "total_cves": 3135,
-    "total_module_cve_mappings": 3523
+    "total_modules_scanned": 4408,
+    "modules_with_cves": 3048,
+    "total_cves": 3138,
+    "total_module_cve_mappings": 3526
   },
   "cves": {
     "CVE-1978-1234": {
@@ -13167,6 +13167,47 @@
             "set LHOST <your_ip>",
             "set LPORT <your_port>",
             "set PAYLOAD <payload>",
+            "exploit"
+          ]
+        }
+      ]
+    },
+    "CVE-2022-28368": {
+      "modules": [
+        {
+          "module_path": "exploits/multi/http/dompdf_rce_cve_2022_28368",
+          "name": "Dompdf RCE via Malicious Font Caching (CVE-2022-28368)",
+          "description": "This module exploits CVE-2022-28368, a Remote Code Execution vulnerability in dompdf versions prior to 1.2.1. The vulnerability exists because dompdf preserves the original file extension when caching fonts downloaded via CSS @font-face rules. By pointing a @font-face src to a .php file containing a valid TrueType font header with embedded PHP code, the file is saved in the dompdf font cache (lib/fonts/) with its .php extension intact. The cached file can then be executed by directly requesting it from the web server. For dompdf versions <= 0.8.5, remote font loading works regardless of the $isRemoteEnabled setting. For versions 0.8.6 through 1.2.0, the $isRemoteEnabled option must be set to true. This module requires the ability to inject HTML/CSS into the data processed by dompdf (e.g., via an XSS, a user-controlled form field, or a direct parameter) and that the dompdf font cache directory is web-accessible.",
+          "authors": [
+            "Maximilian Kirchmeier",
+            "Fabian Bräunlein",
+            "rvizx",
+            "msutovsky-r7",
+            "Adithya Pawar"
+          ],
+          "rank": "Unknown",
+          "platform": [
+            "php"
+          ],
+          "targets": [
+            "PHP",
+            "php"
+          ],
+          "privileged": false,
+          "disclosure_date": "2022-04-05",
+          "references": [],
+          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/multi/http/dompdf_rce_cve_2022_28368.rb",
+          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/multi/http/dompdf_rce_cve_2022_28368.rb",
+          "usage_commands": [
+            "use exploits/multi/http/dompdf_rce_cve_2022_28368",
+            "show options",
+            "show targets",
+            "set RHOSTS <target>",
+            "set RPORT <port>",
+            "set LHOST <your_ip>",
+            "set LPORT <your_port>",
+            "set PAYLOAD <payload>",
+            "set TARGET <target_index>",
             "exploit"
           ]
         }
@@ -50145,6 +50186,78 @@
           "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/linux/pop3/cyrus_pop3d_popsubfolders.rb",
           "usage_commands": [
             "use exploits/linux/pop3/cyrus_pop3d_popsubfolders",
+            "show options",
+            "show targets",
+            "set RHOSTS <target>",
+            "set LHOST <your_ip>",
+            "set LPORT <your_port>",
+            "set PAYLOAD <payload>",
+            "exploit"
+          ]
+        }
+      ]
+    },
+    "CVE-2026-43500": {
+      "modules": [
+        {
+          "module_path": "exploits/linux/local/cve_2026_43500_dirty_frag",
+          "name": "rxkad Page-Cache Write via CVE-2026-43500",
+          "description": "CVE-2026-43500 exploits a memory-corruption vulnerability in the Linux kernel's RxRPC authentication subsystem (rxkad). When a crafted DATA packet is delivered to an AF_RXRPC socket configured with an attacker-controlled rxkad session key, the kernel's rxkad_verify_packet_1() function performs an in-place 8-byte pcbc(fcrypt) decryption directly on the page-cache page referenced by the splice offset. Because the decryption mutates the page in-place without marking it dirty, the corrupted in-memory view is immediately visible to all processes reading from the page cache. This allows a local attacker to corrupt the in-memory contents of a SUID binary and escalate privileges to root.",
+          "authors": [
+            "Hyunwoo Kim",
+            "Giovanni Heward"
+          ],
+          "rank": "Unknown",
+          "platform": [
+            "linux",
+            "unix"
+          ],
+          "targets": [
+            "Auto"
+          ],
+          "privileged": false,
+          "disclosure_date": "2026-05-08",
+          "references": [],
+          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/linux/local/cve_2026_43500_dirty_frag.rb",
+          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/linux/local/cve_2026_43500_dirty_frag.rb",
+          "usage_commands": [
+            "use exploits/linux/local/cve_2026_43500_dirty_frag",
+            "show options",
+            "show targets",
+            "set RHOSTS <target>",
+            "set LHOST <your_ip>",
+            "set LPORT <your_port>",
+            "set PAYLOAD <payload>",
+            "exploit"
+          ]
+        }
+      ]
+    },
+    "CVE-2026-43284": {
+      "modules": [
+        {
+          "module_path": "exploits/linux/local/cve_2026_43284_dirty_frag",
+          "name": "xfrm-ESP Page-Cache Write via CVE-2026-43284",
+          "description": "CVE-2026-43284 is a Linux kernel page-cache write vulnerability in the IPsec/xfrm subsystem affecting ESP (Encapsulating Security Payload) fragmentation. Dubbed \"DirtyFrag\", the bug allows a local unprivileged user to gain write access to read-only page-cache pages by triggering a race condition in how the kernel handles shared fragments when processing ESP-encapsulated UDP packets. The exploit overwrites a SUID binary on disk to execute an arbitrary payload as root.",
+          "authors": [
+            "Hyunwoo Kim",
+            "Giovanni Heward"
+          ],
+          "rank": "Unknown",
+          "platform": [
+            "linux",
+            "unix"
+          ],
+          "targets": [
+            "Auto"
+          ],
+          "privileged": false,
+          "disclosure_date": "2026-05-08",
+          "references": [],
+          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/linux/local/cve_2026_43284_dirty_frag.rb",
+          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/linux/local/cve_2026_43284_dirty_frag.rb",
+          "usage_commands": [
+            "use exploits/linux/local/cve_2026_43284_dirty_frag",
             "show options",
             "show targets",
             "set RHOSTS <target>",
