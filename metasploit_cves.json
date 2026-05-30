@@ -1,12 +1,12 @@
 {
   "metadata": {
-    "generated_at": "2026-05-29T00:43:02.972391Z",
+    "generated_at": "2026-05-30T00:38:53.643142Z",
     "source": "Metasploit Framework",
     "source_url": "https://github.com/rapid7/metasploit-framework",
-    "total_modules_scanned": 4409,
-    "modules_with_cves": 3056,
-    "total_cves": 3146,
-    "total_module_cve_mappings": 3535
+    "total_modules_scanned": 4410,
+    "modules_with_cves": 3057,
+    "total_cves": 3147,
+    "total_module_cve_mappings": 3536
   },
   "cves": {
     "CVE-1978-1234": {
@@ -86049,6 +86049,40 @@
           "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/multi/http/vtiger_logo_upload_exec.rb",
           "usage_commands": [
             "use exploits/multi/http/vtiger_logo_upload_exec",
+            "show options",
+            "show targets",
+            "set RHOSTS <target>",
+            "set RPORT <port>",
+            "set LHOST <your_ip>",
+            "set LPORT <your_port>",
+            "set PAYLOAD <payload>",
+            "exploit"
+          ]
+        }
+      ]
+    },
+    "CVE-2026-34197": {
+      "modules": [
+        {
+          "module_path": "exploits/multi/http/apache_activemq_jolokia_rce",
+          "name": "Apache ActiveMQ RCE via Jolokia addNetworkConnector",
+          "description": "Apache ActiveMQ exposes a Jolokia JMX-over-HTTP API at /api/jolokia/. An authenticated attacker can invoke the addNetworkConnector() MBean operation with a crafted URI that causes the broker to fetch a remote Spring XML configuration over HTTP. The Spring XML instantiates a ProcessBuilder bean that executes attacker-supplied OS commands. Default credentials (admin:admin) are accepted by many installations. Verified on docker image",
+          "authors": [
+            "dinosn",
+            "h00die"
+          ],
+          "rank": "Unknown",
+          "platform": [],
+          "targets": [
+            "Windows"
+          ],
+          "privileged": false,
+          "disclosure_date": "2026-04-29",
+          "references": [],
+          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/multi/http/apache_activemq_jolokia_rce.rb",
+          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/multi/http/apache_activemq_jolokia_rce.rb",
+          "usage_commands": [
+            "use exploits/multi/http/apache_activemq_jolokia_rce",
             "show options",
             "show targets",
             "set RHOSTS <target>",
