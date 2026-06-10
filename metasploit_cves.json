@@ -1,12 +1,12 @@
 {
   "metadata": {
-    "generated_at": "2026-06-09T00:39:13.886067Z",
+    "generated_at": "2026-06-10T00:45:08.478245Z",
     "source": "Metasploit Framework",
     "source_url": "https://github.com/rapid7/metasploit-framework",
     "total_modules_scanned": 4413,
-    "modules_with_cves": 3057,
-    "total_cves": 3147,
-    "total_module_cve_mappings": 3536
+    "modules_with_cves": 3058,
+    "total_cves": 3148,
+    "total_module_cve_mappings": 3537
   },
   "cves": {
     "CVE-1978-1234": {
@@ -105596,6 +105596,32 @@
           "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/scanner/ipmi/ipmi_cipher_zero.rb",
           "usage_commands": [
             "use auxiliary/scanner/ipmi/ipmi_cipher_zero",
+            "show options",
+            "set RHOSTS <target>",
+            "run"
+          ]
+        }
+      ]
+    },
+    "CVE-1999-0512": {
+      "modules": [
+        {
+          "module_path": "auxiliary/scanner/smtp/smtp_relay",
+          "name": "SMTP Open Relay Detection",
+          "description": "This module tests if an SMTP server will accept (via a code 250) an e-mail by using a variation of testing methods. Some of the extended methods will try to abuse configuration or mailserver flaws.",
+          "authors": [
+            "Campbell Murray"
+          ],
+          "rank": "Unknown",
+          "platform": [],
+          "targets": [],
+          "privileged": false,
+          "disclosure_date": "",
+          "references": [],
+          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/auxiliary/scanner/smtp/smtp_relay.rb",
+          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/scanner/smtp/smtp_relay.rb",
+          "usage_commands": [
+            "use auxiliary/scanner/smtp/smtp_relay",
             "show options",
             "set RHOSTS <target>",
             "run"
