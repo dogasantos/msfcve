@@ -1,12 +1,12 @@
 {
   "metadata": {
-    "generated_at": "2026-06-15T00:47:36.172753Z",
+    "generated_at": "2026-06-16T00:52:17.344962Z",
     "source": "Metasploit Framework",
     "source_url": "https://github.com/rapid7/metasploit-framework",
-    "total_modules_scanned": 4415,
-    "modules_with_cves": 3059,
-    "total_cves": 3149,
-    "total_module_cve_mappings": 3538
+    "total_modules_scanned": 4416,
+    "modules_with_cves": 3060,
+    "total_cves": 3150,
+    "total_module_cve_mappings": 3539
   },
   "cves": {
     "CVE-1978-1234": {
@@ -113166,6 +113166,35 @@
           "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/post/linux/gather/vcenter_secrets_dump.rb",
           "usage_commands": [
             "use post/linux/gather/vcenter_secrets_dump",
+            "show options",
+            "set RHOSTS <target>",
+            "run"
+          ]
+        }
+      ]
+    },
+    "CVE-2026-46333": {
+      "modules": [
+        {
+          "module_path": "post/linux/gather/cve_2026_46333_chage",
+          "name": "Linux Kernel __ptrace_may_access() Exit Race chage File Disclosure",
+          "description": "This module exploits a race condition in the Linux kernel do_exit() teardown path affecting __ptrace_may_access(). During process termination, privileged file descriptors may remain accessible through pidfd_getfd() after task->mm becomes NULL, allowing sensitive file disclosure from privileged SUID binaries such as chage. This module targets chage to disclose /etc/shadow. This module performs information disclosure only and does not create a new session.",
+          "authors": [
+            "0xdeadbeefnetwork",
+            "bhaskarbhar"
+          ],
+          "rank": "Unknown",
+          "platform": [
+            "linux"
+          ],
+          "targets": [],
+          "privileged": false,
+          "disclosure_date": "2026-05-14",
+          "references": [],
+          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/post/linux/gather/cve_2026_46333_chage.rb",
+          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/post/linux/gather/cve_2026_46333_chage.rb",
+          "usage_commands": [
+            "use post/linux/gather/cve_2026_46333_chage",
             "show options",
             "set RHOSTS <target>",
             "run"
