@@ -1,12 +1,12 @@
 {
   "metadata": {
-    "generated_at": "2026-06-16T00:52:17.344962Z",
+    "generated_at": "2026-06-17T00:47:01.777346Z",
     "source": "Metasploit Framework",
     "source_url": "https://github.com/rapid7/metasploit-framework",
-    "total_modules_scanned": 4416,
-    "modules_with_cves": 3060,
-    "total_cves": 3150,
-    "total_module_cve_mappings": 3539
+    "total_modules_scanned": 4418,
+    "modules_with_cves": 3061,
+    "total_cves": 3154,
+    "total_module_cve_mappings": 3543
   },
   "cves": {
     "CVE-1978-1234": {
@@ -2639,6 +2639,130 @@
           "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/multi/http/taiga_tribe_gig_unserial.rb",
           "usage_commands": [
             "use exploits/multi/http/taiga_tribe_gig_unserial",
+            "show options",
+            "show targets",
+            "set RHOSTS <target>",
+            "set RPORT <port>",
+            "set LHOST <your_ip>",
+            "set LPORT <your_port>",
+            "set PAYLOAD <payload>",
+            "exploit"
+          ]
+        }
+      ]
+    },
+    "CVE-2026-34413": {
+      "modules": [
+        {
+          "module_path": "exploits/multi/http/xerte_unauthenticated_mediaupload",
+          "name": "Xerte Online Toolkits Arbitrary File Upload - Unauthenticated Media Upload",
+          "description": "This module bypasses authentication failure, extension blacklist, and path traversal vulnerabilities in the /editor/elfinder/php/connector.php endpoint to upload and execute a shell in Xerte Online Toolkits versions 3.15 (commit 4e40f8030a2e3267267db7ce03e0ff57270be6f5 as there's no patch versions used) and earlier.",
+          "authors": [],
+          "rank": "Unknown",
+          "platform": [],
+          "targets": [
+            "PHP"
+          ],
+          "privileged": false,
+          "disclosure_date": "2026-04-22",
+          "references": [],
+          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/multi/http/xerte_unauthenticated_mediaupload.rb",
+          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/multi/http/xerte_unauthenticated_mediaupload.rb",
+          "usage_commands": [
+            "use exploits/multi/http/xerte_unauthenticated_mediaupload",
+            "show options",
+            "show targets",
+            "set RHOSTS <target>",
+            "set RPORT <port>",
+            "set LHOST <your_ip>",
+            "set LPORT <your_port>",
+            "set PAYLOAD <payload>",
+            "exploit"
+          ]
+        }
+      ]
+    },
+    "CVE-2026-34414": {
+      "modules": [
+        {
+          "module_path": "exploits/multi/http/xerte_unauthenticated_mediaupload",
+          "name": "Xerte Online Toolkits Arbitrary File Upload - Unauthenticated Media Upload",
+          "description": "This module bypasses authentication failure, extension blacklist, and path traversal vulnerabilities in the /editor/elfinder/php/connector.php endpoint to upload and execute a shell in Xerte Online Toolkits versions 3.15 (commit 4e40f8030a2e3267267db7ce03e0ff57270be6f5 as there's no patch versions used) and earlier.",
+          "authors": [],
+          "rank": "Unknown",
+          "platform": [],
+          "targets": [
+            "PHP"
+          ],
+          "privileged": false,
+          "disclosure_date": "2026-04-22",
+          "references": [],
+          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/multi/http/xerte_unauthenticated_mediaupload.rb",
+          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/multi/http/xerte_unauthenticated_mediaupload.rb",
+          "usage_commands": [
+            "use exploits/multi/http/xerte_unauthenticated_mediaupload",
+            "show options",
+            "show targets",
+            "set RHOSTS <target>",
+            "set RPORT <port>",
+            "set LHOST <your_ip>",
+            "set LPORT <your_port>",
+            "set PAYLOAD <payload>",
+            "exploit"
+          ]
+        }
+      ]
+    },
+    "CVE-2026-34415": {
+      "modules": [
+        {
+          "module_path": "exploits/multi/http/xerte_unauthenticated_mediaupload",
+          "name": "Xerte Online Toolkits Arbitrary File Upload - Unauthenticated Media Upload",
+          "description": "This module bypasses authentication failure, extension blacklist, and path traversal vulnerabilities in the /editor/elfinder/php/connector.php endpoint to upload and execute a shell in Xerte Online Toolkits versions 3.15 (commit 4e40f8030a2e3267267db7ce03e0ff57270be6f5 as there's no patch versions used) and earlier.",
+          "authors": [],
+          "rank": "Unknown",
+          "platform": [],
+          "targets": [
+            "PHP"
+          ],
+          "privileged": false,
+          "disclosure_date": "2026-04-22",
+          "references": [],
+          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/multi/http/xerte_unauthenticated_mediaupload.rb",
+          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/multi/http/xerte_unauthenticated_mediaupload.rb",
+          "usage_commands": [
+            "use exploits/multi/http/xerte_unauthenticated_mediaupload",
+            "show options",
+            "show targets",
+            "set RHOSTS <target>",
+            "set RPORT <port>",
+            "set LHOST <your_ip>",
+            "set LPORT <your_port>",
+            "set PAYLOAD <payload>",
+            "exploit"
+          ]
+        }
+      ]
+    },
+    "CVE-2026-41459": {
+      "modules": [
+        {
+          "module_path": "exploits/multi/http/xerte_unauthenticated_mediaupload",
+          "name": "Xerte Online Toolkits Arbitrary File Upload - Unauthenticated Media Upload",
+          "description": "This module bypasses authentication failure, extension blacklist, and path traversal vulnerabilities in the /editor/elfinder/php/connector.php endpoint to upload and execute a shell in Xerte Online Toolkits versions 3.15 (commit 4e40f8030a2e3267267db7ce03e0ff57270be6f5 as there's no patch versions used) and earlier.",
+          "authors": [],
+          "rank": "Unknown",
+          "platform": [],
+          "targets": [
+            "PHP"
+          ],
+          "privileged": false,
+          "disclosure_date": "2026-04-22",
+          "references": [],
+          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/multi/http/xerte_unauthenticated_mediaupload.rb",
+          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/multi/http/xerte_unauthenticated_mediaupload.rb",
+          "usage_commands": [
+            "use exploits/multi/http/xerte_unauthenticated_mediaupload",
             "show options",
             "show targets",
             "set RHOSTS <target>",
