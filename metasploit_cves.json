@@ -1,12 +1,12 @@
 {
   "metadata": {
-    "generated_at": "2026-06-18T00:47:24.516337Z",
+    "generated_at": "2026-06-19T00:51:34.181437Z",
     "source": "Metasploit Framework",
     "source_url": "https://github.com/rapid7/metasploit-framework",
-    "total_modules_scanned": 4418,
-    "modules_with_cves": 3061,
-    "total_cves": 3154,
-    "total_module_cve_mappings": 3543
+    "total_modules_scanned": 4420,
+    "modules_with_cves": 3062,
+    "total_cves": 3155,
+    "total_module_cve_mappings": 3544
   },
   "cves": {
     "CVE-1978-1234": {
@@ -50369,6 +50369,38 @@
           "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/linux/misc/hplip_hpssd_exec.rb",
           "usage_commands": [
             "use exploits/linux/misc/hplip_hpssd_exec",
+            "show options",
+            "show targets",
+            "set RHOSTS <target>",
+            "set LHOST <your_ip>",
+            "set LPORT <your_port>",
+            "set PAYLOAD <payload>",
+            "exploit"
+          ]
+        }
+      ]
+    },
+    "CVE-2026-0826": {
+      "modules": [
+        {
+          "module_path": "exploits/linux/misc/poly_unauth_rce_cve_2026_0826",
+          "name": "HP Poly Voice Unauthenticated Remote Code Execution",
+          "description": "CVE-2026-0826 is a critical unauthenticated stack-based buffer overflow vulnerability affecting all models in the VVX series (VVX 150, VVX 250, VVX 350, and VVX 450), as well as three models from the Trio IP Conference series (Trio 8800, Trio 8500, and Trio 8300). A remote attacker can leverage CVE-2026-0826 to achieve unauthenticated remote code execution (RCE) with root privileges on a target device. The vulnerability is present in the device's parsing of Session Description Protocol (SDP) attributes for Interactive Connectivity Establishment (ICE). The ICE feature, which is not enabled by default, must be enabled for the device to be exploitable by a remote attacker.",
+          "authors": [
+            "sfewer-r7"
+          ],
+          "rank": "Unknown",
+          "platform": [],
+          "targets": [
+            "Automatic"
+          ],
+          "privileged": true,
+          "disclosure_date": "2026-06-01",
+          "references": [],
+          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/linux/misc/poly_unauth_rce_cve_2026_0826.rb",
+          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/linux/misc/poly_unauth_rce_cve_2026_0826.rb",
+          "usage_commands": [
+            "use exploits/linux/misc/poly_unauth_rce_cve_2026_0826",
             "show options",
             "show targets",
             "set RHOSTS <target>",
@@ -104616,8 +104648,8 @@
       "modules": [
         {
           "module_path": "auxiliary/dos/ftp/vsftpd_232",
-          "name": "VSFTPD 2.3.2 Denial of Service",
-          "description": "This module triggers a Denial of Service condition in the VSFTPD server in versions before 2.3.3. So far, it has been tested on 2.3.0, 2.3.1, and 2.3.2.",
+          "name": "VSFTPD 2.3.2 and Earlier STAT Denial of Service",
+          "description": "This module triggers a Denial of Service condition in the VSFTPD server in versions before 2.3.3 (tested on 2.3.0, 2.3.1, and 2.3.2). Version 2.3.3 and higher should not be vulnerable.",
           "authors": [],
           "rank": "Unknown",
           "platform": [],
