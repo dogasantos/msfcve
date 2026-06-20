@@ -1,9 +1,9 @@
 {
   "metadata": {
-    "generated_at": "2026-06-19T00:51:34.181437Z",
+    "generated_at": "2026-06-20T00:42:37.347330Z",
     "source": "Metasploit Framework",
     "source_url": "https://github.com/rapid7/metasploit-framework",
-    "total_modules_scanned": 4420,
+    "total_modules_scanned": 4421,
     "modules_with_cves": 3062,
     "total_cves": 3155,
     "total_module_cve_mappings": 3544
@@ -22141,14 +22141,16 @@
           "description": "This module exploits a malicious backdoor that was added to the ProFTPD download archive. This backdoor was present in the proftpd-1.3.3c.tar.[bz2|gz] archive between November 28th 2010 and 2nd December 2010.",
           "authors": [
             "MC",
-            "darkharper2"
+            "darkharper2",
+            "g0tmi1k"
           ],
           "rank": "Unknown",
           "platform": [
-            "unix"
+            "unix",
+            "linux"
           ],
           "targets": [
-            "Automatic"
+            "Linux/Unix Command"
           ],
           "privileged": true,
           "disclosure_date": "2010-12-02",
