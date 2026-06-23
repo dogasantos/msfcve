@@ -1,12 +1,12 @@
 {
   "metadata": {
-    "generated_at": "2026-06-22T00:46:17.836359Z",
+    "generated_at": "2026-06-23T00:41:58.421591Z",
     "source": "Metasploit Framework",
     "source_url": "https://github.com/rapid7/metasploit-framework",
-    "total_modules_scanned": 4421,
-    "modules_with_cves": 3062,
-    "total_cves": 3155,
-    "total_module_cve_mappings": 3544
+    "total_modules_scanned": 4422,
+    "modules_with_cves": 3063,
+    "total_cves": 3156,
+    "total_module_cve_mappings": 3545
   },
   "cves": {
     "CVE-1978-1234": {
@@ -110646,6 +110646,34 @@
           "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/scanner/http/wp_abandoned_cart_sqli.rb",
           "usage_commands": [
             "use auxiliary/scanner/http/wp_abandoned_cart_sqli",
+            "show options",
+            "set RHOSTS <target>",
+            "set RPORT <port>",
+            "run"
+          ]
+        }
+      ]
+    },
+    "CVE-2025-25205": {
+      "modules": [
+        {
+          "module_path": "auxiliary/scanner/http/audiobookshelf_auth_bypass",
+          "name": "Audiobookshelf Unauthenticated API Authentication Bypass Scanner",
+          "description": "This module detects Audiobookshelf servers affected by CVE-2025-25205, an unauthenticated authentication bypass. Affected versions (2.17.0 through 2.19.0) decide whether a GET request may skip authentication by testing an unanchored regular expression against the request's full original URL, including the query string, rather than the normalized path. By appending a query parameter whose value contains a whitelisted substring such as /api/items/1/cover, an unauthenticated client reaches protected API endpoints. The module fingerprints the server and version through the unauthenticated /status endpoint, then sends two requests to the protected /api/libraries endpoint: a baseline request that must be rejected with HTTP 401, and a bypass request carrying the whitelisted substring in its query string. On a vulnerable server the bypass request is processed instead of rejected, which this module treats as confirmation. It deliberately avoids endpoints such as /api/users that crash the server process (the denial-of-service half of this CVE).",
+          "authors": [
+            "swiftbird07",
+            "Kenneth LaCroix"
+          ],
+          "rank": "Unknown",
+          "platform": [],
+          "targets": [],
+          "privileged": false,
+          "disclosure_date": "2025-02-12",
+          "references": [],
+          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/auxiliary/scanner/http/audiobookshelf_auth_bypass.rb",
+          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/scanner/http/audiobookshelf_auth_bypass.rb",
+          "usage_commands": [
+            "use auxiliary/scanner/http/audiobookshelf_auth_bypass",
             "show options",
             "set RHOSTS <target>",
             "set RPORT <port>",
