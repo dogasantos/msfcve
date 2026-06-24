@@ -1,12 +1,12 @@
 {
   "metadata": {
-    "generated_at": "2026-06-23T00:41:58.421591Z",
+    "generated_at": "2026-06-24T00:36:59.787933Z",
     "source": "Metasploit Framework",
     "source_url": "https://github.com/rapid7/metasploit-framework",
-    "total_modules_scanned": 4422,
-    "modules_with_cves": 3063,
-    "total_cves": 3156,
-    "total_module_cve_mappings": 3545
+    "total_modules_scanned": 4424,
+    "modules_with_cves": 3065,
+    "total_cves": 3158,
+    "total_module_cve_mappings": 3547
   },
   "cves": {
     "CVE-1978-1234": {
@@ -107678,6 +107678,35 @@
         }
       ]
     },
+    "CVE-2025-29927": {
+      "modules": [
+        {
+          "module_path": "auxiliary/scanner/http/nextjs_middleware_auth_bypass",
+          "name": "Next.js Middleware Authorization Bypass Scanner",
+          "description": "This module detects self-hosted Next.js applications affected by CVE-2025-29927, an authorization bypass in the middleware layer. Next.js tags its own internal subrequests with the x-middleware-subrequest header and skips middleware when it sees it. The header is trusted without verifying it originated internally, so an external client that supplies it causes middleware to be skipped entirely, bypassing any authentication, authorization, or redirects implemented there. Affected self-hosted versions are < 12.3.5, < 13.5.9, < 14.2.25, and < 15.2.3. The module performs a differential check: it sends a baseline request to a user-supplied, normally middleware-gated path (expecting a redirect or a 401/403), then repeats the request with a crafted x-middleware-subrequest header. If the gate disappears (the protected resource is served, or the middleware redirect to login is gone), the target is reported vulnerable. This is detection only; the module does not act on the bypassed response.",
+          "authors": [
+            "Rachid Allam",
+            "Yasser Allam",
+            "Kenneth LaCroix"
+          ],
+          "rank": "Unknown",
+          "platform": [],
+          "targets": [],
+          "privileged": false,
+          "disclosure_date": "2025-03-21",
+          "references": [],
+          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/auxiliary/scanner/http/nextjs_middleware_auth_bypass.rb",
+          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/scanner/http/nextjs_middleware_auth_bypass.rb",
+          "usage_commands": [
+            "use auxiliary/scanner/http/nextjs_middleware_auth_bypass",
+            "show options",
+            "set RHOSTS <target>",
+            "set RPORT <port>",
+            "run"
+          ]
+        }
+      ]
+    },
     "CVE-2014-5377": {
       "modules": [
         {
@@ -110893,6 +110922,34 @@
           "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/scanner/http/hp_imc_reportimgservlt_traversal.rb",
           "usage_commands": [
             "use auxiliary/scanner/http/hp_imc_reportimgservlt_traversal",
+            "show options",
+            "set RHOSTS <target>",
+            "set RPORT <port>",
+            "run"
+          ]
+        }
+      ]
+    },
+    "CVE-2026-42208": {
+      "modules": [
+        {
+          "module_path": "auxiliary/scanner/http/litellm_proxy_sqli",
+          "name": "BerriAI LiteLLM Proxy Pre-Auth SQL Injection Scanner",
+          "description": "This module detects BerriAI LiteLLM proxy servers affected by CVE-2026-42208, an unauthenticated SQL injection. During API-key verification the proxy interpolates the raw Authorization bearer value into a PostgreSQL query (WHERE v.token = '<token>') without parameterization. Because LiteLLM only hashes tokens that begin with \"sk-\", a bearer value that does not start with \"sk-\" reaches the query verbatim and is injectable. The failure path that performs the lookup is reachable before authentication. Affected versions are 1.81.16 through 1.83.6 (fixed in 1.83.7). The module confirms the flaw with a benign time-based check built on the framework's PostgreSQL time-based blind SQL injection library. It issues a request whose injected predicate sleeps only when a tautology is true and a second request whose predicate never sleeps, and reports the target vulnerable only when the first is delayed while the second returns promptly. A server that is merely slow delays both requests and is not flagged. The module does not read or exfiltrate data. Detection requires the target to have provisioned at least one virtual key. The injectable predicate sits in a WHERE clause that PostgreSQL evaluates only against matching rows, so when the token table is empty the pg_sleep never executes and the proxy appears (falsely) safe. Any LiteLLM proxy in real use has issued keys; a freshly initialized proxy with an empty token table may not respond to the time-based probe.",
+          "authors": [
+            "Tencent YunDing Security Lab",
+            "Kenneth LaCroix"
+          ],
+          "rank": "Unknown",
+          "platform": [],
+          "targets": [],
+          "privileged": false,
+          "disclosure_date": "2026-04-20",
+          "references": [],
+          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/auxiliary/scanner/http/litellm_proxy_sqli.rb",
+          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/scanner/http/litellm_proxy_sqli.rb",
+          "usage_commands": [
+            "use auxiliary/scanner/http/litellm_proxy_sqli",
             "show options",
             "set RHOSTS <target>",
             "set RPORT <port>",
