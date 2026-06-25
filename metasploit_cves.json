@@ -1,12 +1,12 @@
 {
   "metadata": {
-    "generated_at": "2026-06-24T00:36:59.787933Z",
+    "generated_at": "2026-06-25T00:42:05.818484Z",
     "source": "Metasploit Framework",
     "source_url": "https://github.com/rapid7/metasploit-framework",
-    "total_modules_scanned": 4424,
-    "modules_with_cves": 3065,
-    "total_cves": 3158,
-    "total_module_cve_mappings": 3547
+    "total_modules_scanned": 4425,
+    "modules_with_cves": 3066,
+    "total_cves": 3159,
+    "total_module_cve_mappings": 3548
   },
   "cves": {
     "CVE-1978-1234": {
@@ -46689,6 +46689,43 @@
           "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/linux/http/trendmicro_websecurity_exec.rb",
           "usage_commands": [
             "use exploits/linux/http/trendmicro_websecurity_exec",
+            "show options",
+            "show targets",
+            "set RHOSTS <target>",
+            "set RPORT <port>",
+            "set LHOST <your_ip>",
+            "set LPORT <your_port>",
+            "set PAYLOAD <payload>",
+            "exploit"
+          ]
+        }
+      ]
+    },
+    "CVE-2026-45087": {
+      "modules": [
+        {
+          "module_path": "exploits/linux/http/dalfox_server_rce_cve_2026_45087",
+          "name": "Dalfox Found-Action Deserialization RCE",
+          "description": "When dalfox version <= 2.12.0 is started in REST API server mode (dalfox server), the server binds to 0.0.0.0:6664 by default and requires no API key unless the operator explicitly passes --api-key. Because model.Options - including FoundAction and FoundActionShell - is deserialized directly from attacker-supplied JSON in POST /scan, and because dalfox.Initialize explicitly propagates those two fields into the final scan options without stripping them, any unauthenticated caller who can reach the server port can supply an arbitrary shell command that the dalfox process will execute on the host whenever a scan finding is triggered.",
+          "authors": [
+            "Emmanuel David",
+            "Takahiro Yokoyama"
+          ],
+          "rank": "Unknown",
+          "platform": [
+            "unix",
+            "linux"
+          ],
+          "targets": [
+            "Linux Command"
+          ],
+          "privileged": false,
+          "disclosure_date": "2026-05-07",
+          "references": [],
+          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/linux/http/dalfox_server_rce_cve_2026_45087.rb",
+          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/linux/http/dalfox_server_rce_cve_2026_45087.rb",
+          "usage_commands": [
+            "use exploits/linux/http/dalfox_server_rce_cve_2026_45087",
             "show options",
             "show targets",
             "set RHOSTS <target>",
