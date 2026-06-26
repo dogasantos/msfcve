@@ -1,9 +1,9 @@
 {
   "metadata": {
-    "generated_at": "2026-06-25T00:42:05.818484Z",
+    "generated_at": "2026-06-26T00:43:15.281707Z",
     "source": "Metasploit Framework",
     "source_url": "https://github.com/rapid7/metasploit-framework",
-    "total_modules_scanned": 4425,
+    "total_modules_scanned": 4426,
     "modules_with_cves": 3066,
     "total_cves": 3159,
     "total_module_cve_mappings": 3548
