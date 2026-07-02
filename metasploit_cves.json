@@ -1,12 +1,12 @@
 {
   "metadata": {
-    "generated_at": "2026-07-01T00:43:28.733714Z",
+    "generated_at": "2026-07-02T00:41:08.126776Z",
     "source": "Metasploit Framework",
     "source_url": "https://github.com/rapid7/metasploit-framework",
-    "total_modules_scanned": 4427,
-    "modules_with_cves": 3066,
-    "total_cves": 3159,
-    "total_module_cve_mappings": 3548
+    "total_modules_scanned": 4428,
+    "modules_with_cves": 3067,
+    "total_cves": 3160,
+    "total_module_cve_mappings": 3549
   },
   "cves": {
     "CVE-1978-1234": {
@@ -15013,6 +15013,43 @@
           "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/multi/http/rails_dynamic_render_code_exec.rb",
           "usage_commands": [
             "use exploits/multi/http/rails_dynamic_render_code_exec",
+            "show options",
+            "show targets",
+            "set RHOSTS <target>",
+            "set RPORT <port>",
+            "set LHOST <your_ip>",
+            "set LPORT <your_port>",
+            "set PAYLOAD <payload>",
+            "exploit"
+          ]
+        }
+      ]
+    },
+    "CVE-2026-41264": {
+      "modules": [
+        {
+          "module_path": "exploits/multi/http/flowise_auth_rce_cve_2026_41264",
+          "name": "Flowise CSV Agent Prompt Injection RCE",
+          "description": "This vulnerability allows remote attackers to execute arbitrary code on affected installations of FlowiseAI Flowise. Authentication is not required to exploit this vulnerability. The specific flaw exists within the run method of the CSV_Agents class. The issue results from the lack of proper sandboxing when evaluating an LLM generated python script. An attacker can leverage this vulnerability to execute code in the context of the user running the server.",
+          "authors": [
+            "zdi-disclosures",
+            "Takahiro Yokoyama"
+          ],
+          "rank": "Unknown",
+          "platform": [
+            "unix",
+            "linux"
+          ],
+          "targets": [
+            "Linux Command"
+          ],
+          "privileged": false,
+          "disclosure_date": "2026-04-22",
+          "references": [],
+          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/multi/http/flowise_auth_rce_cve_2026_41264.rb",
+          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/multi/http/flowise_auth_rce_cve_2026_41264.rb",
+          "usage_commands": [
+            "use exploits/multi/http/flowise_auth_rce_cve_2026_41264",
             "show options",
             "show targets",
             "set RHOSTS <target>",
