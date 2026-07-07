@@ -1,12 +1,12 @@
 {
   "metadata": {
-    "generated_at": "2026-07-06T02:41:28.102708Z",
+    "generated_at": "2026-07-07T02:37:26.344239Z",
     "source": "Metasploit Framework",
     "source_url": "https://github.com/rapid7/metasploit-framework",
-    "total_modules_scanned": 4429,
-    "modules_with_cves": 3067,
-    "total_cves": 3160,
-    "total_module_cve_mappings": 3549
+    "total_modules_scanned": 4430,
+    "modules_with_cves": 3068,
+    "total_cves": 3161,
+    "total_module_cve_mappings": 3550
   },
   "cves": {
     "CVE-1978-1234": {
@@ -95949,6 +95949,42 @@
           "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/osx/local/cfprefsd_race_condition.rb",
           "usage_commands": [
             "use exploits/osx/local/cfprefsd_race_condition",
+            "show options",
+            "show targets",
+            "set RHOSTS <target>",
+            "set LHOST <your_ip>",
+            "set LPORT <your_port>",
+            "set PAYLOAD <payload>",
+            "exploit"
+          ]
+        }
+      ]
+    },
+    "CVE-2024-27822": {
+      "modules": [
+        {
+          "module_path": "exploits/osx/local/packagekit_zshenv_privesc",
+          "name": "macOS PackageKit ZSH Environment Privilege Escalation",
+          "description": "This module exploits CVE-2024-27822, a vulnerability in macOS PackageKit.framework where PKG installer scripts using a ZSH shebang (#!/bin/zsh) are executed as root while inheriting the installing user's environment. This causes ZSH to load the user's ~/.zshenv with root privileges before the installer script body runs. The module injects a payload into ~/.zshenv that only fires when EUID is 0, uploads a minimal PKG (from data/exploits/CVE-2024-27822/template.pkg) whose install script uses a #!/bin/zsh shebang, and opens it with Installer.app. When the user approves the installation dialog and authenticates, PackageKit runs the install script as root. ZSH sources ~/.zshenv before the script body executes, so the payload fires with root privileges. The original ~/.zshenv content is restored immediately after the payload runs. Affected: macOS 14.4 and earlier, 13.6.6 and earlier, 12.7.4 and earlier, and all macOS 11 and older releases. Fixed in: macOS 14.5, 13.6.7, 12.7.5.",
+          "authors": [
+            "Mykola Grymalyuk",
+            "h00die"
+          ],
+          "rank": "Unknown",
+          "platform": [
+            "osx",
+            "unix"
+          ],
+          "targets": [
+            "macOS"
+          ],
+          "privileged": true,
+          "disclosure_date": "2024-06-03",
+          "references": [],
+          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/osx/local/packagekit_zshenv_privesc.rb",
+          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/osx/local/packagekit_zshenv_privesc.rb",
+          "usage_commands": [
+            "use exploits/osx/local/packagekit_zshenv_privesc",
             "show options",
             "show targets",
             "set RHOSTS <target>",
