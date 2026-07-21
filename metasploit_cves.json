@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generated_at": "2026-07-20T03:23:49.906167Z",
+    "generated_at": "2026-07-21T02:09:10.777075Z",
     "source": "Metasploit Framework",
     "source_url": "https://github.com/rapid7/metasploit-framework",
     "total_modules_scanned": 4431,
@@ -96240,8 +96240,11 @@
         {
           "module_path": "auxiliary/scanner/ftp/ftp_login",
           "name": "FTP Authentication Scanner",
-          "description": "This module will test FTP logins on a range of machines and report successful logins. If you have loaded a database plugin and connected to a database this module will record successful logins and hosts so you can track your access.",
-          "authors": [],
+          "description": "This module tests FTP logins on a range of machines. Successful logins are recorded in the database as credentials, along with host information.",
+          "authors": [
+            "todb",
+            "g0tmi1k"
+          ],
           "rank": "Unknown",
           "platform": [],
           "targets": [],
