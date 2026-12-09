@@ -1,12 +1,12 @@
 {
   "metadata": {
-    "generated_at": "2026-12-08T09:31:27.287652Z",
+    "generated_at": "2026-12-09T09:10:53.788871Z",
     "source": "Metasploit Framework",
     "source_url": "https://github.com/rapid7/metasploit-framework",
-    "total_modules_scanned": 4536,
-    "modules_with_cves": 3150,
-    "total_cves": 3259,
-    "total_module_cve_mappings": 3654
+    "total_modules_scanned": 4540,
+    "modules_with_cves": 3153,
+    "total_cves": 3262,
+    "total_module_cve_mappings": 3658
   },
   "cves": {
     "CVE-1978-1234": {
@@ -102570,6 +102570,29 @@
             "set RPORT <port>",
             "run"
           ]
+        },
+        {
+          "module_path": "auxiliary/scanner/http/vllm_anthropic_info_leak",
+          "name": "vLLM Anthropic Router Heap-Address Information Leak Scanner",
+          "description": "This module detects vLLM servers affected by CVE-2026-54236, an incomplete fix for CVE-2026-22778. The original fix added sanitize_message to the OpenAI router's exception handlers so a malformed image no longer leaks the Pillow BytesIO object repr (\"<_io.BytesIO object at 0x...>\", a live heap address). However the Anthropic-compatible router (/v1/messages, added in early 2026) and the speech-to-text endpoints echo str(exc) directly, so the same malformed image still leaks the heap address verbatim through those paths. The leak weakens ASLR and is the entry primitive of the CVE-2026-22778 RCE chain. All versions up to and including 0.23.0 are affected; no fixed release was available at disclosure. The module auto-detects the served model via /v1/models and sends a single benign request to /v1/messages containing a deliberately malformed base64 image. A leaked \"0x\" heap address is reported vulnerable; a sanitized message or an absent endpoint is reported safe. The probe never reaches the downstream heap-overflow code path.",
+          "authors": [
+            "Kenneth LaCroix"
+          ],
+          "rank": "Unknown",
+          "platform": [],
+          "targets": [],
+          "privileged": false,
+          "disclosure_date": "2026-06-11",
+          "references": [],
+          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/auxiliary/scanner/http/vllm_anthropic_info_leak.rb",
+          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/scanner/http/vllm_anthropic_info_leak.rb",
+          "usage_commands": [
+            "use auxiliary/scanner/http/vllm_anthropic_info_leak",
+            "show options",
+            "set RHOSTS <target>",
+            "set RPORT <port>",
+            "run"
+          ]
         }
       ]
     },
@@ -104661,6 +104684,33 @@
           "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/scanner/http/joomla_api_improper_access_checks.rb",
           "usage_commands": [
             "use auxiliary/scanner/http/joomla_api_improper_access_checks",
+            "show options",
+            "set RHOSTS <target>",
+            "set RPORT <port>",
+            "run"
+          ]
+        }
+      ]
+    },
+    "CVE-2026-54236": {
+      "modules": [
+        {
+          "module_path": "auxiliary/scanner/http/vllm_anthropic_info_leak",
+          "name": "vLLM Anthropic Router Heap-Address Information Leak Scanner",
+          "description": "This module detects vLLM servers affected by CVE-2026-54236, an incomplete fix for CVE-2026-22778. The original fix added sanitize_message to the OpenAI router's exception handlers so a malformed image no longer leaks the Pillow BytesIO object repr (\"<_io.BytesIO object at 0x...>\", a live heap address). However the Anthropic-compatible router (/v1/messages, added in early 2026) and the speech-to-text endpoints echo str(exc) directly, so the same malformed image still leaks the heap address verbatim through those paths. The leak weakens ASLR and is the entry primitive of the CVE-2026-22778 RCE chain. All versions up to and including 0.23.0 are affected; no fixed release was available at disclosure. The module auto-detects the served model via /v1/models and sends a single benign request to /v1/messages containing a deliberately malformed base64 image. A leaked \"0x\" heap address is reported vulnerable; a sanitized message or an absent endpoint is reported safe. The probe never reaches the downstream heap-overflow code path.",
+          "authors": [
+            "Kenneth LaCroix"
+          ],
+          "rank": "Unknown",
+          "platform": [],
+          "targets": [],
+          "privileged": false,
+          "disclosure_date": "2026-06-11",
+          "references": [],
+          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/auxiliary/scanner/http/vllm_anthropic_info_leak.rb",
+          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/scanner/http/vllm_anthropic_info_leak.rb",
+          "usage_commands": [
+            "use auxiliary/scanner/http/vllm_anthropic_info_leak",
             "show options",
             "set RHOSTS <target>",
             "set RPORT <port>",
@@ -110567,6 +110617,34 @@
         }
       ]
     },
+    "CVE-2026-25177": {
+      "modules": [
+        {
+          "module_path": "auxiliary/admin/ldap/kerberloss",
+          "name": "KerberLoss Active Directory SPN Confusion",
+          "description": "This module audits for and exercises the KerberLoss service principal name (SPN) comparison inconsistency in Active Directory. A user with permission to write the servicePrincipalName attribute of another account can add an SPN containing a comparison-ignorable Unicode character. On affected domain controllers, a request for the visually identical SPN can resolve to the modified account or become ambiguous, enabling service impersonation or authentication downgrade conditions. The AUDIT action is read-only. CHECK uses a random, non-service probe SPN and removes it in an ensure block. HIJACK adds the selected value and leaves it in place only when LDAP resolution is effective. CLEANUP removes that exact value. LDAP resolution alone does not prove that a Kerberos service ticket can be decrypted by the target account.",
+          "authors": [
+            "Shai Laron",
+            "Elliot Belt",
+            "adilalperenciftci"
+          ],
+          "rank": "Unknown",
+          "platform": [],
+          "targets": [],
+          "privileged": false,
+          "disclosure_date": "2026-03-10",
+          "references": [],
+          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/auxiliary/admin/ldap/kerberloss.rb",
+          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/admin/ldap/kerberloss.rb",
+          "usage_commands": [
+            "use auxiliary/admin/ldap/kerberloss",
+            "show options",
+            "set RHOSTS <target>",
+            "run"
+          ]
+        }
+      ]
+    },
     "CVE-2020-3952": {
       "modules": [
         {
@@ -115694,6 +115772,32 @@
           "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/gather/langflow_auth_bypass_cve_2026_93680.rb",
           "usage_commands": [
             "use auxiliary/gather/langflow_auth_bypass_cve_2026_93680",
+            "show options",
+            "set RHOSTS <target>",
+            "run"
+          ]
+        }
+      ]
+    },
+    "CVE-2025-57231": {
+      "modules": [
+        {
+          "module_path": "auxiliary/gather/docmost_fileread_cve_2025_57231",
+          "name": "Docmost Arbitrary File Read (CVE-2025-57231)",
+          "description": "This module exploits an arbitrary file read vulnerability in Docmost versions from 0.2.1 to 0.21.0. Docmost does not validate file paths sent to the /api/attachments/img/avatar endpoint. This endpoint is publicly accessible without any authentication. This allows unauthenticated attackers to access the vulnerable endpoint directly and read arbitrary files on the server. The vulnerability has been patched in version 0.22.0.",
+          "authors": [
+            "Balachandar Gowrisankar"
+          ],
+          "rank": "Unknown",
+          "platform": [],
+          "targets": [],
+          "privileged": false,
+          "disclosure_date": "2025-07-28",
+          "references": [],
+          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/auxiliary/gather/docmost_fileread_cve_2025_57231.rb",
+          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/gather/docmost_fileread_cve_2025_57231.rb",
+          "usage_commands": [
+            "use auxiliary/gather/docmost_fileread_cve_2025_57231",
             "show options",
             "set RHOSTS <target>",
             "run"
