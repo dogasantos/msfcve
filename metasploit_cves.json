@@ -1,12 +1,12 @@
 {
   "metadata": {
-    "generated_at": "2026-12-16T10:51:05.454774Z",
+    "generated_at": "2026-12-17T04:22:54.290098Z",
     "source": "Metasploit Framework",
     "source_url": "https://github.com/rapid7/metasploit-framework",
-    "total_modules_scanned": 4546,
-    "modules_with_cves": 3156,
-    "total_cves": 3266,
-    "total_module_cve_mappings": 3662
+    "total_modules_scanned": 4548,
+    "modules_with_cves": 3157,
+    "total_cves": 3267,
+    "total_module_cve_mappings": 3663
   },
   "cves": {
     "CVE-1978-1234": {
@@ -298,7 +298,7 @@
           "platform": [],
           "targets": [],
           "privileged": false,
-          "disclosure_date": "",
+          "disclosure_date": "2007-05-14",
           "references": [],
           "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/auxiliary/dos/samba/lsa_addprivs_heap.rb",
           "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/dos/samba/lsa_addprivs_heap.rb",
@@ -320,7 +320,7 @@
           "platform": [],
           "targets": [],
           "privileged": false,
-          "disclosure_date": "",
+          "disclosure_date": "2007-05-14",
           "references": [],
           "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/auxiliary/dos/samba/lsa_transnames_heap.rb",
           "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/dos/samba/lsa_transnames_heap.rb",
@@ -9864,7 +9864,7 @@
           "platform": [],
           "targets": [],
           "privileged": false,
-          "disclosure_date": "",
+          "disclosure_date": "2009-09-07",
           "references": [],
           "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/auxiliary/dos/windows/smb/ms09_050_smb2_negotiate_pidhigh.rb",
           "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/dos/windows/smb/ms09_050_smb2_negotiate_pidhigh.rb",
@@ -9888,7 +9888,7 @@
           "platform": [],
           "targets": [],
           "privileged": false,
-          "disclosure_date": "",
+          "disclosure_date": "2009-09-07",
           "references": [],
           "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/auxiliary/dos/windows/smb/ms09_050_smb2_session_logoff.rb",
           "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/dos/windows/smb/ms09_050_smb2_session_logoff.rb",
@@ -37721,6 +37721,43 @@
         }
       ]
     },
+    "CVE-2026-142748": {
+      "modules": [
+        {
+          "module_path": "exploits/windows/iis/iis_nemesiis",
+          "name": "Microsoft IIS ASP.NET Dynamic Compilation Code Injection (NemesIIS)",
+          "description": "This module exploits CVE-2026-142748, a code injection vulnerability (\"NemesIIS\", CWE-94, CVSS 9.8) in the ASP.NET dynamic compilation pipeline of the .NET Framework, fixed in the 2026-12-08 cumulative updates. Classic ASP.NET compiles each .aspx page on first request and writes the page's physical path into #ExternalSource(\"...\") pragmas in the generated source without escaping it. When the application uses legacy path handling -- the default unless it targets .NET Framework 4.6.2 or later -- the request URI is mapped onto the physical path one-for-one, and characters that are legal in Windows file names (the curly quotes U+201C/U+201D, the fullwidth quotation mark U+FF02, and the line separator U+2028) reach the generated source unescaped. VB.NET accepts the curly quotes as string delimiters and U+2028 as a newline, so a crafted URI breaks out of the pragma and injects VB code that compiles and runs as the application pool identity. The request chains three IIS/ASP.NET quirks: * Legacy path handling turns \"/...\" segments into \"..\" traversals, so the request reaches any .aspx on disk, and IsSuspiciousPhysicalPath's 259-character rule is evaded by padding the path. * The cookieless-session filter in aspnet_filter keeps a stale saved-query pointer when a query string follows a \"/..\" segment, so part of the query (including backslash traversals and colons) ends up in the path past validation. * Pages without a language declaration compile as VB.NET, and every stock Windows install carries such a page: the Web Administration Tool's default.aspx under C:\\Windows\\WinSxS. Its shared constructor (Shared Sub New) runs once, at compile time, before the request is fully processed. A single unauthenticated GET is enough; a stock IIS install with no application files is exploitable, as are apps such as Exchange, SharePoint, WSUS, and Citrix StoreFront whose web.config targets an older framework. The module tries the known WinSxS directory names in turn (override with WINSXS). Two consecutive 400 responses indicate the December 2026 update is installed. Notes: * The payload is fetched from this module's HTTP server (SRVHOST:SRVPORT) and executed by the application pool, so the target must be able to reach it. Set URIHOST if SRVHOST is bound to 0.0.0.0 but the target needs a specific address. * The chain injects VB only: sites that compile pages as C# (<compilation defaultLanguage=\"c#\" />) are not exploitable through it, and neither are sites with legacy path handling turned off (<httpRuntime targetFramework=\"4.6.2+\" />). * ASP.NET Core is not affected.",
+          "authors": [
+            "Adam Kues (Searchlight Cyber)",
+            "VulnCheck",
+            "dinosn",
+            "Christiaan Beek"
+          ],
+          "rank": "Unknown",
+          "platform": [],
+          "targets": [
+            "Automatic"
+          ],
+          "privileged": true,
+          "disclosure_date": "2026-12-08",
+          "references": [],
+          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/windows/iis/iis_nemesiis.rb",
+          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/windows/iis/iis_nemesiis.rb",
+          "usage_commands": [
+            "use exploits/windows/iis/iis_nemesiis",
+            "show options",
+            "show targets",
+            "set RHOSTS <target>",
+            "set SMBUser <username>",
+            "set SMBPass <password>",
+            "set LHOST <your_ip>",
+            "set LPORT <your_port>",
+            "set PAYLOAD <payload>",
+            "exploit"
+          ]
+        }
+      ]
+    },
     "CVE-1999-0874": {
       "modules": [
         {
@@ -47732,7 +47769,7 @@
           "platform": [],
           "targets": [],
           "privileged": false,
-          "disclosure_date": "",
+          "disclosure_date": "2010-04-26",
           "references": [],
           "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/auxiliary/admin/http/jboss_bshdeployer.rb",
           "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/admin/http/jboss_bshdeployer.rb",
@@ -47753,7 +47790,7 @@
           "platform": [],
           "targets": [],
           "privileged": false,
-          "disclosure_date": "",
+          "disclosure_date": "2010-04-26",
           "references": [],
           "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/auxiliary/admin/http/jboss_deploymentfilerepository.rb",
           "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/admin/http/jboss_deploymentfilerepository.rb",
@@ -83756,6 +83793,45 @@
         }
       ]
     },
+    "CVE-2026-94127": {
+      "modules": [
+        {
+          "module_path": "exploits/linux/http/f5_bigip_apm_oauth_rce_cve_2026_94127",
+          "name": "F5 BIG-IP APM OAuth Authorization Server UserInfo Heap Overflow RCE",
+          "description": "This module exploits an unauthenticated heap overflow in the BIG-IP APM OAuth UserInfo endpoint. An oversized Authorization value is copied into a fixed allocation and overwrites an adjacent callback object. The selected target supplies exact-build heap and non-PIE TMM control-flow values, evaluates Tcl, installs a one-shot tmm.finish command, and exits TMM so the payload runs as root. The virtual server must use an APM access policy and an OAuth Authorization Server profile with JWT and OpenID Connect enabled. Only the exact builds represented by the module targets are supported.",
+          "authors": [
+            "Sina Kheirkhah (@SinSinology) of watchTowr (@watchTowrcyber)",
+            "Deral Heiland"
+          ],
+          "rank": "Unknown",
+          "platform": [
+            "unix",
+            "linux"
+          ],
+          "targets": [
+            "F5 BIG-IP 21.1.0 build 0.0.38",
+            "unix"
+          ],
+          "privileged": true,
+          "disclosure_date": "2026-09-22",
+          "references": [],
+          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/linux/http/f5_bigip_apm_oauth_rce_cve_2026_94127.rb",
+          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/linux/http/f5_bigip_apm_oauth_rce_cve_2026_94127.rb",
+          "usage_commands": [
+            "use exploits/linux/http/f5_bigip_apm_oauth_rce_cve_2026_94127",
+            "show options",
+            "show targets",
+            "set RHOSTS <target>",
+            "set RPORT <port>",
+            "set LHOST <your_ip>",
+            "set LPORT <your_port>",
+            "set PAYLOAD <payload>",
+            "set TARGET <target_index>",
+            "exploit"
+          ]
+        }
+      ]
+    },
     "CVE-2022-20828": {
       "modules": [
         {
@@ -104352,7 +104428,7 @@
           "platform": [],
           "targets": [],
           "privileged": false,
-          "disclosure_date": "",
+          "disclosure_date": "2010-06-11",
           "references": [],
           "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/auxiliary/scanner/http/nginx_source_disclosure.rb",
           "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/scanner/http/nginx_source_disclosure.rb",
@@ -105245,7 +105321,7 @@
           "platform": [],
           "targets": [],
           "privileged": false,
-          "disclosure_date": "",
+          "disclosure_date": "2015-04-14",
           "references": [],
           "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/auxiliary/dos/http/ms15_034_ulonglongadd.rb",
           "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/dos/http/ms15_034_ulonglongadd.rb",
@@ -107856,7 +107932,7 @@
           "platform": [],
           "targets": [],
           "privileged": false,
-          "disclosure_date": "",
+          "disclosure_date": "2011-03-15",
           "references": [],
           "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/auxiliary/dos/misc/memcached.rb",
           "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/dos/misc/memcached.rb",
@@ -108390,40 +108466,12 @@
           "platform": [],
           "targets": [],
           "privileged": false,
-          "disclosure_date": "",
+          "disclosure_date": "2018-04-26",
           "references": [],
           "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/auxiliary/dos/http/ua_parser_js_redos.rb",
           "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/dos/http/ua_parser_js_redos.rb",
           "usage_commands": [
             "use auxiliary/dos/http/ua_parser_js_redos",
-            "show options",
-            "set RHOSTS <target>",
-            "set RPORT <port>",
-            "run"
-          ]
-        }
-      ]
-    },
-    "CVE-2016-10542": {
-      "modules": [
-        {
-          "module_path": "auxiliary/dos/http/ws_dos",
-          "name": "ws - Denial of Service",
-          "description": "This module exploits a Denial of Service vulnerability in npm module \"ws\". By sending a specially crafted value of the Sec-WebSocket-Extensions header on the initial WebSocket upgrade request, the ws component will crash.",
-          "authors": [
-            "Ryan Knell,  Sonatype Security Research",
-            "Nick Starke, Sonatype Security Research"
-          ],
-          "rank": "Unknown",
-          "platform": [],
-          "targets": [],
-          "privileged": false,
-          "disclosure_date": "",
-          "references": [],
-          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/auxiliary/dos/http/ws_dos.rb",
-          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/dos/http/ws_dos.rb",
-          "usage_commands": [
-            "use auxiliary/dos/http/ws_dos",
             "show options",
             "set RHOSTS <target>",
             "set RPORT <port>",
@@ -108443,7 +108491,7 @@
           "platform": [],
           "targets": [],
           "privileged": false,
-          "disclosure_date": "",
+          "disclosure_date": "2019-12-18",
           "references": [],
           "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/auxiliary/dos/http/tautulli_shutdown_exec.rb",
           "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/dos/http/tautulli_shutdown_exec.rb",
@@ -108809,7 +108857,7 @@
           "platform": [],
           "targets": [],
           "privileged": false,
-          "disclosure_date": "",
+          "disclosure_date": "2016-08-20",
           "references": [],
           "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/auxiliary/dos/http/wordpress_directory_traversal_dos.rb",
           "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/dos/http/wordpress_directory_traversal_dos.rb",
@@ -108837,7 +108885,7 @@
           "platform": [],
           "targets": [],
           "privileged": false,
-          "disclosure_date": "",
+          "disclosure_date": "2016-08-20",
           "references": [],
           "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/auxiliary/dos/http/wordpress_directory_traversal_dos.rb",
           "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/dos/http/wordpress_directory_traversal_dos.rb",
@@ -109103,7 +109151,7 @@
           "platform": [],
           "targets": [],
           "privileged": false,
-          "disclosure_date": "",
+          "disclosure_date": "2005-08-08",
           "references": [],
           "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/auxiliary/dos/solaris/lpd/cascade_delete.rb",
           "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/dos/solaris/lpd/cascade_delete.rb",
@@ -109153,7 +109201,7 @@
           "platform": [],
           "targets": [],
           "privileged": false,
-          "disclosure_date": "",
+          "disclosure_date": "2010-08-10",
           "references": [],
           "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/auxiliary/dos/windows/smb/ms10_054_queryfs_pool_overflow.rb",
           "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/dos/windows/smb/ms10_054_queryfs_pool_overflow.rb",
@@ -109182,7 +109230,7 @@
           "platform": [],
           "targets": [],
           "privileged": false,
-          "disclosure_date": "",
+          "disclosure_date": "2011-02-14",
           "references": [],
           "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/auxiliary/dos/windows/smb/ms11_019_electbowser.rb",
           "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/dos/windows/smb/ms11_019_electbowser.rb",
@@ -109210,7 +109258,7 @@
           "platform": [],
           "targets": [],
           "privileged": false,
-          "disclosure_date": "",
+          "disclosure_date": "2005-10-11",
           "references": [],
           "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/auxiliary/dos/windows/smb/ms05_047_pnp.rb",
           "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/dos/windows/smb/ms05_047_pnp.rb",
@@ -109238,7 +109286,7 @@
           "platform": [],
           "targets": [],
           "privileged": false,
-          "disclosure_date": "",
+          "disclosure_date": "2006-07-28",
           "references": [],
           "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/auxiliary/dos/windows/smb/ms06_063_trans.rb",
           "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/dos/windows/smb/ms06_063_trans.rb",
@@ -109288,7 +109336,7 @@
           "platform": [],
           "targets": [],
           "privileged": false,
-          "disclosure_date": "",
+          "disclosure_date": "2008-09-15",
           "references": [],
           "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/auxiliary/dos/windows/smb/ms09_001_write.rb",
           "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/dos/windows/smb/ms09_001_write.rb",
@@ -109314,7 +109362,7 @@
           "platform": [],
           "targets": [],
           "privileged": false,
-          "disclosure_date": "",
+          "disclosure_date": "2009-11-11",
           "references": [],
           "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/auxiliary/dos/windows/smb/ms10_006_negotiate_response_loop.rb",
           "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/dos/windows/smb/ms10_006_negotiate_response_loop.rb",
@@ -109954,7 +110002,7 @@
           "platform": [],
           "targets": [],
           "privileged": false,
-          "disclosure_date": "",
+          "disclosure_date": "2013-08-05",
           "references": [],
           "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/auxiliary/dos/samba/read_nttrans_ea_list.rb",
           "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/dos/samba/read_nttrans_ea_list.rb",
@@ -109978,7 +110026,7 @@
           "platform": [],
           "targets": [],
           "privileged": false,
-          "disclosure_date": "",
+          "disclosure_date": "2017-05-18",
           "references": [],
           "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/auxiliary/dos/scada/allen_bradley_pccc.rb",
           "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/dos/scada/allen_bradley_pccc.rb",
@@ -110031,7 +110079,7 @@
           "platform": [],
           "targets": [],
           "privileged": false,
-          "disclosure_date": "",
+          "disclosure_date": "2015-07-17",
           "references": [],
           "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/auxiliary/dos/scada/siemens_siprotec4.rb",
           "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/dos/scada/siemens_siprotec4.rb",
@@ -110135,7 +110183,7 @@
           "platform": [],
           "targets": [],
           "privileged": false,
-          "disclosure_date": "",
+          "disclosure_date": "2006-02-26",
           "references": [],
           "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/auxiliary/dos/freebsd/nfsd/nfsd_mount.rb",
           "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/dos/freebsd/nfsd/nfsd_mount.rb",
@@ -110185,7 +110233,7 @@
           "platform": [],
           "targets": [],
           "privileged": false,
-          "disclosure_date": "",
+          "disclosure_date": "2017-05-03",
           "references": [],
           "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/auxiliary/dos/rpc/rpcbomb.rb",
           "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/dos/rpc/rpcbomb.rb",
@@ -110385,7 +110433,7 @@
           "platform": [],
           "targets": [],
           "privileged": false,
-          "disclosure_date": "",
+          "disclosure_date": "2010-05-17",
           "references": [],
           "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/auxiliary/dos/dhcp/isc_dhcpd_clientid.rb",
           "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/dos/dhcp/isc_dhcpd_clientid.rb",
@@ -111752,7 +111800,7 @@
           "platform": [],
           "targets": [],
           "privileged": false,
-          "disclosure_date": "",
+          "disclosure_date": "2017-11-13",
           "references": [],
           "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/auxiliary/admin/http/ulterius_file_download.rb",
           "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/admin/http/ulterius_file_download.rb",
@@ -111863,7 +111911,7 @@
           "platform": [],
           "targets": [],
           "privileged": false,
-          "disclosure_date": "",
+          "disclosure_date": "2010-10-06",
           "references": [],
           "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/auxiliary/admin/http/typo3_sa_2010_020.rb",
           "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/admin/http/typo3_sa_2010_020.rb",
@@ -112159,7 +112207,7 @@
           "platform": [],
           "targets": [],
           "privileged": false,
-          "disclosure_date": "",
+          "disclosure_date": "2021-04-27",
           "references": [],
           "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/auxiliary/admin/http/nacos_auth_bypass.rb",
           "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/admin/http/nacos_auth_bypass.rb",
@@ -112504,7 +112552,7 @@
           "platform": [],
           "targets": [],
           "privileged": false,
-          "disclosure_date": "",
+          "disclosure_date": "2011-06-27",
           "references": [],
           "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/auxiliary/admin/http/novell_file_reporter_filedelete.rb",
           "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/admin/http/novell_file_reporter_filedelete.rb",
@@ -112556,7 +112604,7 @@
           "platform": [],
           "targets": [],
           "privileged": false,
-          "disclosure_date": "",
+          "disclosure_date": "2009-04-03",
           "references": [],
           "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/auxiliary/admin/http/contentkeeper_fileaccess.rb",
           "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/admin/http/contentkeeper_fileaccess.rb",
@@ -112633,7 +112681,7 @@
           "platform": [],
           "targets": [],
           "privileged": false,
-          "disclosure_date": "",
+          "disclosure_date": "2017-12-19",
           "references": [],
           "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/auxiliary/admin/http/cnpilot_r_fpt.rb",
           "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/admin/http/cnpilot_r_fpt.rb",
@@ -112688,7 +112736,7 @@
           "platform": [],
           "targets": [],
           "privileged": false,
-          "disclosure_date": "",
+          "disclosure_date": "2009-07-01",
           "references": [],
           "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/auxiliary/admin/http/iomega_storcenterpro_sessionid.rb",
           "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/admin/http/iomega_storcenterpro_sessionid.rb",
@@ -113032,7 +113080,7 @@
           "platform": [],
           "targets": [],
           "privileged": false,
-          "disclosure_date": "",
+          "disclosure_date": "2017-12-19",
           "references": [],
           "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/auxiliary/admin/http/cnpilot_r_cmd_exec.rb",
           "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/admin/http/cnpilot_r_cmd_exec.rb",
