@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 340" role="img" aria-labelledby="title" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="12">
+<title id="title">CVEs with a Metasploit module, by CVE year</title>
+<rect x="0.5" y="0.5" width="879" height="339" rx="8" fill="#0d1117" stroke="#30363d"/>
+<text x="24" y="36" font-size="15" font-weight="600" fill="#f0f6fc">CVEs with a Metasploit module, by CVE year</text>
+<path d="M68 296.0H856" stroke="#262c36"/>
+<text x="60" y="300.0" text-anchor="end" fill="#9da7b3">0</text>
+<path d="M68 252.0H856" stroke="#262c36"/>
+<text x="60" y="256.0" text-anchor="end" fill="#9da7b3">50</text>
+<path d="M68 208.0H856" stroke="#262c36"/>
+<text x="60" y="212.0" text-anchor="end" fill="#9da7b3">100</text>
+<path d="M68 164.0H856" stroke="#262c36"/>
+<text x="60" y="168.0" text-anchor="end" fill="#9da7b3">150</text>
+<path d="M68 120.0H856" stroke="#262c36"/>
+<text x="60" y="124.0" text-anchor="end" fill="#9da7b3">200</text>
+<path d="M68 76.0H856" stroke="#262c36"/>
+<text x="60" y="80.0" text-anchor="end" fill="#9da7b3">250</text>
+<path fill="#338ced" d="M71.0 296V279.8q0 -4.0 4.0 -4.0h14.1q4.0 0 4.0 4.0V296z"/>
+<text x="82.1" y="314" text-anchor="middle" fill="#9da7b3">’99</text>
+<path fill="#338ced" d="M99.1 296V288.6q0 -4.0 4.0 -4.0h14.1q4.0 0 4.0 4.0V296z"/>
+<text x="110.2" y="314" text-anchor="middle" fill="#9da7b3">’00</text>
+<path fill="#338ced" d="M127.3 296V285.9q0 -4.0 4.0 -4.0h14.1q4.0 0 4.0 4.0V296z"/>
+<text x="138.4" y="314" text-anchor="middle" fill="#9da7b3">’01</text>
+<path fill="#338ced" d="M155.4 296V285.9q0 -4.0 4.0 -4.0h14.1q4.0 0 4.0 4.0V296z"/>
+<text x="166.5" y="314" text-anchor="middle" fill="#9da7b3">’02</text>
+<path fill="#338ced" d="M183.6 296V275.4q0 -4.0 4.0 -4.0h14.1q4.0 0 4.0 4.0V296z"/>
+<text x="194.6" y="314" text-anchor="middle" fill="#9da7b3">’03</text>
+<path fill="#338ced" d="M211.7 296V260.4q0 -4.0 4.0 -4.0h14.1q4.0 0 4.0 4.0V296z"/>
+<text x="222.8" y="314" text-anchor="middle" fill="#9da7b3">’04</text>
+<path fill="#338ced" d="M239.9 296V240.2q0 -4.0 4.0 -4.0h14.1q4.0 0 4.0 4.0V296z"/>
+<text x="250.9" y="314" text-anchor="middle" fill="#9da7b3">’05</text>
+<path fill="#338ced" d="M268.0 296V223.4q0 -4.0 4.0 -4.0h14.1q4.0 0 4.0 4.0V296z"/>
+<text x="279.1" y="314" text-anchor="middle" fill="#9da7b3">’06</text>
+<path fill="#338ced" d="M296.1 296V217.3q0 -4.0 4.0 -4.0h14.1q4.0 0 4.0 4.0V296z"/>
+<text x="307.2" y="314" text-anchor="middle" fill="#9da7b3">’07</text>
+<path fill="#338ced" d="M324.3 296V197.9q0 -4.0 4.0 -4.0h14.1q4.0 0 4.0 4.0V296z"/>
+<text x="335.4" y="314" text-anchor="middle" fill="#9da7b3">’08</text>
+<path fill="#338ced" d="M352.4 296V179.4q0 -4.0 4.0 -4.0h14.1q4.0 0 4.0 4.0V296z"/>
+<text x="363.5" y="314" text-anchor="middle" fill="#9da7b3">’09</text>
+<path fill="#338ced" d="M380.6 296V167.1q0 -4.0 4.0 -4.0h14.1q4.0 0 4.0 4.0V296z"/>
+<text x="391.6" y="314" text-anchor="middle" fill="#9da7b3">’10</text>
+<path fill="#338ced" d="M408.7 296V161.0q0 -4.0 4.0 -4.0h14.1q4.0 0 4.0 4.0V296z"/>
+<text x="419.8" y="314" text-anchor="middle" fill="#9da7b3">’11</text>
+<path fill="#338ced" d="M436.9 296V124.0q0 -4.0 4.0 -4.0h14.1q4.0 0 4.0 4.0V296z"/>
+<text x="447.9" y="314" text-anchor="middle" fill="#9da7b3">’12</text>
+<path fill="#338ced" d="M465.0 296V102.9q0 -4.0 4.0 -4.0h14.1q4.0 0 4.0 4.0V296z"/>
+<text x="476.1" y="314" text-anchor="middle" fill="#9da7b3">’13</text>
+<text x="476.1" y="92.9" text-anchor="middle" font-weight="600" fill="#f0f6fc">224</text>
+<path fill="#338ced" d="M493.1 296V149.5q0 -4.0 4.0 -4.0h14.1q4.0 0 4.0 4.0V296z"/>
+<text x="504.2" y="314" text-anchor="middle" fill="#9da7b3">’14</text>
+<path fill="#338ced" d="M521.3 296V168.9q0 -4.0 4.0 -4.0h14.1q4.0 0 4.0 4.0V296z"/>
+<text x="532.4" y="314" text-anchor="middle" fill="#9da7b3">’15</text>
+<path fill="#338ced" d="M549.4 296V200.6q0 -4.0 4.0 -4.0h14.1q4.0 0 4.0 4.0V296z"/>
+<text x="560.5" y="314" text-anchor="middle" fill="#9da7b3">’16</text>
+<path fill="#338ced" d="M577.6 296V153.9q0 -4.0 4.0 -4.0h14.1q4.0 0 4.0 4.0V296z"/>
+<text x="588.6" y="314" text-anchor="middle" fill="#9da7b3">’17</text>
+<path fill="#338ced" d="M605.7 296V188.2q0 -4.0 4.0 -4.0h14.1q4.0 0 4.0 4.0V296z"/>
+<text x="616.8" y="314" text-anchor="middle" fill="#9da7b3">’18</text>
+<path fill="#338ced" d="M633.9 296V173.3q0 -4.0 4.0 -4.0h14.1q4.0 0 4.0 4.0V296z"/>
+<text x="644.9" y="314" text-anchor="middle" fill="#9da7b3">’19</text>
+<path fill="#338ced" d="M662.0 296V127.5q0 -4.0 4.0 -4.0h14.1q4.0 0 4.0 4.0V296z"/>
+<text x="673.1" y="314" text-anchor="middle" fill="#9da7b3">’20</text>
+<path fill="#338ced" d="M690.1 296V184.7q0 -4.0 4.0 -4.0h14.1q4.0 0 4.0 4.0V296z"/>
+<text x="701.2" y="314" text-anchor="middle" fill="#9da7b3">’21</text>
+<path fill="#338ced" d="M718.3 296V191.8q0 -4.0 4.0 -4.0h14.1q4.0 0 4.0 4.0V296z"/>
+<text x="729.4" y="314" text-anchor="middle" fill="#9da7b3">’22</text>
+<path fill="#338ced" d="M746.4 296V167.1q0 -4.0 4.0 -4.0h14.1q4.0 0 4.0 4.0V296z"/>
+<text x="757.5" y="314" text-anchor="middle" fill="#9da7b3">’23</text>
+<path fill="#338ced" d="M774.6 296V172.4q0 -4.0 4.0 -4.0h14.1q4.0 0 4.0 4.0V296z"/>
+<text x="785.6" y="314" text-anchor="middle" fill="#9da7b3">’24</text>
+<path fill="#338ced" d="M802.7 296V152.2q0 -4.0 4.0 -4.0h14.1q4.0 0 4.0 4.0V296z"/>
+<text x="813.8" y="314" text-anchor="middle" fill="#9da7b3">’25</text>
+<path fill="#338ced" d="M830.9 296V188.2q0 -4.0 4.0 -4.0h14.1q4.0 0 4.0 4.0V296z"/>
+<text x="841.9" y="314" text-anchor="middle" fill="#9da7b3">’26</text>
+<text x="841.9" y="178.2" text-anchor="middle" font-weight="600" fill="#f0f6fc">127</text>
+</svg>

@@ -1,328 +1,352 @@
 #!/usr/bin/env python3
-"""
-Metasploit Module CVE Extractor
-Extracts detailed module information including CVEs, metadata, and usage commands.
+"""Build a CVE-indexed dataset of Metasploit Framework modules.
+
+Standard library and git only. See README.md for the output schema.
 """
 
-import os
-import re
+import argparse
+import html
 import json
-from datetime import datetime
+import re
+import subprocess
+import sys
+import tempfile
+from collections import Counter
+from datetime import datetime, timezone
 from pathlib import Path
 
-# Patterns for extraction
-CVE_PATTERN = re.compile(r"CVE-\d{4}-\d{4,7}", re.IGNORECASE)
+SOURCE_URL = "https://github.com/rapid7/metasploit-framework"
+RAW_URL = "https://raw.githubusercontent.com/rapid7/metasploit-framework"
+# Metasploit generates this file from the loaded modules, so nothing here parses Ruby,
+# except for the Privileged flag, which the file leaves out.
+METADATA_FILE = "db/modules_metadata_base.json"
+MODULE_TYPES = {"exploit": "exploits", "auxiliary": "auxiliary", "post": "post"}
 
-def extract_module_metadata(content):
-    """Extract metadata from module content."""
-    metadata = {}
-    
-    # Extract Name
-    name_match = re.search(r"'Name'\s*=>\s*'([^']+)'", content)
-    metadata['name'] = name_match.group(1) if name_match else "Unknown"
-    
-    # Extract Description (handles both %q{} and '' formats)
-    desc_match = re.search(r"'Description'\s*=>\s*%q\{([^}]+)\}|'Description'\s*=>\s*'([^']+)'", content, re.DOTALL)
-    if desc_match:
-        desc = (desc_match.group(1) or desc_match.group(2) or "").strip()
-        # Clean up multi-line descriptions
-        desc = re.sub(r'\s+', ' ', desc)
-        metadata['description'] = desc
-    else:
-        metadata['description'] = ""
-    
-    # Extract Author(s) - Fixed to handle tuples correctly
-    authors = []
-    author_section = re.search(r"'Author'\s*=>\s*\[([^\]]+)\]", content, re.DOTALL)
-    if author_section:
-        author_str = author_section.group(1)
-        # Extract all quoted strings
-        author_matches = re.findall(r"'([^']+)'|\"([^\"]+)\"", author_str)
-        for match in author_matches:
-            # match is a tuple like ('value', '') or ('', 'value')
-            author = match[0] if match[0] else match[1]
-            if author.strip():
-                authors.append(author.strip())
-    metadata['authors'] = authors
-    
-    # Extract Rank
-    rank_match = re.search(r"'Rank'\s*=>\s*(\w+)", content)
-    metadata['rank'] = rank_match.group(1) if rank_match else "Unknown"
-    
-    # Extract Platform - Fixed to handle both array and string formats
-    platforms = []
-    platform_match = re.search(r"'Platform'\s*=>\s*\[([^\]]+)\]|'Platform'\s*=>\s*'([^']+)'", content)
-    if platform_match:
-        platform_str = platform_match.group(1) or platform_match.group(2)
-        # Extract all quoted strings
-        platform_matches = re.findall(r"'([^']+)'|\"([^\"]+)\"", platform_str)
-        for match in platform_matches:
-            # match is a tuple like ('value', '') or ('', 'value')
-            platform = match[0] if match[0] else match[1]
-            if platform.strip():
-                platforms.append(platform.strip())
-    metadata['platform'] = platforms
-    
-    # Extract Targets
-    targets = []
-    target_section = re.search(r"'Targets'\s*=>\s*\[(.*?)\]", content, re.DOTALL)
-    if target_section:
-        # Extract target names (first element of each target array)
-        target_matches = re.findall(r"\[\s*'([^']+)'", target_section.group(1))
-        targets = target_matches[:5]  # Limit to first 5 targets
-    metadata['targets'] = targets
-    
-    # Extract Privileged requirement
-    priv_match = re.search(r"'Privileged'\s*=>\s*(true|false)", content)
-    metadata['privileged'] = priv_match.group(1) == 'true' if priv_match else False
-    
-    # Extract DisclosureDate
-    date_match = re.search(r"'DisclosureDate'\s*=>\s*'([^']+)'", content)
-    metadata['disclosure_date'] = date_match.group(1) if date_match else ""
-    
-    # Extract References
-    references = []
-    ref_section = re.search(r"'References'\s*=>\s*\[(.*?)\]", content, re.DOTALL)
-    if ref_section:
-        ref_matches = re.findall(r"\[\s*'([^']+)',\s*'([^']+)'\s*\]", ref_section.group(1))
-        references = [{'type': r[0], 'value': r[1]} for r in ref_matches]
-    metadata['references'] = references
-    
-    return metadata
+OUTPUT_FILE = "metasploit_cves.json"
+CHART_FILE = "assets/cves-by-year.svg"
 
-def generate_usage_commands(module_path, metadata):
-    """Generate usage commands for the module."""
-    commands = []
-    
-    # Basic usage
-    commands.append(f"use {module_path}")
-    commands.append("show options")
-    
-    # Only show targets for exploit modules
-    if module_path.startswith('exploit'):
+CVE_PATTERN = re.compile(r"CVE-\d{4}-\d{4,}", re.IGNORECASE)
+PRIVILEGED_PATTERN = re.compile(r"""['"]Privileged['"]\s*=>\s*true""")
+RANKS = {600: "Excellent", 500: "Great", 400: "Good", 300: "Normal",
+         200: "Average", 100: "Low", 0: "Manual"}
+
+# A sudden drop below this share of the previous run means a broken source.
+MIN_RETAINED = 0.9
+MAX_LISTED_CVES = 100
+
+# The chart paints its own background, so it stays readable on any page theme.
+CHART_COLORS = {
+    "background": "#0d1117", "border": "#30363d", "grid": "#262c36",
+    "text": "#f0f6fc", "muted": "#9da7b3", "bar": "#338ced",
+}
+
+
+# --- Reading -----------------------------------------------------------------
+
+def clone_framework(directory):
+    """Fetch only the metadata file and the module sources."""
+    subprocess.run(
+        ["git", "clone", "--quiet", "--depth", "1", "--filter=blob:none", "--sparse",
+         SOURCE_URL, str(directory)],
+        check=True, timeout=300,
+    )
+    subprocess.run(
+        ["git", "-C", str(directory), "sparse-checkout", "set", "db",
+         *(f"modules/{folder}" for folder in MODULE_TYPES.values())],
+        check=True, timeout=600,
+    )
+
+
+def clean(text):
+    return " ".join((text or "").split())
+
+
+def find_cves(entry):
+    """Return the CVE IDs declared in a module's references, name or description."""
+    text = " ".join([entry["name"], entry["description"], *entry["references"]])
+    return {match.upper() for match in CVE_PATTERN.findall(text)}
+
+
+def split_reference(reference):
+    """Split 'CVE-2021-44228' into its type and value."""
+    prefix = "US-CERT-VU" if reference.startswith("US-CERT-VU-") else reference.split("-")[0]
+    return {"type": prefix, "value": reference[len(prefix) + 1:].strip()}
+
+
+def usage_commands(module_path, entry):
+    """Return a msfconsole starting point for the module."""
+    kind = entry["type"]
+    needs_session = kind == "post" or "/local/" in module_path
+    commands = [f"use {module_path}", "show options"]
+    if kind == "exploit":
         commands.append("show targets")
-    
-    # Common options based on module type
-    if '/http/' in module_path or '/https/' in module_path:
-        commands.append("set RHOSTS <target>")
-        commands.append("set RPORT <port>")
-        if '/ssl/' in module_path or '/https/' in module_path:
-            commands.append("set SSL true")
-    elif '/smb/' in module_path or '/windows/' in module_path:
-        commands.append("set RHOSTS <target>")
-        commands.append("set SMBUser <username>")
-        commands.append("set SMBPass <password>")
-    elif '/ssh/' in module_path:
-        commands.append("set RHOSTS <target>")
-        commands.append("set USERNAME <username>")
-        commands.append("set PASSWORD <password>")
+    if needs_session:
+        commands.append("set SESSION <session_id>")
     else:
         commands.append("set RHOSTS <target>")
-    
-    # Add LHOST for exploits (not for auxiliary or post modules)
-    if module_path.startswith('exploit'):
-        commands.append("set LHOST <your_ip>")
-        commands.append("set LPORT <your_port>")
-        commands.append("set PAYLOAD <payload>")
-    
-    # Add target selection if multiple targets
-    if metadata.get('targets') and len(metadata['targets']) > 1:
+        if entry.get("rport"):
+            commands.append("set RPORT <port>")
+    if kind == "exploit":
+        commands += ["set LHOST <your_ip>", "set LPORT <your_port>", "set PAYLOAD <payload>"]
+    if len(entry["targets"] or []) > 1:
         commands.append("set TARGET <target_index>")
-    
-    # Execute
-    if module_path.startswith('exploit'):
-        commands.append("exploit")
-    else:
-        commands.append("run")
-    
+    commands.append("exploit" if kind == "exploit" else "run")
     return commands
 
-def extract_cves_from_references(content):
-    """Extract CVE IDs from the References array in module metadata."""
-    cves = set()
-    
-    # Extract References section - need to match the entire array, not just first element
-    # Look for 'References' => [ ... ] where ... can contain nested arrays
-    ref_patterns = [
-        r"'References'\s*=>\s*\[",  # Single quotes - start of array
-        r'"References"\s*=>\s*\[',  # Double quotes - start of array
-    ]
-    
-    for pattern in ref_patterns:
-        ref_match = re.search(pattern, content, re.IGNORECASE)
-        if ref_match:
-            # Find the matching closing bracket by counting brackets
-            start_pos = ref_match.end()
-            bracket_count = 1
-            pos = start_pos
-            
-            while pos < len(content) and bracket_count > 0:
-                if content[pos] == '[':
-                    bracket_count += 1
-                elif content[pos] == ']':
-                    bracket_count -= 1
-                pos += 1
-            
-            if bracket_count == 0:
-                # Extract the References array content
-                ref_content = content[start_pos:pos-1]
-                
-                # Find all CVE entries: ['CVE', '2025-55182'] or ["CVE", "2025-55182"]
-                # Handle both single and double quotes, and various whitespace
-                ref_matches = re.findall(
-                    r"\[\s*['\"]CVE['\"],\s*['\"]([^'\"]+)['\"]\s*\]",
-                    ref_content,
-                    re.IGNORECASE
-                )
-                for cve_value in ref_matches:
-                    # Prepend "CVE-" if not already present and normalize
-                    cve_id = cve_value.strip()
-                    if not cve_id.upper().startswith('CVE-'):
-                        cve_id = f"CVE-{cve_id}"
-                    cves.add(cve_id.upper())
-            break  # Only need to match one pattern
-    
-    return cves
 
-def extract_module_info(module_path, msf_root):
-    """Extract complete information from a Metasploit module file."""
-    try:
-        with open(module_path, 'r', encoding='utf-8', errors='ignore') as f:
-            content = f.read()
-        
-        # Extract CVEs from multiple sources
-        cves = set()
-        
-        # 1. Extract from References array (explicit parsing)
-        cves.update(extract_cves_from_references(content))
-        
-        # 2. Extract from full file content using regex (fallback for CVEs in comments, descriptions, etc.)
-        regex_cves = CVE_PATTERN.findall(content)
-        cves.update([cve.upper() for cve in regex_cves])
-        
-        # Convert to sorted list
-        cves = sorted(list(cves))
-        
-        if not cves:
-            return None
-        
-        # Get relative path from modules/exploits/
-        rel_path = str(module_path).replace(str(msf_root) + '/modules/', '').replace('.rb', '')
-        
-        # Extract metadata
-        metadata = extract_module_metadata(content)
-        
-        # Generate usage commands
-        usage_commands = generate_usage_commands(rel_path, metadata)
-        
-        module_info = {
-            "module_path": rel_path,
-            "name": metadata['name'],
-            "description": metadata['description'],
-            "authors": metadata['authors'],
-            "rank": metadata['rank'],
-            "platform": metadata['platform'],
-            "targets": metadata['targets'],
-            "privileged": metadata['privileged'],
-            "disclosure_date": metadata['disclosure_date'],
-            "references": metadata['references'],
-            "github_url": f"https://github.com/rapid7/metasploit-framework/blob/master/modules/{rel_path}.rb",
-            "raw_url": f"https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/{rel_path}.rb",
-            "usage_commands": usage_commands
-        }
-        
-        return cves, module_info
-        
-    except Exception as e:
-        print(f"Error processing {module_path}: {e}")
-        return None
-
-def main():
-    """Main execution function."""
-    msf_root = Path("metasploit-framework")
-    modules_dir = msf_root / "modules"
-    
-    if not modules_dir.exists():
-        print(f"Error: {modules_dir} not found. Make sure Metasploit Framework is cloned.")
-        return 1
-    
-    # Scan these module types
-    module_types = ['exploits', 'auxiliary', 'post']
-    
-    cve_modules = {}
-    total_modules = 0
-    modules_with_cves = 0
-    
-    print("Scanning Metasploit modules...")
-    
-    # Walk through all module types
-    for module_type in module_types:
-        module_type_dir = modules_dir / module_type
-        if not module_type_dir.exists():
-            print(f"  Warning: {module_type_dir} not found, skipping...")
-            continue
-        
-        print(f"  Scanning {module_type} modules...")
-        
-        for module_file in module_type_dir.rglob("*.rb"):
-            total_modules += 1
-            if total_modules % 100 == 0:
-                print(f"    Processed {total_modules} modules...")
-            
-            result = extract_module_info(module_file, msf_root)
-            
-            if result:
-                modules_with_cves += 1
-                cves, module_info = result
-                
-                for cve in cves:
-                    if cve not in cve_modules:
-                        cve_modules[cve] = {"modules": []}
-                    cve_modules[cve]["modules"].append(module_info)
-    
-    print(f"\n+ Scanned {total_modules} total modules")
-    print(f"+ Found {modules_with_cves} modules with CVE references")
-    print(f"+ Identified {len(cve_modules)} unique CVEs")
-    
-    # Calculate total module-CVE mappings
-    total_mappings = sum(len(data["modules"]) for data in cve_modules.values())
-    
-    # Generate output
-    output = {
-        "metadata": {
-            "generated_at": datetime.utcnow().isoformat() + "Z",
-            "source": "Metasploit Framework",
-            "source_url": "https://github.com/rapid7/metasploit-framework",
-            "total_modules_scanned": total_modules,
-            "modules_with_cves": modules_with_cves,
-            "total_cves": len(cve_modules),
-            "total_module_cve_mappings": total_mappings
-        },
-        "cves": cve_modules
+def to_module(entry, framework):
+    file_path = entry["path"].removeprefix("/")
+    module_path = str(Path(file_path).with_suffix("").relative_to("modules"))
+    source = (framework / file_path).read_text(encoding="utf-8", errors="ignore")
+    return {
+        "module_path": module_path,
+        "name": clean(entry["name"]),
+        "description": clean(entry["description"]),
+        "authors": [clean(author) for author in entry["author"]],
+        "rank": RANKS.get(entry["rank"], "Unknown"),
+        "platform": [p.strip().lower() for p in entry["platform"].split(",") if p.strip()],
+        "targets": entry["targets"] or [],
+        "privileged": bool(PRIVILEGED_PATTERN.search(source)),
+        "disclosure_date": entry["disclosure_date"] or "",
+        "references": [split_reference(reference) for reference in entry["references"]],
+        "github_url": f"{SOURCE_URL}/blob/master/{file_path}",
+        "raw_url": f"{RAW_URL}/master/{file_path}",
+        "usage_commands": usage_commands(module_path, entry),
     }
-    
-    # Write to file
-    output_file = "metasploit_cves.json"
-    with open(output_file, 'w', encoding='utf-8') as f:
-        json.dump(output, f, indent=2, ensure_ascii=False)
-    
-    print(f"\n+ Successfully generated {output_file}")
-    print(f"  - Total CVEs: {len(cve_modules)}")
-    print(f"  - Total module-CVE mappings: {total_mappings}")
-    
-    # Print sample entry
-    if cve_modules:
-        sample_cve = list(cve_modules.keys())[0]
-        print(f"\nSample entry ({sample_cve}):")
-        print(f"  Modules: {len(cve_modules[sample_cve]['modules'])}")
-        if cve_modules[sample_cve]['modules']:
-            sample_module = cve_modules[sample_cve]['modules'][0]
-            print(f"  Module: {sample_module['module_path']}")
-            print(f"  Name: {sample_module['name']}")
-            print(f"  Authors: {', '.join(sample_module['authors'])}")
-            print(f"  Rank: {sample_module['rank']}")
-    
+
+
+def cve_sort_key(cve_id):
+    _, year, number = cve_id.split("-")
+    return int(year), int(number)
+
+
+# --- Building ----------------------------------------------------------------
+
+def build_dataset(framework, generated_at):
+    """Build the output document. Its keys and their order are a public contract."""
+    metadata = json.loads((framework / METADATA_FILE).read_text(encoding="utf-8"))
+    entries = sorted((e for e in metadata.values() if e["type"] in MODULE_TYPES),
+                     key=lambda e: e["path"])
+    by_cve = {}
+    with_cves = 0
+    for entry in entries:
+        cves = find_cves(entry)
+        if cves:
+            with_cves += 1
+            module = to_module(entry, framework)
+            for cve_id in cves:
+                by_cve.setdefault(cve_id, {"modules": []})["modules"].append(module)
+    return {
+        "metadata": {
+            "generated_at": generated_at,
+            "source": "Metasploit Framework",
+            "source_url": SOURCE_URL,
+            "total_modules_scanned": len(entries),
+            "modules_with_cves": with_cves,
+            "total_cves": len(by_cve),
+            "total_module_cve_mappings": sum(len(r["modules"]) for r in by_cve.values()),
+        },
+        "cves": dict(sorted(by_cve.items(), key=lambda item: cve_sort_key(item[0]))),
+    }
+
+
+def check_retention(dataset, previous):
+    total = len(dataset["cves"])
+    before = len(previous.get("cves", {}))
+    if not total:
+        raise ValueError("no CVE found in the Metasploit metadata")
+    if total < before * MIN_RETAINED:
+        raise ValueError(
+            f"source has {total} CVEs, previous run had {before}; "
+            "refusing to publish (use --force to override)"
+        )
+
+
+def unique_modules(dataset):
+    return {
+        module["module_path"]: module
+        for record in dataset["cves"].values() for module in record["modules"]
+    }
+
+
+# --- Rendering ---------------------------------------------------------------
+
+def render_chart(cves_by_year):
+    """Render the CVEs-per-year column chart as a standalone SVG."""
+    colors = CHART_COLORS
+    width, height, left, right, top, bottom = 880, 340, 68, 24, 76, 44
+    plot_width, plot_height = width - left - right, height - top - bottom
+    baseline = top + plot_height
+    peak_year = max(cves_by_year, key=cves_by_year.get)
+    last_year = max(cves_by_year)
+    step = next(s for s in (10, 50, 100, 500, 1000, 5000, 10000, 50000)
+                if s * 5 >= cves_by_year[peak_year])
+    ceiling = step * -(-cves_by_year[peak_year] // step)
+    slot = plot_width / len(cves_by_year)
+    bar = min(24, slot - 6)
+    title = "CVEs with a Metasploit module, by CVE year"
+
+    svg = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" role="img" '
+        'aria-labelledby="title" font-family="system-ui,-apple-system,Segoe UI,sans-serif" '
+        'font-size="12">',
+        f'<title id="title">{title}</title>',
+        f'<rect x="0.5" y="0.5" width="{width - 1}" height="{height - 1}" rx="8" '
+        f'fill="{colors["background"]}" stroke="{colors["border"]}"/>',
+        f'<text x="24" y="36" font-size="15" font-weight="600" fill="{colors["text"]}">'
+        f"{title}</text>",
+    ]
+    for value in range(0, ceiling + 1, step):
+        y = baseline - plot_height * value / ceiling
+        svg.append(f'<path d="M{left} {y:.1f}H{width - right}" stroke="{colors["grid"]}"/>')
+        svg.append(f'<text x="{left - 8}" y="{y + 4:.1f}" text-anchor="end" '
+                   f'fill="{colors["muted"]}">{value:,}</text>')
+    for position, (year, count) in enumerate(cves_by_year.items()):
+        x = left + slot * position + (slot - bar) / 2
+        bar_height = plot_height * count / ceiling
+        radius = min(4, bar_height)
+        y = baseline - bar_height
+        svg.append(
+            f'<path fill="{colors["bar"]}" d="M{x:.1f} {baseline}V{y + radius:.1f}'
+            f'q0 -{radius:.1f} {radius:.1f} -{radius:.1f}h{bar - 2 * radius:.1f}'
+            f'q{radius:.1f} 0 {radius:.1f} {radius:.1f}V{baseline}z"/>'
+        )
+        middle = x + bar / 2
+        svg.append(f'<text x="{middle:.1f}" y="{baseline + 18}" text-anchor="middle" '
+                   f'fill="{colors["muted"]}">’{year[2:]}</text>')
+        if year in (peak_year, last_year):
+            svg.append(f'<text x="{middle:.1f}" y="{y - 6:.1f}" text-anchor="middle" '
+                       f'font-weight="600" fill="{colors["text"]}">{count:,}</text>')
+    svg.append("</svg>")
+    return "\n".join(svg) + "\n"
+
+
+def markdown_cell(text):
+    """Escape upstream text so it stays inert inside a Markdown table cell."""
+    return re.sub(r"([\\`*_\[\]|~])", r"\\\1", html.escape(text, quote=False))
+
+
+def render_summary(dataset):
+    meta = dataset["metadata"]
+    excellent = sum(m["rank"] == "Excellent" for m in unique_modules(dataset).values())
+    return "\n".join([
+        "| CVEs covered | Modules with a CVE | Ranked Excellent | Modules scanned |",
+        "|:---:|:---:|:---:|:---:|",
+        f"| **{meta['total_cves']:,}** | **{meta['modules_with_cves']:,}** "
+        f"| **{excellent:,}** | **{meta['total_modules_scanned']:,}** |",
+        "",
+        f"<sub>Data last changed on {meta['generated_at'][:10]}.</sub>",
+    ])
+
+
+def render_latest(dataset, limit=10):
+    cves_of = {}
+    for cve_id, record in dataset["cves"].items():
+        for module in record["modules"]:
+            cves_of.setdefault(module["module_path"], []).append(cve_id)
+    modules = unique_modules(dataset).values()
+    latest = sorted(modules, key=lambda m: (m["disclosure_date"], m["module_path"]),
+                    reverse=True)[:limit]
+    lines = ["| Disclosed | CVE | Module | Rank |", "|---|---|---|---|"]
+    for module in latest:
+        cves = cves_of[module["module_path"]]
+        label = cves[0] + (f" +{len(cves) - 1}" if len(cves) > 1 else "")
+        lines.append(f"| {module['disclosure_date']} | {label} "
+                     f"| [{markdown_cell(module['name'])}]({module['github_url']}) "
+                     f"| {module['rank']} |")
+    return "\n".join(lines)
+
+
+def replace_section(text, name, body):
+    """Replace what sits between <!-- name:start --> and <!-- name:end -->."""
+    start, end = f"<!-- {name}:start -->", f"<!-- {name}:end -->"
+    before, found_start, rest = text.partition(start)
+    _, found_end, after = rest.partition(end)
+    if not (found_start and found_end):
+        raise ValueError(f"README.md is missing the {name} markers")
+    return f"{before}{start}\n{body}\n{end}{after}"
+
+
+def render_release_notes(dataset, previous):
+    meta = dataset["metadata"]
+    old, new = previous.get("cves", {}), dataset["cves"]
+    lines = [f"{meta['total_cves']:,} CVEs across {meta['modules_with_cves']:,} modules."]
+    for title, cve_ids in (
+        ("CVEs added", [cve_id for cve_id in new if cve_id not in old]),
+        ("CVEs removed", [cve_id for cve_id in old if cve_id not in new]),
+    ):
+        if cve_ids:
+            lines += ["", f"### {title}: {len(cve_ids)}", ""]
+            lines += [f"- {cve_id}" for cve_id in cve_ids[:MAX_LISTED_CVES]]
+            if len(cve_ids) > MAX_LISTED_CVES:
+                lines.append(f"- and {len(cve_ids) - MAX_LISTED_CVES} more")
+    lines += ["", f"Source: [Metasploit Framework]({SOURCE_URL}) by Rapid7 and contributors."]
+    return "\n".join(lines) + "\n"
+
+
+# --- Writing -----------------------------------------------------------------
+
+def write_text(path, text):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8", newline="\n")
+
+
+def update(root, framework, now, notes=None, force=False):
+    """Refresh the dataset under root. Return True when its contents changed."""
+    output = root / OUTPUT_FILE
+    previous = json.loads(output.read_text(encoding="utf-8")) if output.exists() else {}
+    dataset = build_dataset(framework, now.strftime("%Y-%m-%dT%H:%M:%S.%fZ"))
+    if not force:
+        check_retention(dataset, previous)
+
+    # Keep the old metadata when no CVE data changed, so an idle day yields no diff.
+    changed = dataset["cves"] != previous.get("cves")
+    if not changed:
+        dataset["metadata"] = previous["metadata"]
+
+    # CVE IDs start in 1999. Earlier years are typos in the module references.
+    years = Counter(year for year in (cve_id.split("-")[1] for cve_id in dataset["cves"])
+                    if year >= "1999")
+    write_text(output, json.dumps(dataset, indent=2, ensure_ascii=False))
+    write_text(root / CHART_FILE, render_chart(dict(sorted(years.items()))))
+    readme = root / "README.md"
+    if readme.exists():
+        text = readme.read_text(encoding="utf-8")
+        text = replace_section(text, "summary", render_summary(dataset))
+        text = replace_section(text, "latest", render_latest(dataset))
+        write_text(readme, text)
+    if notes:
+        write_text(notes, render_release_notes(dataset, previous))
+
+    meta = dataset["metadata"]
+    print(f"{meta['total_cves']} CVEs across {meta['modules_with_cves']} modules")
+    print("dataset changed" if changed else "no changes")
+    return changed
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--framework", type=Path,
+                        help="existing metasploit-framework checkout (default: fetch it)")
+    parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parent,
+                        help="directory to update (default: this repository)")
+    parser.add_argument("--notes", type=Path, help="also write the release notes here")
+    parser.add_argument("--force", action="store_true",
+                        help="publish even if the source shrank sharply")
+    args = parser.parse_args(argv)
+    now = datetime.now(timezone.utc)
+    try:
+        if args.framework:
+            update(args.root, args.framework, now, args.notes, args.force)
+        else:
+            with tempfile.TemporaryDirectory() as directory:
+                clone_framework(directory)
+                update(args.root, Path(directory), now, args.notes, args.force)
+    except (OSError, ValueError, subprocess.SubprocessError) as error:
+        print(f"error: {error}", file=sys.stderr)
+        return 1
     return 0
 
+
 if __name__ == "__main__":
-    exit(main())
+    sys.exit(main())
