@@ -15,9 +15,9 @@
 <!-- summary:start -->
 | CVEs covered | Modules with a CVE | Ranked Excellent | Modules scanned |
 |:---:|:---:|:---:|:---:|
-| **3,288** | **3,165** | **1,256** | **4,564** |
+| **3,289** | **3,166** | **1,256** | **4,565** |
 
-<sub>Data last changed on 2026-12-22.</sub>
+<sub>Data last changed on 2026-12-23.</sub>
 <!-- summary:end -->
 
 <img alt="Column chart of CVEs with a Metasploit module, by CVE year." src="assets/cves-by-year.svg" width="100%">

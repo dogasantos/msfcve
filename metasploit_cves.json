@@ -1,12 +1,12 @@
 {
   "metadata": {
-    "generated_at": "2026-12-22T18:03:23.793278Z",
+    "generated_at": "2026-12-23T04:31:41.657054Z",
     "source": "Metasploit Framework",
     "source_url": "https://github.com/rapid7/metasploit-framework",
-    "total_modules_scanned": 4564,
-    "modules_with_cves": 3165,
-    "total_cves": 3288,
-    "total_module_cve_mappings": 3668
+    "total_modules_scanned": 4565,
+    "modules_with_cves": 3166,
+    "total_cves": 3289,
+    "total_module_cve_mappings": 3669
   },
   "cves": {
     "CVE-1012-5358": {
@@ -189149,6 +189149,42 @@
             "set LPORT <your_port>",
             "set PAYLOAD <payload>",
             "exploit"
+          ]
+        }
+      ]
+    },
+    "CVE-2026-18963": {
+      "modules": [
+        {
+          "module_path": "auxiliary/admin/http/keycloak_reset_credentials_ato",
+          "name": "Keycloak Reset Credentials Flow Account Takeover",
+          "description": "Keycloak 26.7.0 and 26.7.1 ship a broken \"try another way\" credential selector in the reset-credentials (Forgot Password) flow (CVE-2026-18963). When the selector screen is shown it records a sticky note that is not scoped to the current authenticator execution, so an attacker can drive the email reset authenticator to success without ever presenting the token that Keycloak mailed to the account owner. The flow then advances straight to the update-password screen, which lets an unauthenticated attacker set a new password for any account in a realm that has Forgot Password enabled. The issue is fixed in 26.7.2. This module walks the reset-credentials flow for a chosen victim, reaches the update-password screen without the emailed token, sets an attacker controlled password, and then logs in with it to confirm the takeover.",
+          "authors": [
+            "venexy <predator0x300@gmail.com>"
+          ],
+          "rank": "Normal",
+          "platform": [],
+          "targets": [],
+          "privileged": false,
+          "disclosure_date": "2026-08-25",
+          "references": [
+            {
+              "type": "CVE",
+              "value": "2026-18963"
+            },
+            {
+              "type": "URL",
+              "value": "https://www.keycloak.org/security"
+            }
+          ],
+          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/auxiliary/admin/http/keycloak_reset_credentials_ato.rb",
+          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/admin/http/keycloak_reset_credentials_ato.rb",
+          "usage_commands": [
+            "use auxiliary/admin/http/keycloak_reset_credentials_ato",
+            "show options",
+            "set RHOSTS <target>",
+            "set RPORT <port>",
+            "run"
           ]
         }
       ]
