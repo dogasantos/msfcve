@@ -1,12 +1,12 @@
 {
   "metadata": {
-    "generated_at": "2026-12-23T04:31:41.657054Z",
+    "generated_at": "2026-12-24T04:38:46.415351Z",
     "source": "Metasploit Framework",
     "source_url": "https://github.com/rapid7/metasploit-framework",
-    "total_modules_scanned": 4565,
-    "modules_with_cves": 3166,
-    "total_cves": 3289,
-    "total_module_cve_mappings": 3669
+    "total_modules_scanned": 4569,
+    "modules_with_cves": 3169,
+    "total_cves": 3295,
+    "total_module_cve_mappings": 3677
   },
   "cves": {
     "CVE-1012-5358": {
@@ -187249,10 +187249,12 @@
         {
           "module_path": "auxiliary/admin/http/fortinet_fortiweb_create_admin",
           "name": "Fortinet FortiWeb create new local admin",
-          "description": "This auxiliary module exploits an authentication bypass via path traversal vulnerability in the Fortinet FortiWeb management interface to create a new local administrator user account. This vulnerability affects the following versions: * FortiWeb 8.0.0 through 8.0.1 (Patched in 8.0.2 and above) * FortiWeb 7.6.0 through 7.6.4 (Patched in 7.6.5 and above) * FortiWeb 7.4.0 through 7.4.9 (Patched in 7.4.10 and above) * FortiWeb 7.2.0 through 7.2.11 (Patched in 7.2.12 and above) * FortiWeb 7.0.0 through 7.0.11 (Patched in 7.0.12 and above)",
+          "description": "This module exploits path confusion in the Fortinet FortiWeb management interface to create a local administrator. CVE-2025-64446 affects 8.0.0-8.0.1, 7.6.0-7.6.4, 7.4.0-7.4.9, 7.2.0-7.2.11, and 7.0.0-7.0.11. CVE-2026-142383 bypasses the original fix and affects 8.0.2-8.0.5, 7.6.5-7.6.9, 7.4.10-7.4.13, and 7.2.12. The latter vulnerability is fixed in 8.0.6, 7.6.10, 7.4.14, and 7.2.13. Unsupported 6.x firmware can also expose the original bypass. The check reads protected system information without creating an account.",
           "authors": [
             "Defused",
-            "sfewer-r7"
+            "sfewer-r7",
+            "Gwendal Guegniaud",
+            "Pouya Darabi"
           ],
           "rank": "Normal",
           "platform": [],
@@ -187263,6 +187265,10 @@
             {
               "type": "CVE",
               "value": "2025-64446"
+            },
+            {
+              "type": "CVE",
+              "value": "2026-142383"
             },
             {
               "type": "EDB",
@@ -187291,6 +187297,14 @@
             {
               "type": "URL",
               "value": "https://www.fortiguard.com/psirt/FG-IR-25-910"
+            },
+            {
+              "type": "URL",
+              "value": "https://fortiguard.fortinet.com/psirt/FG-IR-26-280"
+            },
+            {
+              "type": "URL",
+              "value": "https://github.com/pouyadarabi/CVE-2026-142383"
             }
           ],
           "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/auxiliary/admin/http/fortinet_fortiweb_create_admin.rb",
@@ -187380,6 +187394,69 @@
             "set LPORT <your_port>",
             "set PAYLOAD <payload>",
             "set TARGET <target_index>",
+            "exploit"
+          ]
+        },
+        {
+          "module_path": "exploits/linux/http/fortinet_fortiweb_wvs_rce",
+          "name": "Fortinet FortiWeb WVS History Command Injection",
+          "description": "This module chains the FortiWeb management API authentication bypass CVE-2026-142383 (or CVE-2025-64446 on older releases) with an OS command injection in the web vulnerability scanner's history-delete endpoint. It creates a temporary administrator, logs in, and executes a Unix command payload as root. Cleanup removes the temporary account and Python bootstrap. The appliance must provide curl and a Python 3 interpreter named python. No existing scan history is required. The observed WVS command injection and fixed-release behavior strongly support attribution to CVE-2025-66178. The advisory lists 8.0.0-8.0.2, 7.6.0-7.6.6, 7.4.0-7.4.11, 7.2.0-7.2.12, and 7.0.0-7.0.12 as affected. The complete chain has been tested on the unmodified 7.6.5 build1080 and 8.0.1 build0047 Hyper-V appliances. The history command injection was verified fixed on 8.0.3 build0086; a static comparison of that build's CGI has not been obtained.",
+          "authors": [
+            "Loic Pantano",
+            "Gwendal Guegniaud",
+            "Pouya Darabi",
+            "bwatters-r7"
+          ],
+          "rank": "Excellent",
+          "platform": [
+            "unix"
+          ],
+          "targets": [
+            "FortiWeb 7.x and 8.x Unix Command"
+          ],
+          "privileged": true,
+          "disclosure_date": "2026-03-10",
+          "references": [
+            {
+              "type": "CVE",
+              "value": "2025-66178"
+            },
+            {
+              "type": "CVE",
+              "value": "2026-142383"
+            },
+            {
+              "type": "CVE",
+              "value": "2025-64446"
+            },
+            {
+              "type": "URL",
+              "value": "https://fortiguard.fortinet.com/psirt/FG-IR-26-088"
+            },
+            {
+              "type": "URL",
+              "value": "https://fortiguard.fortinet.com/psirt/FG-IR-26-280"
+            },
+            {
+              "type": "URL",
+              "value": "https://www.fortiguard.com/psirt/FG-IR-25-910"
+            },
+            {
+              "type": "URL",
+              "value": "https://github.com/pouyadarabi/CVE-2026-142383"
+            }
+          ],
+          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/linux/http/fortinet_fortiweb_wvs_rce.rb",
+          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/linux/http/fortinet_fortiweb_wvs_rce.rb",
+          "usage_commands": [
+            "use exploits/linux/http/fortinet_fortiweb_wvs_rce",
+            "show options",
+            "show targets",
+            "set RHOSTS <target>",
+            "set RPORT <port>",
+            "set LHOST <your_ip>",
+            "set LPORT <your_port>",
+            "set PAYLOAD <payload>",
             "exploit"
           ]
         }
@@ -187504,6 +187581,73 @@
           "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/unix/http/freepbx_firmware_file_upload.rb",
           "usage_commands": [
             "use exploits/unix/http/freepbx_firmware_file_upload",
+            "show options",
+            "show targets",
+            "set RHOSTS <target>",
+            "set RPORT <port>",
+            "set LHOST <your_ip>",
+            "set LPORT <your_port>",
+            "set PAYLOAD <payload>",
+            "exploit"
+          ]
+        }
+      ]
+    },
+    "CVE-2025-66178": {
+      "modules": [
+        {
+          "module_path": "exploits/linux/http/fortinet_fortiweb_wvs_rce",
+          "name": "Fortinet FortiWeb WVS History Command Injection",
+          "description": "This module chains the FortiWeb management API authentication bypass CVE-2026-142383 (or CVE-2025-64446 on older releases) with an OS command injection in the web vulnerability scanner's history-delete endpoint. It creates a temporary administrator, logs in, and executes a Unix command payload as root. Cleanup removes the temporary account and Python bootstrap. The appliance must provide curl and a Python 3 interpreter named python. No existing scan history is required. The observed WVS command injection and fixed-release behavior strongly support attribution to CVE-2025-66178. The advisory lists 8.0.0-8.0.2, 7.6.0-7.6.6, 7.4.0-7.4.11, 7.2.0-7.2.12, and 7.0.0-7.0.12 as affected. The complete chain has been tested on the unmodified 7.6.5 build1080 and 8.0.1 build0047 Hyper-V appliances. The history command injection was verified fixed on 8.0.3 build0086; a static comparison of that build's CGI has not been obtained.",
+          "authors": [
+            "Loic Pantano",
+            "Gwendal Guegniaud",
+            "Pouya Darabi",
+            "bwatters-r7"
+          ],
+          "rank": "Excellent",
+          "platform": [
+            "unix"
+          ],
+          "targets": [
+            "FortiWeb 7.x and 8.x Unix Command"
+          ],
+          "privileged": true,
+          "disclosure_date": "2026-03-10",
+          "references": [
+            {
+              "type": "CVE",
+              "value": "2025-66178"
+            },
+            {
+              "type": "CVE",
+              "value": "2026-142383"
+            },
+            {
+              "type": "CVE",
+              "value": "2025-64446"
+            },
+            {
+              "type": "URL",
+              "value": "https://fortiguard.fortinet.com/psirt/FG-IR-26-088"
+            },
+            {
+              "type": "URL",
+              "value": "https://fortiguard.fortinet.com/psirt/FG-IR-26-280"
+            },
+            {
+              "type": "URL",
+              "value": "https://www.fortiguard.com/psirt/FG-IR-25-910"
+            },
+            {
+              "type": "URL",
+              "value": "https://github.com/pouyadarabi/CVE-2026-142383"
+            }
+          ],
+          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/linux/http/fortinet_fortiweb_wvs_rce.rb",
+          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/linux/http/fortinet_fortiweb_wvs_rce.rb",
+          "usage_commands": [
+            "use exploits/linux/http/fortinet_fortiweb_wvs_rce",
             "show options",
             "show targets",
             "set RHOSTS <target>",
@@ -192051,7 +192195,7 @@
         {
           "module_path": "exploits/linux/local/dirtyclone_cve_2026_43503",
           "name": "Linux Kernel DirtyClone Local Privilege Escalation",
-          "description": "This module exploits CVE-2026-43503 (DirtyClone), a Linux kernel local privilege escalation vulnerability. Refer to the module's references for vulnerability details and affected configurations.",
+          "description": "This module exploits CVE-2026-43503 (DirtyClone), a Linux kernel local privilege escalation vulnerability in the DirtyFrag family of page-cache corruption bugs. When the xt_TEE netfilter target clones an ESP-in-UDP packet, __pskb_copy_fclone() strips the SKBFL_SHARED_FRAG flag from the cloned sk_buff, causing esp_input() to decrypt the payload in-place directly over spliced page-cache pages. A local unprivileged user can overwrite a read-only setuid binary in memory (default: /usr/bin/su) to execute commands as root without modifying the file on disk. Linux kernels up to 7.1-rc4 are affected (fixed in 7.1-rc5). Exploitation requires the xt_TEE and esp4 or esp6 kernel modules, unprivileged user namespaces, and currently targets x64 systems.",
           "authors": [
             "Eddy Tsalolikhin",
             "Or Peles",
@@ -193965,6 +194109,174 @@
         }
       ]
     },
+    "CVE-2026-93627": {
+      "modules": [
+        {
+          "module_path": "auxiliary/admin/smtp/zimbra_ical_calendar_forgery",
+          "name": "Zimbra iCalendar Sender Authorization Failures",
+          "description": "Zimbra processes iCalendar MIME parts while delivering email. Three affected paths fail to bind the message sender to the organizer or attendee named inside the component. PHANTOM_INJECT sends a fresh REQUEST under an attacker-selected organizer. With automatic invitation insertion enabled, this creates a Calendar item and optional reminder in the target mailbox. RSVP_FORGE sends a REPLY that changes another attendee's participation status in the organizer's event. CANCEL_MODIFY sends a current or newer CANCEL to move an attendee's event to Trash, or a REQUEST to replace its meeting details. All actions use the distinct MAILFROM value as both the RFC sender and SMTP envelope sender. Optional owner-authorized SOAP checks inspect the resulting Calendar state. Cancellation and RSVP changes are reported as observations because they cannot be attributed to the submitted message from state alone. The module was tested on Zimbra 10.1.16, 10.1.21, 10.1.22, and 10.1.23. The introduced and fixed releases are unknown.",
+          "authors": [
+            "Crypto-Cat"
+          ],
+          "rank": "Normal",
+          "platform": [],
+          "targets": [],
+          "privileged": false,
+          "disclosure_date": "",
+          "references": [
+            {
+              "type": "CVE",
+              "value": "2026-93627"
+            },
+            {
+              "type": "CVE",
+              "value": "2026-93628"
+            },
+            {
+              "type": "CVE",
+              "value": "2026-93629"
+            },
+            {
+              "type": "URL",
+              "value": "https://www.rapid7.com/blog/post/ve-calendar-forgery-and-stored-xss-in-zimbra-part-2/"
+            },
+            {
+              "type": "URL",
+              "value": "https://github.com/jburgess-r7/zimbra-vulnerability-tracker/blob/main/vulnerabilities/CVE-2026-93627.md"
+            },
+            {
+              "type": "URL",
+              "value": "https://github.com/jburgess-r7/zimbra-vulnerability-tracker/blob/main/vulnerabilities/CVE-2026-93628.md"
+            },
+            {
+              "type": "URL",
+              "value": "https://github.com/jburgess-r7/zimbra-vulnerability-tracker/blob/main/vulnerabilities/CVE-2026-93629.md"
+            }
+          ],
+          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/auxiliary/admin/smtp/zimbra_ical_calendar_forgery.rb",
+          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/admin/smtp/zimbra_ical_calendar_forgery.rb",
+          "usage_commands": [
+            "use auxiliary/admin/smtp/zimbra_ical_calendar_forgery",
+            "show options",
+            "set RHOSTS <target>",
+            "set RPORT <port>",
+            "run"
+          ]
+        }
+      ]
+    },
+    "CVE-2026-93628": {
+      "modules": [
+        {
+          "module_path": "auxiliary/admin/smtp/zimbra_ical_calendar_forgery",
+          "name": "Zimbra iCalendar Sender Authorization Failures",
+          "description": "Zimbra processes iCalendar MIME parts while delivering email. Three affected paths fail to bind the message sender to the organizer or attendee named inside the component. PHANTOM_INJECT sends a fresh REQUEST under an attacker-selected organizer. With automatic invitation insertion enabled, this creates a Calendar item and optional reminder in the target mailbox. RSVP_FORGE sends a REPLY that changes another attendee's participation status in the organizer's event. CANCEL_MODIFY sends a current or newer CANCEL to move an attendee's event to Trash, or a REQUEST to replace its meeting details. All actions use the distinct MAILFROM value as both the RFC sender and SMTP envelope sender. Optional owner-authorized SOAP checks inspect the resulting Calendar state. Cancellation and RSVP changes are reported as observations because they cannot be attributed to the submitted message from state alone. The module was tested on Zimbra 10.1.16, 10.1.21, 10.1.22, and 10.1.23. The introduced and fixed releases are unknown.",
+          "authors": [
+            "Crypto-Cat"
+          ],
+          "rank": "Normal",
+          "platform": [],
+          "targets": [],
+          "privileged": false,
+          "disclosure_date": "",
+          "references": [
+            {
+              "type": "CVE",
+              "value": "2026-93627"
+            },
+            {
+              "type": "CVE",
+              "value": "2026-93628"
+            },
+            {
+              "type": "CVE",
+              "value": "2026-93629"
+            },
+            {
+              "type": "URL",
+              "value": "https://www.rapid7.com/blog/post/ve-calendar-forgery-and-stored-xss-in-zimbra-part-2/"
+            },
+            {
+              "type": "URL",
+              "value": "https://github.com/jburgess-r7/zimbra-vulnerability-tracker/blob/main/vulnerabilities/CVE-2026-93627.md"
+            },
+            {
+              "type": "URL",
+              "value": "https://github.com/jburgess-r7/zimbra-vulnerability-tracker/blob/main/vulnerabilities/CVE-2026-93628.md"
+            },
+            {
+              "type": "URL",
+              "value": "https://github.com/jburgess-r7/zimbra-vulnerability-tracker/blob/main/vulnerabilities/CVE-2026-93629.md"
+            }
+          ],
+          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/auxiliary/admin/smtp/zimbra_ical_calendar_forgery.rb",
+          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/admin/smtp/zimbra_ical_calendar_forgery.rb",
+          "usage_commands": [
+            "use auxiliary/admin/smtp/zimbra_ical_calendar_forgery",
+            "show options",
+            "set RHOSTS <target>",
+            "set RPORT <port>",
+            "run"
+          ]
+        }
+      ]
+    },
+    "CVE-2026-93629": {
+      "modules": [
+        {
+          "module_path": "auxiliary/admin/smtp/zimbra_ical_calendar_forgery",
+          "name": "Zimbra iCalendar Sender Authorization Failures",
+          "description": "Zimbra processes iCalendar MIME parts while delivering email. Three affected paths fail to bind the message sender to the organizer or attendee named inside the component. PHANTOM_INJECT sends a fresh REQUEST under an attacker-selected organizer. With automatic invitation insertion enabled, this creates a Calendar item and optional reminder in the target mailbox. RSVP_FORGE sends a REPLY that changes another attendee's participation status in the organizer's event. CANCEL_MODIFY sends a current or newer CANCEL to move an attendee's event to Trash, or a REQUEST to replace its meeting details. All actions use the distinct MAILFROM value as both the RFC sender and SMTP envelope sender. Optional owner-authorized SOAP checks inspect the resulting Calendar state. Cancellation and RSVP changes are reported as observations because they cannot be attributed to the submitted message from state alone. The module was tested on Zimbra 10.1.16, 10.1.21, 10.1.22, and 10.1.23. The introduced and fixed releases are unknown.",
+          "authors": [
+            "Crypto-Cat"
+          ],
+          "rank": "Normal",
+          "platform": [],
+          "targets": [],
+          "privileged": false,
+          "disclosure_date": "",
+          "references": [
+            {
+              "type": "CVE",
+              "value": "2026-93627"
+            },
+            {
+              "type": "CVE",
+              "value": "2026-93628"
+            },
+            {
+              "type": "CVE",
+              "value": "2026-93629"
+            },
+            {
+              "type": "URL",
+              "value": "https://www.rapid7.com/blog/post/ve-calendar-forgery-and-stored-xss-in-zimbra-part-2/"
+            },
+            {
+              "type": "URL",
+              "value": "https://github.com/jburgess-r7/zimbra-vulnerability-tracker/blob/main/vulnerabilities/CVE-2026-93627.md"
+            },
+            {
+              "type": "URL",
+              "value": "https://github.com/jburgess-r7/zimbra-vulnerability-tracker/blob/main/vulnerabilities/CVE-2026-93628.md"
+            },
+            {
+              "type": "URL",
+              "value": "https://github.com/jburgess-r7/zimbra-vulnerability-tracker/blob/main/vulnerabilities/CVE-2026-93629.md"
+            }
+          ],
+          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/auxiliary/admin/smtp/zimbra_ical_calendar_forgery.rb",
+          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/admin/smtp/zimbra_ical_calendar_forgery.rb",
+          "usage_commands": [
+            "use auxiliary/admin/smtp/zimbra_ical_calendar_forgery",
+            "show options",
+            "set RHOSTS <target>",
+            "set RPORT <port>",
+            "run"
+          ]
+        }
+      ]
+    },
     "CVE-2026-93637": {
       "modules": [
         {
@@ -194587,6 +194899,51 @@
         }
       ]
     },
+    "CVE-2026-123903": {
+      "modules": [
+        {
+          "module_path": "auxiliary/admin/vmware/vcenter_ldap_sasl_auth_bypass",
+          "name": "VMware vCenter Server LDAP SASL Authentication Bypass (CVE-2026-123903)",
+          "description": "This module exploits a failed LDAP SASL SRP bind that leaves the claimed identity's access information on a vmdir connection. A read-only proof compares protected directory reads before and after an invalid SRP proof. The ADD_ADMIN action creates an SSO account and adds it to Administrators. DELETE_CREDS removes that account after verification and skips credential database storage. ADD_ADMIN sends the new password during account creation and verification. Use SSL true and RPORT 636 for LDAPS; the current LDAP client encrypts the connection without verifying the server certificate. VMware fixes the affected vCenter branches in 8.0 U3m, 9.0.2.0300, and 9.1.2.",
+          "authors": [
+            "mochazz",
+            "Qi Qin",
+            "VulTeam",
+            "XGTP",
+            "dinosn",
+            "bwatters-r7"
+          ],
+          "rank": "Normal",
+          "platform": [],
+          "targets": [],
+          "privileged": false,
+          "disclosure_date": "2026-11-24",
+          "references": [
+            {
+              "type": "CVE",
+              "value": "2026-123903"
+            },
+            {
+              "type": "URL",
+              "value": "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39626"
+            },
+            {
+              "type": "URL",
+              "value": "https://github.com/dinosn/CVE-2026-123903/tree/05b907aea84ea7179dbda772a009e255bbc11a43"
+            }
+          ],
+          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/auxiliary/admin/vmware/vcenter_ldap_sasl_auth_bypass.rb",
+          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/admin/vmware/vcenter_ldap_sasl_auth_bypass.rb",
+          "usage_commands": [
+            "use auxiliary/admin/vmware/vcenter_ldap_sasl_auth_bypass",
+            "show options",
+            "set RHOSTS <target>",
+            "set RPORT <port>",
+            "run"
+          ]
+        }
+      ]
+    },
     "CVE-2026-129242": {
       "modules": [
         {
@@ -194915,6 +195272,144 @@
           "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/multi/http/geoserver_wfs_hsqldb_unauth_rce.rb",
           "usage_commands": [
             "use exploits/multi/http/geoserver_wfs_hsqldb_unauth_rce",
+            "show options",
+            "show targets",
+            "set RHOSTS <target>",
+            "set RPORT <port>",
+            "set LHOST <your_ip>",
+            "set LPORT <your_port>",
+            "set PAYLOAD <payload>",
+            "exploit"
+          ]
+        }
+      ]
+    },
+    "CVE-2026-142383": {
+      "modules": [
+        {
+          "module_path": "auxiliary/admin/http/fortinet_fortiweb_create_admin",
+          "name": "Fortinet FortiWeb create new local admin",
+          "description": "This module exploits path confusion in the Fortinet FortiWeb management interface to create a local administrator. CVE-2025-64446 affects 8.0.0-8.0.1, 7.6.0-7.6.4, 7.4.0-7.4.9, 7.2.0-7.2.11, and 7.0.0-7.0.11. CVE-2026-142383 bypasses the original fix and affects 8.0.2-8.0.5, 7.6.5-7.6.9, 7.4.10-7.4.13, and 7.2.12. The latter vulnerability is fixed in 8.0.6, 7.6.10, 7.4.14, and 7.2.13. Unsupported 6.x firmware can also expose the original bypass. The check reads protected system information without creating an account.",
+          "authors": [
+            "Defused",
+            "sfewer-r7",
+            "Gwendal Guegniaud",
+            "Pouya Darabi"
+          ],
+          "rank": "Normal",
+          "platform": [],
+          "targets": [],
+          "privileged": false,
+          "disclosure_date": "2025-11-14",
+          "references": [
+            {
+              "type": "CVE",
+              "value": "2025-64446"
+            },
+            {
+              "type": "CVE",
+              "value": "2026-142383"
+            },
+            {
+              "type": "EDB",
+              "value": "52495"
+            },
+            {
+              "type": "EDB",
+              "value": "52502"
+            },
+            {
+              "type": "URL",
+              "value": "https://x.com/defusedcyber/status/1975242250373517373"
+            },
+            {
+              "type": "URL",
+              "value": "https://github.com/watchtowrlabs/watchTowr-vs-Fortiweb-AuthBypass"
+            },
+            {
+              "type": "URL",
+              "value": "https://www.pwndefend.com/2025/11/13/suspected-fortinet-zero-day-exploited-in-the-wild/"
+            },
+            {
+              "type": "URL",
+              "value": "https://www.rapid7.com/blog/post/etr-critical-vulnerability-in-fortinet-fortiweb-exploited-in-the-wild/"
+            },
+            {
+              "type": "URL",
+              "value": "https://www.fortiguard.com/psirt/FG-IR-25-910"
+            },
+            {
+              "type": "URL",
+              "value": "https://fortiguard.fortinet.com/psirt/FG-IR-26-280"
+            },
+            {
+              "type": "URL",
+              "value": "https://github.com/pouyadarabi/CVE-2026-142383"
+            }
+          ],
+          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/auxiliary/admin/http/fortinet_fortiweb_create_admin.rb",
+          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/admin/http/fortinet_fortiweb_create_admin.rb",
+          "usage_commands": [
+            "use auxiliary/admin/http/fortinet_fortiweb_create_admin",
+            "show options",
+            "set RHOSTS <target>",
+            "set RPORT <port>",
+            "run"
+          ]
+        },
+        {
+          "module_path": "exploits/linux/http/fortinet_fortiweb_wvs_rce",
+          "name": "Fortinet FortiWeb WVS History Command Injection",
+          "description": "This module chains the FortiWeb management API authentication bypass CVE-2026-142383 (or CVE-2025-64446 on older releases) with an OS command injection in the web vulnerability scanner's history-delete endpoint. It creates a temporary administrator, logs in, and executes a Unix command payload as root. Cleanup removes the temporary account and Python bootstrap. The appliance must provide curl and a Python 3 interpreter named python. No existing scan history is required. The observed WVS command injection and fixed-release behavior strongly support attribution to CVE-2025-66178. The advisory lists 8.0.0-8.0.2, 7.6.0-7.6.6, 7.4.0-7.4.11, 7.2.0-7.2.12, and 7.0.0-7.0.12 as affected. The complete chain has been tested on the unmodified 7.6.5 build1080 and 8.0.1 build0047 Hyper-V appliances. The history command injection was verified fixed on 8.0.3 build0086; a static comparison of that build's CGI has not been obtained.",
+          "authors": [
+            "Loic Pantano",
+            "Gwendal Guegniaud",
+            "Pouya Darabi",
+            "bwatters-r7"
+          ],
+          "rank": "Excellent",
+          "platform": [
+            "unix"
+          ],
+          "targets": [
+            "FortiWeb 7.x and 8.x Unix Command"
+          ],
+          "privileged": true,
+          "disclosure_date": "2026-03-10",
+          "references": [
+            {
+              "type": "CVE",
+              "value": "2025-66178"
+            },
+            {
+              "type": "CVE",
+              "value": "2026-142383"
+            },
+            {
+              "type": "CVE",
+              "value": "2025-64446"
+            },
+            {
+              "type": "URL",
+              "value": "https://fortiguard.fortinet.com/psirt/FG-IR-26-088"
+            },
+            {
+              "type": "URL",
+              "value": "https://fortiguard.fortinet.com/psirt/FG-IR-26-280"
+            },
+            {
+              "type": "URL",
+              "value": "https://www.fortiguard.com/psirt/FG-IR-25-910"
+            },
+            {
+              "type": "URL",
+              "value": "https://github.com/pouyadarabi/CVE-2026-142383"
+            }
+          ],
+          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/linux/http/fortinet_fortiweb_wvs_rce.rb",
+          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/linux/http/fortinet_fortiweb_wvs_rce.rb",
+          "usage_commands": [
+            "use exploits/linux/http/fortinet_fortiweb_wvs_rce",
             "show options",
             "show targets",
             "set RHOSTS <target>",

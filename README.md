@@ -15,9 +15,9 @@
 <!-- summary:start -->
 | CVEs covered | Modules with a CVE | Ranked Excellent | Modules scanned |
 |:---:|:---:|:---:|:---:|
-| **3,289** | **3,166** | **1,256** | **4,565** |
+| **3,295** | **3,169** | **1,257** | **4,569** |
 
-<sub>Data last changed on 2026-12-23.</sub>
+<sub>Data last changed on 2026-12-24.</sub>
 <!-- summary:end -->
 
 <img alt="Column chart of CVEs with a Metasploit module, by CVE year." src="assets/cves-by-year.svg" width="100%">
@@ -90,6 +90,7 @@ By disclosure date:
 | Disclosed | CVE | Module | Rank |
 |---|---|---|---|
 | 2026-12-08 | CVE-2026-142748 | [Microsoft IIS ASP.NET Dynamic Compilation Code Injection (NemesIIS)](https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/windows/iis/iis_nemesiis.rb) | Excellent |
+| 2026-11-24 | CVE-2026-123903 | [VMware vCenter Server LDAP SASL Authentication Bypass (CVE-2026-123903)](https://github.com/rapid7/metasploit-framework/blob/master/modules/auxiliary/admin/vmware/vcenter_ldap_sasl_auth_bypass.rb) | Normal |
 | 2026-11-23 | CVE-2026-120705 +4 | [GeoServer WFS and HSQLDB Unauthenticated Remote Code Execution](https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/multi/http/geoserver_wfs_hsqldb_unauth_rce.rb) | Excellent |
 | 2026-11-19 | CVE-2026-123890 | [VMware vCenter Server SRP Authentication Bypass](https://github.com/rapid7/metasploit-framework/blob/master/modules/auxiliary/admin/vmware/vcenter_srp_auth_bypass.rb) | Normal |
 | 2026-11-11 | CVE-2026-119618 | [Apache HTTP Server mod\_http2 CVE-2026-119618 Version Scanner](https://github.com/rapid7/metasploit-framework/blob/master/modules/auxiliary/scanner/http/apache_mod_http2_cve_2026_119618.rb) | Normal |
@@ -98,7 +99,6 @@ By disclosure date:
 | 2026-10-21 | CVE-2026-109618 +1 | [PHP Apache mod\_php OOM and Session UAF RCE (PHP2Shell)](https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/linux/http/cve_2026_109618.rb) | Normal |
 | 2026-10-15 | CVE-2026-102764 | [BeyondTrust Remote Support MRS Origin Validation File Upload](https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/linux/http/beyondtrust_rs_mrs_file_upload.rb) | Excellent |
 | 2026-10-14 | CVE-2026-76519 | [Cisco Secure Email Gateway AMP Arbitrary File Write RCE](https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/unix/smtp/cisco_secure_email_gateway_amp_file_write_rce.rb) | Good |
-| 2026-10-14 | CVE-2026-93637 | [Zimbra GraphQL Authentication Rate Limit Bypass](https://github.com/rapid7/metasploit-framework/blob/master/modules/auxiliary/scanner/http/zimbra_graphql_brute.rb) | Normal |
 <!-- latest:end -->
 
 ## Run it yourself

@@ -67,9 +67,9 @@
 <text x="757.5" y="314" text-anchor="middle" fill="#9da7b3">’23</text>
 <path fill="#338ced" d="M774.6 296V172.4q0 -4.0 4.0 -4.0h14.1q4.0 0 4.0 4.0V296z"/>
 <text x="785.6" y="314" text-anchor="middle" fill="#9da7b3">’24</text>
-<path fill="#338ced" d="M802.7 296V152.2q0 -4.0 4.0 -4.0h14.1q4.0 0 4.0 4.0V296z"/>
+<path fill="#338ced" d="M802.7 296V151.3q0 -4.0 4.0 -4.0h14.1q4.0 0 4.0 4.0V296z"/>
 <text x="813.8" y="314" text-anchor="middle" fill="#9da7b3">’25</text>
-<path fill="#338ced" d="M830.9 296V187.4q0 -4.0 4.0 -4.0h14.1q4.0 0 4.0 4.0V296z"/>
+<path fill="#338ced" d="M830.9 296V183.0q0 -4.0 4.0 -4.0h14.1q4.0 0 4.0 4.0V296z"/>
 <text x="841.9" y="314" text-anchor="middle" fill="#9da7b3">’26</text>
-<text x="841.9" y="177.4" text-anchor="middle" font-weight="600" fill="#f0f6fc">128</text>
+<text x="841.9" y="173.0" text-anchor="middle" font-weight="600" fill="#f0f6fc">133</text>
 </svg>
