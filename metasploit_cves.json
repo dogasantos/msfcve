@@ -1,12 +1,12 @@
 {
   "metadata": {
-    "generated_at": "2026-12-24T04:38:46.415351Z",
+    "generated_at": "2026-12-30T04:41:13.768850Z",
     "source": "Metasploit Framework",
     "source_url": "https://github.com/rapid7/metasploit-framework",
-    "total_modules_scanned": 4569,
-    "modules_with_cves": 3169,
-    "total_cves": 3295,
-    "total_module_cve_mappings": 3677
+    "total_modules_scanned": 4570,
+    "modules_with_cves": 3170,
+    "total_cves": 3296,
+    "total_module_cve_mappings": 3678
   },
   "cves": {
     "CVE-1012-5358": {
@@ -192746,6 +192746,57 @@
             "set RHOSTS <target>",
             "set RPORT <port>",
             "run"
+          ]
+        }
+      ]
+    },
+    "CVE-2026-60004": {
+      "modules": [
+        {
+          "module_path": "exploits/multi/http/forgejo_diffpatch_hook_rce",
+          "name": "Forgejo Diffpatch Git Hook Remote Code Execution",
+          "description": "Forgejo instances with the diffpatch API route enabled are vulnerable to remote code execution. Submitting the same patch twice to the diffpatch endpoint creates an add/add collision that triggers Git's three-way merge fallback (Git >= 2.32). In a bare clone, this checks out the patched file into $GIT_DIR, so an executable entry named hooks/post-index-change becomes a live Git hook that executes during index writes. An attacker with write access to any repository can achieve arbitrary command execution as the service user. With open registration, this is exploitable by an unauthenticated attacker.",
+          "authors": [
+            "xbow-security",
+            "Julien (jvoisin) Voisin\""
+          ],
+          "rank": "Excellent",
+          "platform": [
+            "linux"
+          ],
+          "targets": [
+            "Linux Command",
+            "Linux Dropper"
+          ],
+          "privileged": false,
+          "disclosure_date": "2026-07-30",
+          "references": [
+            {
+              "type": "CVE",
+              "value": "2026-60004"
+            },
+            {
+              "type": "GHSA",
+              "value": "rcr6-4jqh-j84m"
+            },
+            {
+              "type": "URL",
+              "value": "https://forgejo.org/2026-07-release-v15-0-6/"
+            }
+          ],
+          "github_url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/multi/http/forgejo_diffpatch_hook_rce.rb",
+          "raw_url": "https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/multi/http/forgejo_diffpatch_hook_rce.rb",
+          "usage_commands": [
+            "use exploits/multi/http/forgejo_diffpatch_hook_rce",
+            "show options",
+            "show targets",
+            "set RHOSTS <target>",
+            "set RPORT <port>",
+            "set LHOST <your_ip>",
+            "set LPORT <your_port>",
+            "set PAYLOAD <payload>",
+            "set TARGET <target_index>",
+            "exploit"
           ]
         }
       ]

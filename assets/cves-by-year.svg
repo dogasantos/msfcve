@@ -69,7 +69,7 @@
 <text x="785.6" y="314" text-anchor="middle" fill="#9da7b3">’24</text>
 <path fill="#338ced" d="M802.7 296V151.3q0 -4.0 4.0 -4.0h14.1q4.0 0 4.0 4.0V296z"/>
 <text x="813.8" y="314" text-anchor="middle" fill="#9da7b3">’25</text>
-<path fill="#338ced" d="M830.9 296V183.0q0 -4.0 4.0 -4.0h14.1q4.0 0 4.0 4.0V296z"/>
+<path fill="#338ced" d="M830.9 296V182.1q0 -4.0 4.0 -4.0h14.1q4.0 0 4.0 4.0V296z"/>
 <text x="841.9" y="314" text-anchor="middle" fill="#9da7b3">’26</text>
-<text x="841.9" y="173.0" text-anchor="middle" font-weight="600" fill="#f0f6fc">133</text>
+<text x="841.9" y="172.1" text-anchor="middle" font-weight="600" fill="#f0f6fc">134</text>
 </svg>
